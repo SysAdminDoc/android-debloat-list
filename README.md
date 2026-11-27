@@ -4,7 +4,7 @@
 
 Look up an Android package before you change it. This reference brings together recorded package purposes and removal classifications, with replacement notes where they're available.
 
-**5,481 package records. Five category lists.** Read the JSON directly or browse the searchable offline reference. This repository isn't a debloating app and cannot remove packages from your phone.
+**5,480 package records. Five category lists.** Read the JSON directly or browse the searchable offline reference. This repository isn't a debloating app and cannot remove packages from your phone.
 
 [Download the offline reference](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip) · [Read the data format](docs/schema.md) · [Build it locally](docs/development.md)
 

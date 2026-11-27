@@ -3270,16 +3270,6 @@
         "suggestions": "automation_apps"
     },
     {
-        "id": "com.opentasker.app",
-        "label": "OpenTasker",
-        "description": "Tasker-compatible automation runtime with an open-source-leaning license. Reads / writes XML profiles compatible with Tasker.",
-        "web": [
-            "https://play.google.com/store/apps/details?id=com.opentasker.app"
-        ],
-        "removal": "replace",
-        "suggestions": "automation_apps"
-    },
-    {
         "id": "com.privateinternetaccess.android",
         "label": "Private Internet Access (PIA) VPN",
         "description": "PIA VPN client by Kape Technologies. Ownership history (Kape's prior involvement with adware-adjacent vendors) and the company's Israeli / UK Eyes presence are points often cited in privacy-focused reviews.",

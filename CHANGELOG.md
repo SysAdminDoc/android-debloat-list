@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Removed an automation app record whose Play Store link never existed and whose project is no longer public. The dataset now has 5,480 package records.
+
 ## Android Debloat List v0.1.0 (2026-09-09)
 
 First versioned reference release for the SysAdminDoc fork.

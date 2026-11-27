@@ -17,9 +17,9 @@ function rejects(callable $operation, string $name): void {
 try {
     $root = dirname(__DIR__);
     $data = load_reference($root);
-    check(count($data['all']) === 5481, 'Documented package count');
+    check(count($data['all']) === 5480, 'Documented package count');
     $paths = package_paths($data['all']);
-    check(count(array_unique(array_map('strtolower', array_values($paths)))) === 5481, 'All package paths remain unique on case-insensitive filesystems');
+    check(count(array_unique(array_map('strtolower', array_values($paths)))) === 5480, 'All package paths remain unique on case-insensitive filesystems');
     check($paths['com.sec.android.kies'] !== $paths['com.sec.android.Kies'], 'Capitalization-only IDs keep separate records');
     check($paths['com.android.systemui'] === 'com.android.systemui', 'Unambiguous package URLs remain unchanged');
     check(count($data['suggestions']) === 47, 'Documented suggestion category count');
