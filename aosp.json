@@ -329,8 +329,9 @@
         "id": "com.android.certinstaller",
         "label": "Certificate Installer",
         "label_source": "https://android.googlesource.com/platform/packages/apps/CertInstaller/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
-        "description": "Certificate installer\nUsed for accepting and revoking Internet certificates.\nCertificates identify ownership of public keys, for use in secure communications.\nBreaks Wi-Fi if disabled.",
-        "removal": "unsafe"
+        "description": "Certificate installer\nUsed for accepting and revoking Internet certificates.\nCertificates identify ownership of public keys, for use in secure communications.",
+        "removal": "unsafe",
+        "warning": "Wi-Fi stops working if this is disabled."
     },
     {
         "id": "com.android.companiondevicemanager",
@@ -343,8 +344,9 @@
         "id": "com.android.connectivity.resources",
         "label": "System Connectivity Resources",
         "label_source": "https://android.googlesource.com/platform/packages/modules/Connectivity/+/refs/tags/android-16.0.0_r1/service/ServiceConnectivityResources/res/values/strings.xml",
-        "description": "Network connectivity resources.\nCause BOOTLOOP.",
-        "removal": "unsafe"
+        "description": "Network connectivity resources.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.android.contacts",
@@ -826,7 +828,23 @@
         "label": "Fused Location",
         "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/packages/FusedLocation/res/values/strings.xml",
         "description": "Manages underlying location technologies, such as GPS and Wi-Fi.",
-        "removal": "unsafe"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1107",
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/83"
+        ],
+        "removal": "unsafe",
+        "warning": "Disabling this can put the phone in a boot loop. On a Motorola phone with Android 11, enabling it again failed until com.google.android.apps.work.oobconfig was reinstalled first; the linked report has the commands. A Huawei P8 Lite 2017 needed a factory reset. On Android 14, enabling it again was enough.",
+        "device_results": [
+            {
+                "device": "Motorola phone",
+                "os": "Android 11",
+                "action": "disabled",
+                "outcome": "unusable",
+                "note": "It restarted over and over, then stopped in recovery mode. Reinstalling com.google.android.apps.work.oobconfig and then this package over ADB brought it back without a factory reset.",
+                "date": "2025-10-12",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1107"
+            }
+        ]
     },
     {
         "id": "com.android.magicsmoke",
@@ -910,8 +928,9 @@
     },
     {
         "id": "com.android.networkstack.overlay",
-        "description": "WiFi will not work after remove.",
-        "removal": "unsafe"
+        "description": "Settings for the Android network stack.",
+        "removal": "unsafe",
+        "warning": "Wi-Fi doesn't work without it."
     },
     {
         "id": "com.android.networkstack.permissionconfig",
@@ -1028,8 +1047,9 @@
     },
     {
         "id": "com.android.phone.a_overlay",
-        "description": "AOSP code for dialer app features.\nSIM card will not be detected if disabled.",
-        "removal": "unsafe"
+        "description": "AOSP code for dialer app features.",
+        "removal": "unsafe",
+        "warning": "The phone doesn't detect its SIM card while this is disabled."
     },
     {
         "id": "com.android.phone.basiccolorblack.overlay",
@@ -1238,11 +1258,12 @@
     },
     {
         "id": "com.android.sdksandbox",
-        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nCause BOOTLOOP.",
+        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nMaybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)",
         "web": [
             "https://source.android.com/docs/core/ota/modular-system/adservices"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.android.se",
@@ -1348,8 +1369,9 @@
         "id": "com.android.shell",
         "label": "Shell",
         "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/packages/Shell/res/values/strings.xml",
-        "description": "Shell\nUnix shell that receives ADB commands sent from a PC.\nThis is what UAD-ng uses to execute commands on Android devices. Proobably a bad idea to disable ;)",
-        "removal": "unsafe"
+        "description": "Shell\nUnix shell that receives ADB commands sent from a PC.\nThis is what UAD-ng uses to execute commands on Android devices.",
+        "removal": "unsafe",
+        "warning": "Commands sent over ADB run through this app. Without it you lose the usual way to put packages back."
     },
     {
         "id": "com.android.simappdialog",
@@ -1551,9 +1573,22 @@
         "description": "Ultra-wideband (UWB) communication feature.\nUWB is a radio technology that enables precise ranging between devices,\nAllowing for accurate location measurements with an accuracy of 10 cm.",
         "web": [
             "https://developer.android.com/develop/connectivity/uwb",
-            "https://source.android.com/docs/core/connect/uwb"
+            "https://source.android.com/docs/core/connect/uwb",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1353"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. A Samsung phone on One UI 8 did this at the next restart and worked again once the package was restored.",
+        "device_results": [
+            {
+                "device": "Samsung phone",
+                "os": "Android 16, One UI 8",
+                "action": "uninstalled",
+                "outcome": "unusable",
+                "note": "It went into a boot loop at the next restart, until the package was restored.",
+                "date": "2026-03-19",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1353"
+            }
+        ]
     },
     {
         "id": "com.android.virtualmachine.res",
@@ -1630,8 +1665,9 @@
     },
     {
         "id": "com.android.wifi.dialog",
-        "description": "Needed for wifi dialogs.\nCan brick basic functionality android.",
-        "removal": "unsafe"
+        "description": "Needed for wifi dialogs.",
+        "removal": "unsafe",
+        "warning": "Android shows its Wi-Fi prompts through this app, so basic Wi-Fi functions can stop working without it."
     },
     {
         "id": "com.android.wifi.mainline.resources.overlay",
@@ -1766,13 +1802,15 @@
         "id": "com.google.android.ext.services",
         "label": "Android Services Library",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
-        "description": "The ExtServices module updates framework components for core OS functionality such as notification ranking, autofill text-matching strategies, storage cache, package watchdog, and other services that run continually. This module is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nCan run before the user unlocks the device (direct-boot aware) and Android 9+ version have internet and location permissions.\n\nWARNING: Causes bootloop on most Android 11+ phones. This module is related to the Android mainline project (which is a useful project).There is no reason to mess with this.\n\nSources:\nhttps://source.android.com/devices/architecture/modular-system/extservices\nPithus analysis (Android 11): https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a",
+        "description": "The ExtServices module updates framework components for core OS functionality such as notification ranking, autofill text-matching strategies, storage cache, package watchdog, and other services that run continually. This module is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nCan run before the user unlocks the device (direct-boot aware) and Android 9+ version have internet and location permissions.\n\nThis module is related to the Android mainline project (which is a useful project).There is no reason to mess with this.\n\nSources:\nhttps://source.android.com/devices/architecture/modular-system/extservices\nPithus analysis (Android 11): https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a",
         "web": [
             "https://source.android.com/devices/architecture/modular-system/extservices",
             "https://arstechnica.com/gadgets/2016/11/android-extensions-could-be-googles-plan-to-make-android-updates-suck-less/",
-            "https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a"
+            "https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a",
+            "https://github.com/0x192/universal-android-debloater/issues/194"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. That happens on most phones with Android 11 or later. A Galaxy A52s 5G on Android 12 did it after this and other Google packages were removed."
     },
     {
         "id": "com.google.android.ext.shared",
@@ -1828,8 +1866,9 @@
     },
     {
         "id": "com.google.android.networkstack.overlay",
-        "description": "WiFi will not work after remove.",
-        "removal": "unsafe"
+        "description": "Settings for the Google version of the Android network stack.",
+        "removal": "unsafe",
+        "warning": "Wi-Fi doesn't work without it."
     },
     {
         "id": "com.google.android.networkstack.permissionconfig",
@@ -1929,14 +1968,18 @@
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Google package installer. Seems to replace com.android.packageinstaller on newer phones. It is strangely not needed on older devices (you can still install APKs without it by using the AOSP package installer) but since Android 9, it also handles permissions control and could bootloop your device if removed.\nOn Android 8.1, disabling the app also disabled the 'Permissions' settings within all the apps. Besides that, I couldn't install an '.apk' file download from outside the Play Store.\nSource: https://source.android.com/docs/core/architecture/modular-system/permissioncontroller.",
         "web": [
-            "https://source.android.com/docs/core/architecture/modular-system/permissioncontroller"
+            "https://source.android.com/docs/core/architecture/modular-system/permissioncontroller",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/157",
+            "https://github.com/0x192/universal-android-debloater/issues/239"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Since Android 9 this app also handles permissions, and removing it can stop the phone from starting. A Motorola E40 would only offer to erase everything after it was uninstalled, and a Xiaomi 11T went into a boot loop with only this app disabled."
     },
     {
         "id": "com.google.android.packageinstaller.a_overlay",
-        "description": "Gives ability to install, update or remove applications on the device.\nIf you delete this package, your phone will probably bootloop.\n",
-        "removal": "unsafe"
+        "description": "Gives ability to install, update or remove applications on the device.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.google.android.permissioncontroller",
@@ -1987,11 +2030,12 @@
     },
     {
         "id": "com.google.android.sdksandbox",
-        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nCause BOOTLOOP.",
+        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nMaybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)",
         "web": [
             "https://source.android.com/docs/core/ota/modular-system/adservices"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.google.android.speech.pumpkin",
@@ -2061,8 +2105,9 @@
         "id": "android.ext.shared",
         "label": "Android Shared Library",
         "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/packages/ExtShared/res/values/strings.xml",
-        "description": "Android Shared Library, removing may cause a bootloop.",
-        "removal": "unsafe"
+        "description": "Android Shared Library.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.google.android.wifi.resources.overlay",
@@ -2107,7 +2152,11 @@
     {
         "id": "com.android.overlay.circletosearch",
         "description": "An overlay likely deeply tied with system ui, because it causes a soft brick (all system apps suddenly crashing and inability to launch any app or process after that) on HyperOS 2.0.\nWill most likely also bootloop your device. Totally NOT safe to delete.",
-        "removal": "unsafe"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150"
+        ],
+        "removal": "unsafe",
+        "warning": "On HyperOS 2.0, every system app crashed and nothing would open after this was removed. Putting it back fixed the phone. Nobody has tried a restart without it."
     },
     {
         "id": "com.google.android.settings.intelligence",

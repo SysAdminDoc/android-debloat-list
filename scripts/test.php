@@ -107,12 +107,23 @@ try {
         'com.samsung.android.smartsuggestions' => ['caution', 'Galaxy A57', '/1394'],
         'com.motorola.setup' => ['caution', 'Google Play system updates', 'uad_lists.json'],
         'com.unisoc.phone' => ['caution', 'RMX3834', '/67'],
+        'com.android.location.fused' => ['unsafe', 'com.google.android.apps.work.oobconfig', '/1107'],
+        'com.android.uwb.resources' => ['unsafe', 'One UI 8', '/1353'],
+        'com.samsung.android.timezone.data_R' => ['unsafe', 'SM-A505N', '/1302'],
+        'com.google.android.carrier' => ['unsafe', 'Pixel 7 Pro', '/441'],
+        'com.google.android.packageinstaller' => ['unsafe', 'Motorola E40', '/157'],
+        'com.zte.linkspeedup' => ['unsafe', 'Blade V50 Design', '/1101'],
         'com.google.android.overlay.gmsconfig.searchselector' => ['unsafe', 'most other apps crash', '/1091'],
         'com.google.android.overlay.modules.healthfitness.forframework' => ['unsafe', 'Settings crash', '/1373'],
         'com.google.android.networkstack.tethering' => ['unsafe', 'USB debugging', 'uad_lists.json'],
         'miui.systemui.plugin' => ['caution', 'Redmi Note 11', 'uad_lists.json'],
         'tech.palm.id' => ['caution', 'Settings crash', 'uad_lists.json'],
     ];
+    // A reader who only sees the warning box, or a tool that only reads `warning`, must not miss a known failure.
+    $states = '/\bcauses? (?:a )?boot ?loop(?!\?)|\bboot ?loop (?:your|the) |\bcrash|\bbricks?\b|unbootable|lock you out|\b(?:will not|won.t) (?:work|boot|start)|\bbreaks\b/i';
+    $buried = array_keys(array_filter($data['all'], fn($item) => $item['removal'] === 'unsafe' && trim($item['warning'] ?? '') === '' && preg_match($states, $item['description'])));
+    check($buried === [], 'An unsafe record states its known failure in the warning, not only in the notes: ' . implode(', ', $buried));
+
     // Every published flaw stays on its package.
     $flaws = [
         'com.transsion.agingfunction' => ['CVE-2024-10576'], 'com.rlk.weathers' => ['CVE-2024-12993'], 'com.evenwell.fqc' => ['CVE-2023-38290'],

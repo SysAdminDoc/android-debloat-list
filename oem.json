@@ -256,8 +256,9 @@
         "id": "android.ext.services",
         "label": "Android Services Library",
         "label_source": "https://android.googlesource.com/platform/packages/modules/ExtServices/+/refs/tags/android-16.0.0_r1/java/res/values/strings.xml",
-        "description": "Looks like useless BUT you risk bootloop phone.",
-        "removal": "unsafe"
+        "description": "Looks useless, but the system depends on it.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "android.framework.res.rro.oneplus",
@@ -378,11 +379,12 @@
     },
     {
         "id": "androidhwext",
-        "description": "EMUI Graphical User Interface:\nhttps://fixyourandroid.com/about/androidhwext\nThe framework responsible for the themes (even the standard one) of EMUI to launch. Also, it's the core for the Themes app. REMOVING IT CAUSES A BOOTLOOP!",
+        "description": "EMUI Graphical User Interface:\nhttps://fixyourandroid.com/about/androidhwext\nThe framework responsible for the themes (even the standard one) of EMUI to launch. Also, it's the core for the Themes app.",
         "web": [
             "https://fixyourandroid.com/about/androidhwext"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "androidx.camera.extensions.impl",
@@ -4725,13 +4727,15 @@
     },
     {
         "id": "com.asus.theme.color.asusui",
-        "description": "Theme AsusUI\nStock System Theme\nSystem may not work after removing it.",
-        "removal": "unsafe"
+        "description": "Theme AsusUI\nStock System Theme",
+        "removal": "unsafe",
+        "warning": "The system may stop working, because this is the stock theme."
     },
     {
         "id": "com.asus.theme.color.rog",
-        "description": "Rog Theme\nStock System Theme\nSystem may not work after removing it.",
-        "removal": "unsafe"
+        "description": "Rog Theme\nStock System Theme",
+        "removal": "unsafe",
+        "warning": "The system may stop working, because this is the stock theme."
     },
     {
         "id": "com.asus.themeservice",
@@ -5153,8 +5157,9 @@
     },
     {
         "id": "com.coloros.bootreg",
-        "description": "Setup Wizard\nCause bootloop after uninstall app.",
-        "removal": "unsafe"
+        "description": "Setup Wizard",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.coloros.calculator",
@@ -5450,8 +5455,9 @@
         "id": "com.coloros.pictorial",
         "label": "ColorOS Pictorial",
         "label_source": "https://play.google.com/store/apps/details?id=com.coloros.pictorial",
-        "description": "LockscreenMagazine\nRemoval will result in no longer being able to access Lockscreen settings.\n",
-        "removal": "unsafe"
+        "description": "LockscreenMagazine",
+        "removal": "unsafe",
+        "warning": "You can't open the lock screen settings without it."
     },
     {
         "id": "com.coloros.prome.service",
@@ -5480,8 +5486,9 @@
     },
     {
         "id": "com.coloros.safecenter",
-        "description": "Security Center\nIt breaks 'display over other apps' permission!",
-        "removal": "unsafe"
+        "description": "Security Center",
+        "removal": "unsafe",
+        "warning": "The \"Display over other apps\" permission stops working."
     },
     {
         "id": "com.coloros.safecenter.config_plugin",
@@ -5636,11 +5643,14 @@
         "id": "com.coloros.weather.service",
         "label": "WeatherService",
         "label_source": "https://play.google.com/store/apps/details?id=com.coloros.weather.service",
-        "description": "Name indicates it's for the weather, but removing this causes the screen to flash and the phone will eventually become unresponsive.",
+        "description": "Weather service. The separate weather app is com.coloros.weather2.",
         "web": [
-            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/585"
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/585",
+            "https://github.com/0x192/universal-android-debloater/issues/359",
+            "https://github.com/0x192/universal-android-debloater/issues/805"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "On one OPPO phone, removing this made the screen flash until the phone stopped responding, and it took a factory reset to recover. An earlier contributor also saw System UI crash. Several people have disabled it on OnePlus, realme and ColorOS 11 phones without problems."
     },
     {
         "id": "com.coloros.weather2",
@@ -6982,8 +6992,12 @@
     },
     {
         "id": "com.google.android.carrier",
-        "description": "Carrier Settings\nGoogle Api Activity, requires GMS, totally random api's.\nRequired for 4G, but does not cause bootloop after removal.",
-        "removal": "unsafe"
+        "description": "Carrier Settings\nGoogle Api Activity, requires GMS, totally random api's.\nRemoving it doesn't cause a boot loop.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/441"
+        ],
+        "removal": "unsafe",
+        "warning": "You can lose 4G and 5G. That happened on a Pixel 7 Pro with this disabled and stopped when it was turned back on. A Pixel 7a had trouble with calls and texts."
     },
     {
         "id": "com.google.android.carrierlocation",
@@ -7069,8 +7083,9 @@
     },
     {
         "id": "com.google.android.connectivity.resources.overlay.oplus",
-        "description": "Needed for network, may cause bootloop.",
-        "removal": "unsafe"
+        "description": "Network settings for OPPO, OnePlus and realme phones.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. Network functions depend on it."
     },
     {
         "id": "com.google.android.connectivitythermalpowermanager",
@@ -7213,13 +7228,15 @@
     },
     {
         "id": "com.google.android.overlay.googleconfig",
-        "description": "Once configs all default things to google. Bricks google login functionality.",
-        "removal": "unsafe"
+        "description": "Once configs all default things to google.",
+        "removal": "unsafe",
+        "warning": "Signing in to a Google account stops working."
     },
     {
         "id": "com.google.android.overlay.googlewebview",
-        "description": "Once configs webview default to google. Bricks google login functionality.",
-        "removal": "unsafe"
+        "description": "Once configs webview default to google.",
+        "removal": "unsafe",
+        "warning": "Signing in to a Google account stops working."
     },
     {
         "id": "com.google.android.overlay.healthconnect",
@@ -7235,8 +7252,12 @@
     {
         "id": "com.google.android.overlay.modules.modulemetadata.forframework",
         "label": "com.google.android.overlay.modules.modulemetadata.forframework",
-        "description": "If you remove this package, your phone has an extremely large chance of bootlooping. Just don't mess around with this package. Tested on a Samsung A34 5G.",
+        "description": "Settings that point Android at Google's module metadata package.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/649"
+        ],
         "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. The person who reported it tested a Galaxy A34 5G and rated the risk as extremely high.",
         "suppress": "LabelSameAsId"
     },
     {
@@ -7597,8 +7618,9 @@
     },
     {
         "id": "com.heytap.appplatform",
-        "description": "Needed for OTA Updates also causes bootloop on some phones after uninstall.",
-        "removal": "unsafe"
+        "description": "Needed for system updates.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. System updates also stop."
     },
     {
         "id": "com.heytap.browser",
@@ -7889,11 +7911,15 @@
     },
     {
         "id": "com.hoffnung",
-        "description": "TPMS. Remote Config Test.\n⚠️ WARNING: uninstalling might cause bootloops and screen flicker! Disabling this also may remove the ability to see notifications on your lock screen.",
+        "description": "TPMS. Remote Config Test.",
         "web": [
-            "https://xdaforums.com/t/infinix-note-10-uninstall-tpms-com-hoffnung-package-causes-bootloop.4647456"
+            "https://xdaforums.com/t/infinix-note-10-uninstall-tpms-com-hoffnung-package-causes-bootloop.4647456",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/486",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/320",
+            "https://github.com/0x192/universal-android-debloater/issues/505"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Uninstalling it can cause a boot loop or a flickering screen on Infinix and itel phones. Disabling it has worked for some people, but another person's lock screen stopped showing notifications."
     },
     {
         "id": "com.homwee.aipont",
@@ -8436,8 +8462,9 @@
     },
     {
         "id": "com.huawei.dsdscardmanager",
-        "description": "Dual card management\nIt's sim card management in Huawei settings.\nAfter removing, sim card management in settings will not work.",
-        "removal": "unsafe"
+        "description": "Dual card management\nIt's sim card management in Huawei settings.",
+        "removal": "unsafe",
+        "warning": "The SIM card page in Settings stops working."
     },
     {
         "id": "com.huawei.dtmfanalyzer",
@@ -8702,8 +8729,12 @@
     },
     {
         "id": "com.huawei.hwddmp",
-        "description": "HwDDMP\nHas a lot frameworks.\nUninstalling breaks calling app even if you disable.\nIt does not cause bootloop but removing is highly not recommended.\nNot only breaks the dialer app, but causes lag in whole system too.",
-        "removal": "unsafe"
+        "description": "HwDDMP\nHas a lot frameworks.\nIt does not cause bootloop but removing is highly not recommended.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/410"
+        ],
+        "removal": "unsafe",
+        "warning": "The phone app stops working, even if you only disable this, and the whole system gets slow."
     },
     {
         "id": "com.huawei.hwdetectrepair",
@@ -8837,11 +8868,12 @@
     },
     {
         "id": "com.huawei.ims",
-        "description": "HwImsService\nVoLTE(Voice over LTE) calls. IP multimedia subsystem.\nUninstalling app breaks sim calling even if you disable.\nIt does not cause bootloop but removing is highly not recommended.",
+        "description": "HwImsService\nVoLTE(Voice over LTE) calls. IP multimedia subsystem.\nIt does not cause bootloop but removing is highly not recommended.",
         "web": [
             "https://en.wikipedia.org/wiki/Voice_over_LTE"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "You can't make calls over the SIM card, even if you only disable this."
     },
     {
         "id": "com.huawei.indexsearch",
@@ -12806,8 +12838,9 @@
     },
     {
         "id": "com.motorola.audiofx",
-        "description": "/!\\ Removal causes bootloop on Moto G7 Power (Android 10)\nAudio effects\nProvide features like Equalizer, Surround sound...\n",
-        "removal": "unsafe"
+        "description": "Audio effects\nProvide features like Equalizer, Surround sound...",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. Reported on a Moto G7 Power with Android 10."
     },
     {
         "id": "com.motorola.audiorecorder",
@@ -13752,11 +13785,12 @@
     },
     {
         "id": "com.motorola.timezonedata",
-        "description": "/!\\ Causes bootloop on Moto G7 Power (Android 9/10)\nTime Zone Data (https://play.google.com/store/apps/details?id=com.motorola.timezonedata)\nUpdate timezone when traveling to foreign countries.\n",
+        "description": "Time Zone Data (https://play.google.com/store/apps/details?id=com.motorola.timezonedata)\nUpdate timezone when traveling to foreign countries.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.timezonedata"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. Reported on a Moto G7 Power with Android 9 and 10."
     },
     {
         "id": "com.motorola.wifi.motowifimetrics",
@@ -15074,8 +15108,9 @@
     },
     {
         "id": "com.onyx.android.ksync",
-        "description": "Ksync app. UNSAFE to remove because it will crash the Onyx launcher but you can safely disable it",
-        "removal": "unsafe"
+        "description": "Ksync app",
+        "removal": "unsafe",
+        "warning": "Uninstalling it makes the Onyx launcher crash. Disabling it is reported as safe."
     },
     {
         "id": "com.onyx.android.production.test",
@@ -15114,8 +15149,9 @@
     },
     {
         "id": "com.onyx.igetshop",
-        "description": "Onyx iGetShot app, UNSAFE to remove because it will crash the Onyx Launcher but safe to DISABLE",
-        "removal": "unsafe"
+        "description": "Onyx iGetShot app",
+        "removal": "unsafe",
+        "warning": "Uninstalling it makes the Onyx launcher crash. Disabling it is reported as safe."
     },
     {
         "id": "com.onyx.kime",
@@ -15124,8 +15160,9 @@
     },
     {
         "id": "com.onyx.kreader",
-        "description": "Onyx KReader app, UNSAFE to remove because it will crash the Onyx Launcher can be safely disabled.\nRemember to load another reader app",
-        "removal": "unsafe"
+        "description": "Onyx KReader app",
+        "removal": "unsafe",
+        "warning": "Uninstalling it makes the Onyx launcher crash. Disabling it is reported as safe, but install another reading app first."
     },
     {
         "id": "com.onyx.latinime",
@@ -15529,8 +15566,9 @@
     },
     {
         "id": "com.oplus.notificationmanager",
-        "description": "Notification management will not work when uninstalled/disabled.",
-        "removal": "unsafe"
+        "description": "Manages notifications.",
+        "removal": "unsafe",
+        "warning": "Notification settings stop working whether you uninstall or disable it."
     },
     {
         "id": "com.oplus.nrMode",
@@ -15710,7 +15748,8 @@
     {
         "id": "com.oplus.securitypermission",
         "description": "Permission manager\nIf removed, in some players (and not only), it will not be possible to enable picture-in-picture capability due to lack of customization: Settings -> Manage apps -> Top of other apps.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Some video players and other apps can't use picture-in-picture, because the setting that allows it is gone."
     },
     {
         "id": "com.oplus.smartengine",
@@ -17695,8 +17734,9 @@
         "id": "com.samsung.android.kgclient",
         "label": "Device Services",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
-        "description": "Samsung Payment Services\nRemoving this package will LOCK YOU OUT of your device with a full-screen overlay message saying that Device Services was uninstalled in an unauthorised manner. This is persistent upon reboots until a factory data reset is initiated. Filesystem can still be accessed if ADB permissions were granted beforehand.\nUnless you know what you're doing, you shouldn't uninstall this package.",
-        "removal": "unsafe"
+        "description": "Samsung Payment Services\nIf USB debugging was already allowed on your computer, you can still reach your files while the phone is locked.",
+        "removal": "unsafe",
+        "warning": "This locks you out of the phone. A full-screen message says Device Services was uninstalled without permission, and it stays through restarts until you do a factory reset."
     },
     {
         "id": "com.samsung.android.kidsinstaller",
@@ -17982,8 +18022,9 @@
         "id": "com.samsung.android.mtp",
         "label": "MTP application",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
-        "description": "MTP application\nIt doesn't cause a bootloop, but its highly not recommended to remove it.\nThis app is needed for transfer files to PC/Phone.",
-        "removal": "unsafe"
+        "description": "MTP application\nIt doesn't cause a bootloop, but its highly not recommended to remove it.\nTransfers files between the phone and a computer.",
+        "removal": "unsafe",
+        "warning": "You can't copy files between the phone and a computer over USB."
     },
     {
         "id": "com.samsung.android.net.wifi.wifiguider",
@@ -18714,8 +18755,9 @@
     },
     {
         "id": "com.samsung.android.timezone.autoupdate_O",
-        "description": "Samsung Time Zone Updater\nUsed to automatically detect appropriate timezone\nREMOVING THIS WILL BOOTLOOP YOUR DEVICE\n",
-        "removal": "unsafe"
+        "description": "Samsung Time Zone Updater\nUsed to automatically detect appropriate timezone",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.samsung.android.timezone.data.P",
@@ -25881,8 +25923,9 @@
         "id": "com.transsion.hilauncher",
         "label": "HiOS Launcher",
         "label_source": "https://play.google.com/store/apps/details?id=com.transsion.hilauncher",
-        "description": "HiOS Launcher\nIt have google analytics and it's so bloated.\nThe recent apps button does not work after uninstallation.",
-        "removal": "unsafe"
+        "description": "HiOS Launcher\nIt have google analytics and it's so bloated.",
+        "removal": "unsafe",
+        "warning": "The recent apps button stops working."
     },
     {
         "id": "com.transsion.hiparty",
@@ -30365,8 +30408,9 @@
     },
     {
         "id": "com.sonyericsson.mtp.extension.factoryreset",
-        "description": "Sony phone says 'lock screen settings'. Removing it can cause bootloop",
-        "removal": "unsafe"
+        "description": "Sony phone says 'lock screen settings'.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.sonyericsson.omadl",
@@ -30463,8 +30507,9 @@
     },
     {
         "id": "com.sonymobile.cameracommon",
-        "description": "Shared library for Sony’s camera app and add-ons. Removing breaks camera functionality",
-        "removal": "unsafe"
+        "description": "Shared library for Sony’s camera app and add-ons.",
+        "removal": "unsafe",
+        "warning": "The camera stops working."
     },
     {
         "id": "com.sonymobile.coresettings",
@@ -30700,8 +30745,9 @@
     },
     {
         "id": "com.android.writeimei",
-        "description": "The com.android.writeimei package is responsible for handling the IMEI (International Mobile Equipment Identity) number on the device. This app is used for writing or managing the device’s IMEI, which is a unique identifier for mobile devices. Removing or tampering with this package can cause significant issues, such as loss of network connectivity, inability to make calls or send texts, and potential bootloop issues.",
-        "removal": "unsafe"
+        "description": "The com.android.writeimei package is responsible for handling the IMEI (International Mobile Equipment Identity) number on the device. This app is used for writing or managing the device’s IMEI, which is a unique identifier for mobile devices.",
+        "removal": "unsafe",
+        "warning": "The phone can lose its mobile connection, so no calls or texts, and it may not start properly."
     },
     {
         "id": "com.bird.motionrecognition",
@@ -31038,8 +31084,12 @@
     },
     {
         "id": "com.zte.linkspeedup",
-        "description": "Causes bootloop",
-        "removal": "unsafe"
+        "description": "Preinstalled on ZTE phones. Nobody has worked out what it's for.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1101"
+        ],
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. Reported on a ZTE Blade V50 Design."
     },
     {
         "id": "com.redstone.ota.ui",
@@ -31587,8 +31637,9 @@
     },
     {
         "id": "com.lge",
-        "description": "Main LG system framework. Do not remove, will bootloop your device.",
-        "removal": "unsafe"
+        "description": "Main LG system framework.",
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.lge.autosimlockservice",
@@ -32013,8 +32064,24 @@
     },
     {
         "id": "com.samsung.android.timezone.data_R",
-        "description": "Causes bootloop on any Samsung Galaxy A50 when removed. \n Rescue Party will be triggered, package manager service will fail to start. \n Device becomes unbootable. Do NOT remove on older Samsung devices.",
-        "removal": "unsafe"
+        "description": "Time zone data.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1302",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1358"
+        ],
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen. Reported on the Galaxy A50 (SM-A505N, SM-A505FN and SM-A505G) and on a Galaxy S10e with One UI 4.1. The A50 owner who first reported it suggests disabling it instead.",
+        "device_results": [
+            {
+                "device": "Samsung Galaxy A50 (SM-A505N)",
+                "os": "Android 11, One UI 3.1",
+                "action": "uninstalled",
+                "outcome": "unusable",
+                "note": "It went into a boot loop.",
+                "date": "2026-02-23",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1302"
+            }
+        ]
     },
     {
         "id": "com.sec.android.usermanual",
@@ -32207,8 +32274,9 @@
     },
     {
         "id": "com.hihonor.dsdscardmanager",
-        "description": "Dual card management\nIt's sim card management in Honor settings.\nAfter removing, sim card management in settings will not work.",
-        "removal": "unsafe"
+        "description": "Dual card management\nIt's sim card management in Honor settings.",
+        "removal": "unsafe",
+        "warning": "The SIM card page in Settings stops working."
     },
     {
         "id": "com.hihonor.gameassistant",
@@ -32412,8 +32480,9 @@
     },
     {
         "id": "com.hihonor.ddmp",
-        "description": "DDMP\nHas a lot frameworks.\nUninstalling breaks calling app even if you disable.\nIt does not cause bootloop but removing is highly not recommended.\nNot only breaks the dialer app, but causes lag in whole system too.",
-        "removal": "unsafe"
+        "description": "DDMP\nHas a lot frameworks.\nIt does not cause bootloop but removing is highly not recommended.",
+        "removal": "unsafe",
+        "warning": "The phone app stops working, even if you only disable this, and the whole system gets slow."
     },
     {
         "id": "com.hihonor.detectrepair",
@@ -32422,8 +32491,9 @@
     },
     {
         "id": "com.hihonor.android.hnaps",
-        "description": "HnAps\nManages Intelligent Resolution and changing screen resolution in settings.\nIntelligent Resolution will be not available and changing screen resolution in settings.",
-        "removal": "unsafe"
+        "description": "HnAps\nManages Intelligent Resolution and changing screen resolution in settings.",
+        "removal": "unsafe",
+        "warning": "You can't change the screen resolution in Settings, and Intelligent Resolution stops working."
     },
     {
         "id": "com.hihonor.behaviorauth",
@@ -32483,8 +32553,9 @@
     },
     {
         "id": "com.hihonor.systemmanager",
-        "description": "System Manager\nHonor's stock phone cleaner. Consumes a lot of battery power for useless 'security' checks.\n NOTE: breaks the functionality of closing and cleaning background apps.\nThis is more than a phone cleaner, you will lose a lot of settings like battery and notifications management if you remove this.\n WARNING: apparently needed for managing app permissions, not safe to remove.",
-        "removal": "unsafe"
+        "description": "System Manager\nHonor's stock phone cleaner. Consumes a lot of battery power for useless 'security' checks.",
+        "removal": "unsafe",
+        "warning": "You lose the settings for battery use and notifications, and closing or cleaning up background apps stops working. It may also be needed to manage app permissions."
     },
     {
         "id": "com.hihonor.airlink",
@@ -32493,11 +32564,12 @@
     },
     {
         "id": "androidhnext",
-        "description": "EMUI Graphical User Interface:\nhttps://fixyourandroid.com/about/androidhwext\nThe framework responsible for the themes (even the standard one) of EMUI to launch. Also, it's the core for the Themes app. REMOVING IT CAUSES A BOOTLOOP!",
+        "description": "EMUI Graphical User Interface:\nhttps://fixyourandroid.com/about/androidhwext\nThe framework responsible for the themes (even the standard one) of EMUI to launch. Also, it's the core for the Themes app.",
         "web": [
             "https://fixyourandroid.com/about/androidhwext"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing it can leave the phone in a boot loop, where it keeps restarting and never reaches the home screen."
     },
     {
         "id": "com.hihonor.trustcircle",
