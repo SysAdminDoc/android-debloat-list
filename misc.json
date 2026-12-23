@@ -84,6 +84,8 @@
     },
     {
         "id": "com.alibaba.aliexpresshd",
+        "label": "AliExpress",
+        "label_source": "https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd",
         "description": "AliExpress shopping/marketplace.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd"
@@ -531,8 +533,9 @@
     },
     {
         "id": "com.facebook.appmanager",
-        "label": "Facebook App Manager",
-        "description": "Handles Facebook apps updates.",
+        "label": "Meta App Manager",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Handles Facebook apps updates.\nThis list used to call it \"Facebook App Manager\".",
         "removal": "delete"
     },
     {
@@ -546,6 +549,8 @@
     },
     {
         "id": "com.facebook.lite",
+        "label": "Facebook Lite",
+        "label_source": "https://play.google.com/store/apps/details?id=com.facebook.lite",
         "description": "Facebook Lite app (https://play.google.com/store/apps/details?id=com.facebook.lite)\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.facebook.lite"
@@ -563,13 +568,15 @@
     },
     {
         "id": "com.facebook.services",
-        "label": "com.facebook.services",
+        "label": "Meta Services",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Facebook Services is a tool that lets you manage different Facebook services automatically using your Android device.\nIn particular, the tool focuses on searching for nearby shops and establishments based on your interests.\nI don't know if this a dependency for com.facebook.katana but nobody cares because we all want to delete all the Facebook stuff right ?",
         "removal": "delete"
     },
     {
         "id": "com.facebook.system",
-        "label": "com.facebook.system",
+        "label": "Meta App Installer",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Facebook App Installer (empty shell app which incites you to install the Facebook app)",
         "removal": "delete"
     },
@@ -655,6 +662,8 @@
     },
     {
         "id": "com.gohappy.mobileapp",
+        "label": "friDay Shopping",
+        "label_source": "https://play.google.com/store/apps/details?id=com.gohappy.mobileapp",
         "description": "Shopping app of friDay",
         "web": [
             "https://play.google.com/store/apps/details?id=com.gohappy.mobileacom.fetself"
@@ -710,6 +719,8 @@
     },
     {
         "id": "com.haokan.pictorial",
+        "label": "92 Lock Screen for realme",
+        "label_source": "https://play.google.com/store/apps/details?id=com.haokan.pictorial",
         "description": "92 Lock Screen for RealMe\n92 is pronounce in Chinese as 'Hao Kan' (it's the company name), so it's a Chinese app. This not related to 'Lock Screen Magazine' and potentially inject ads in lock screen.",
         "removal": "delete"
     },
@@ -1699,6 +1710,8 @@
     },
     {
         "id": "com.qti.qcc",
+        "label": "QCC",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "QCC\nHave a lot of stuff about logs, testing framework for Android with Robolectric, LTE Broadcast.\nIntroduced in android 13.\nHave png file qdma = Qualcomm Device Management and Analytics.\nSo it's only spyware.",
         "removal": "delete"
     },
@@ -1956,6 +1969,8 @@
     },
     {
         "id": "com.qualcomm.qti.gpudrivers.taro.api31",
+        "label": "Adreno Graphics Drivers",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Adreno Graphics Drivers\nGPU drivers",
         "removal": "unsafe"
     },
@@ -2487,6 +2502,8 @@
     },
     {
         "id": "com.sec.app.samsungprintservice",
+        "label": "Samsung Print Service Plugin",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sec.app.samsungprintservice",
         "description": "Samsung Print Service Plugin.\nPublished by HP, see:\nhttps://play.google.com/store/apps/details?id=com.sec.app.samsungprintservice",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sec.app.samsungprintservice"
@@ -2495,7 +2512,8 @@
     },
     {
         "id": "com.sem.factoryapp",
-        "label": "com.sem.factoryapp",
+        "label": "SEMFactoryApp",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "SEMFactoryApp\nCall home (172.217.168.14 --> Google IP). Needs NFC permission.\nThis package is maybe used to test NFC.",
         "removal": "delete"
     },
@@ -3111,6 +3129,8 @@
     },
     {
         "id": "net.fetnet.fetvod",
+        "label": "friDay Video",
+        "label_source": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod",
         "description": "Streaming service\nRegistered members can watch the movies, dramas, variety shows and animations",
         "web": [
             "https://play.google.com/store/apps/details?id=net.fetnet.fetvod"
@@ -3282,6 +3302,8 @@
     },
     {
         "id": "vendor.qti.data.txpwradmin",
+        "label": "TxPwrAdmin",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "This app is from qualcomm, in androidmanifest.xml I found things like com.qualcomm.qti.qmsdataservices, qms is spyware,\npermissions uses: access wifi state, quary all packages, package usage stats.\nSo hidden network stats, more about it is this code is just logs, takes apm, wifi, bt status.",
         "removal": "replace"
     },
@@ -3373,6 +3395,8 @@
     },
     {
         "id": "com.block.juggle",
+        "label": "Block Blast!",
+        "label_source": "https://play.google.com/store/apps/details?id=com.block.juggle",
         "description": "Block Blast. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
@@ -3383,36 +3407,50 @@
     },
     {
         "id": "com.sukhavati.gotoplaying.bubble.BubbleShooter.mint",
+        "label": "Bubble Shooter And Friends",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sukhavati.gotoplaying.bubble.BubbleShooter.mint",
         "description": "Bubble Shooter And Friends. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.logame.eliminateintruder3d",
+        "label": "Dust Settle 3D",
+        "label_source": "https://play.google.com/store/apps/details?id=com.logame.eliminateintruder3d",
         "description": "Dust Settle. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.jewelsblast.ivygames.Adventure.free",
+        "label": "Jewels Blast",
+        "label_source": "https://play.google.com/store/apps/details?id=com.jewelsblast.ivygames.Adventure.free",
         "description": "Jewels Blast. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.ordinaryjoy.woodblast",
+        "label": "Wood Blast",
+        "label_source": "https://play.google.com/store/apps/details?id=com.ordinaryjoy.woodblast",
         "description": "Wood Blast. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.mintgames.wordtrip",
+        "label": "Word Scenery",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mintgames.wordtrip",
         "description": "Word Scenery Crossword. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.nf.snake",
+        "label": "Snake Zone.io",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nf.snake",
         "description": "Snake Zoneio. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
     {
         "id": "com.mintgames.triplecrush.tile.fun",
+        "label": "Tile Fun",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mintgames.triplecrush.tile.fun",
         "description": "Tile Fun. A causal game pre-installed on Xiaomi Poco devices.",
         "removal": "delete"
     },
@@ -3466,6 +3504,8 @@
     },
     {
         "id": "com.sencatech.iwawa.iwawahome",
+        "label": "iWawa",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sencatech.iwawa.iwawahome",
         "description": "Pre-installed parental control bloatware with ads. (https://play.google.com/store/apps/details?id=com.sencatech.iwawa.iwawahome)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sencatech.iwawa.iwawahome"
@@ -3474,6 +3514,8 @@
     },
     {
         "id": "com.flipkart.android",
+        "label": "Flipkart",
+        "label_source": "https://play.google.com/store/apps/details?id=com.flipkart.android",
         "description": "Pre-installed Indian shopping bloatware with ads. (https://play.google.com/store/apps/details?id=com.flipkart.android)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.flipkart.android"
@@ -3482,6 +3524,8 @@
     },
     {
         "id": "com.nousguide.android.rbtv",
+        "label": "Red Bull TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nousguide.android.rbtv",
         "description": "Red Bull TV\nA 1 star streaming service owned by a company that sells electronic cigars and energy drinks to the youth. Can be uninstalled via Settings.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.nousguide.android.rbtv"
@@ -3490,6 +3534,8 @@
     },
     {
         "id": "com.davincikids.tv",
+        "label": "Da Vinci Family Entertainment",
+        "label_source": "https://play.google.com/store/apps/details?id=com.davincikids.tv",
         "description": "Davinci Media\nA 2 star streaming service.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.davincikids.tv"
@@ -3498,6 +3544,8 @@
     },
     {
         "id": "com.tripledot.triple.tile.match.pair.game.three.master.object",
+        "label": "Triple Tile",
+        "label_source": "https://play.google.com/store/apps/details?id=com.tripledot.triple.tile.match.pair.game.three.master.object",
         "description": "Triple Tile\nPre-installed mobile game with ads and in-app purchases up to 129.99 USD. Can be disabled via Settings.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.tripledot.triple.tile.match.pair.game.three.master.object"
@@ -3506,6 +3554,8 @@
     },
     {
         "id": "com.macropinch.swan",
+        "label": "Weather",
+        "label_source": "https://play.google.com/store/apps/details?id=com.macropinch.swan",
         "description": "Weather",
         "web": [
             "https://play.google.com/store/apps/details?id=com.macropinch.swan"
@@ -3514,6 +3564,8 @@
     },
     {
         "id": "com.taboola.mip",
+        "label": "Live lock screen",
+        "label_source": "https://play.google.com/store/apps/details?id=com.taboola.mip",
         "description": "Intrusive background module (Taboola) that keeps pushing a lock-screen stories feed — spam-ads and irrelevant articles (often from foreign/hostile sources).\nRuns in background, uses data, nags user until it is enabled. No system function — safe to remove.",
         "web": [
             "https://techissuestoday.com/motorola-lock-screen-ads-articles/"
@@ -3532,6 +3584,8 @@
     },
     {
         "id": "com.hp.android.printservice",
+        "label": "HP Print Service Plugin",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hp.android.printservice",
         "description": "Print to your HP printer using your Android phone. Most reviews on Google Play say it doesn't work very well. https://play.google.com/store/apps/details?id=com.hp.android.printservice",
         "web": [
             "https://play.google.com/store/apps/details?id=com.hp.android.printservice"

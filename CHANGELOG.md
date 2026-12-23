@@ -34,6 +34,7 @@
 - Published releases are locked by GitHub from the next one on. Nobody can swap a file after you've checked its hash, and `gh release verify` confirms where it came from.
 - Building the reference now needs PHP 8.4 or later. PHP 8.2 stops getting security fixes at the end of 2026.
 - Labels, warnings and descriptions can now be translated. A page opens in the reader's language, the English original is one tap away, and anything missing stays in English. If the English changes later, the page says the translation is older and shows the English first. No translations are included yet. `CONTRIBUTING.md` explains how to add one.
+- Named 464 packages that only had an ID and corrected 20 names that were guesses. Each one says where the name comes from: a store page, Android's source code, or the phone that shows it. The old names still turn up in search.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

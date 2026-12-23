@@ -88,6 +88,7 @@ function reference_errors(array $categories, array $suggestions): array {
             if ($found = schema_errors($item, record_schema('bloatware_list'), $id)) { array_push($errors, ...$found); continue; }
             if (isset($all[$id])) $errors[] = "$id is listed twice";
             $all[$id] = $item;
+            if (isset($item['label_source']) && !isset($item['label'])) $errors[] = "$id has a `label_source` but no label";
             if (isset($item['suggestions']) && !array_key_exists($item['suggestions'], $suggestions)) $errors[] = "$id points at a missing suggestion list: {$item['suggestions']}";
             foreach ($item['device_results'] ?? [] as $result) {
                 if ($result['outcome'] !== 'works' && !isset($result['note'])) $errors[] = "$id has a device result for {$result['device']} that doesn't say what happened";
@@ -313,6 +314,11 @@ function render_translated_labels(array $translations): string {
     return $names ? '<p class="translated-names">Name in other languages: ' . implode(', ', $names) . "</p>\n" : '';
 }
 
+function render_label_source(string $source): string {
+    $kind = match (parse_url($source, PHP_URL_HOST) ?: '') { '' => '', 'play.google.com' => 'its store page', 'android.googlesource.com', 'github.com' => 'its source code', default => 'this page' };
+    return '<p class="label-source">' . ($kind === '' ? 'Name shown on ' . html($source) : 'Name from ' . external_link($source, $kind)) . ".</p>\n";
+}
+
 function render_package(string $type, array $item, array $all, ?array $paths = null, ?array $relations = null, ?string $date = null, array $translations = []): string {
     $paths ??= package_paths($all);
     $relations ??= package_relations($all + [$item['id'] => $item]);
@@ -325,6 +331,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     $description = $description === '' ? 'No description is recorded in this snapshot.' : $description;
     $content = '<p class="eyebrow">Package reference</p>' . "\n<h1>$name</h1>\n";
     $content .= '<p class="package-id"><code>' . $id . "</code></p>\n";
+    if (isset($item['label_source'])) $content .= render_label_source($item['label_source']);
     $content .= render_translated_labels($translations['label'] ?? []);
     $content .= '<div class="tags"><a href="../categories/' . $type . '.html">' . $category . '</a><span data-tag="' . $removal . '">' . $status . "</span></div>\n";
     $undo = ' <a href="../reading-guide.html#undo-a-change">How to undo a change</a>';

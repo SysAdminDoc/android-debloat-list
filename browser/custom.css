@@ -71,6 +71,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .metrics span { font-size: 1.4rem; color: var(--adl-muted); }
 .package-id { overflow-wrap: anywhere; margin: 18px 0; }
 .package-id code { font-size: 1.5rem; }
+.label-source { font-size: 1.35rem; color: var(--adl-muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
 .tags span, .tags a { border: 1px solid var(--adl-rule); padding: 5px 12px; border-radius: 6px; font-size: 1.35rem; }
 .tags [data-tag=delete] { color: var(--adl-delete); border-color: currentColor; }

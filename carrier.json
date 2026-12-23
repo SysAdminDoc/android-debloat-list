@@ -181,6 +181,8 @@
     },
     {
         "id": "com.att.deviceunlock",
+        "label": "AT&T Device Unlock",
+        "label_source": "https://play.google.com/store/apps/details?id=com.att.deviceunlock",
         "description": "Device Unlock\nUseless app from AT&T. it's only for unlock device.",
         "removal": "delete"
     },
@@ -278,6 +280,8 @@
     },
     {
         "id": "com.aura.jet.att",
+        "label": "Discovery Hub",
+        "label_source": "https://play.google.com/store/apps/details?id=com.aura.jet.att",
         "description": "AT&T Hub\nApp from AT&T. Installs apps on oobe and its maded by advertising company 'ironSource'.",
         "removal": "delete"
     },
@@ -360,11 +364,15 @@
     },
     {
         "id": "com.claroColombia.contenedor",
+        "label": "Claro",
+        "label_source": "https://play.google.com/store/apps/details?id=com.claroColombia.contenedor",
         "description": "Claro\nIt's something to install apps, but it's an advertising company.",
         "removal": "delete"
     },
     {
         "id": "com.cricketwireless.minus",
+        "label": "Cricket Partner Tab",
+        "label_source": "https://play.google.com/store/apps/details?id=com.cricketwireless.minus",
         "description": "Cricket partner tab? better remove it. It probably have news or partner customization to chrome.",
         "removal": "delete"
     },
@@ -472,6 +480,8 @@
     },
     {
         "id": "com.felicanetworks.mfs",
+        "label": "Osaifu-Keitai Settings",
+        "label_source": "https://play.google.com/store/apps/details?id=com.felicanetworks.mfs",
         "description": "First-time setup for the FeliCa contactless chip on Japanese phones. FeliCa payments still work after it is removed.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
@@ -542,6 +552,8 @@
     },
     {
         "id": "com.kuackmedia.orange",
+        "label": "Altice Music",
+        "label_source": "https://play.google.com/store/apps/details?id=com.kuackmedia.orange",
         "description": "Altice Music\nIt's a music application that allows you to stream music, but it comes pre-installed.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.kuackmedia.orange"
@@ -757,6 +769,8 @@
     },
     {
         "id": "com.naviexpert.NaviExpert",
+        "label": "Nawigacja T-Mobile",
+        "label_source": "https://play.google.com/store/apps/details?id=com.naviexpert.NaviExpert",
         "description": "Navigation T-Mobile",
         "web": [
             "https://play.google.com/store/apps/details?id=com.naviexpert.NaviExpert"
@@ -1244,6 +1258,8 @@
     },
     {
         "id": "com.telcel.contenedor",
+        "label": "Telcel",
+        "label_source": "https://play.google.com/store/apps/details?id=com.telcel.contenedor",
         "description": "Telcel app, Advertising company to get promotions.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.telcel.contenedor"
@@ -1258,6 +1274,8 @@
     },
     {
         "id": "com.telus.checkup",
+        "label": "Mobile Klinik Device Checkup",
+        "label_source": "https://play.google.com/store/apps/details?id=com.telus.checkup",
         "description": "Checkup app (from Mobile Klinik; a Canadian store for buying, selling, and repairing smartphones)\nMainly used to run device-health diagnostics, estimate device value post-diagnostics (for re-selling at a Mobile Klinik location), and finding nearby Mobile Klinik locations to book appointments for device repair. Also contains ads and promotions for new devices and accessories.\nGenerally regarded as bloatware because diagnostics are generic at best, and is eager to request many unnecessary and potentially invasive device permissions.\nSafe to remove if you don't use it, and can be re-downloaded from the Google Play Store at any time.",
         "removal": "delete"
     },
@@ -1313,6 +1331,8 @@
     },
     {
         "id": "com.tracfone.preload.accountservices",
+        "label": "Device Pulse",
+        "label_source": "https://play.google.com/store/apps/details?id=com.tracfone.preload.accountservices",
         "description": "TracPhone / StraightTalk application. It just shows IMEI, SIM, and phone number, as well as a way to see device properties.\nComes preinstalled with any TracPhone or StraightTalk device. It can be downloaded from the playstore if needed for whatever reason.\nHas Approximate and Precise location permissions, and Device ID permission.\nRuns in the background for them to collect data.",
         "removal": "delete"
     },
@@ -1556,11 +1576,15 @@
     },
     {
         "id": "hu.telekom.telekomapp",
+        "label": "Telekom",
+        "label_source": "https://play.google.com/store/apps/details?id=hu.telekom.telekomapp",
         "description": "Telekom\nApp for subscriptions, so bloated (a lot spying) and from T-Mobile",
         "removal": "delete"
     },
     {
         "id": "hu.telekom.telekomtv",
+        "label": "Telekom TV GO",
+        "label_source": "https://play.google.com/store/apps/details?id=hu.telekom.telekomtv",
         "description": "Mobile shopping\nApp for watch tv on phone, so bloated (a lot spying) and from T-Mobile",
         "removal": "delete"
     },
@@ -1601,6 +1625,8 @@
     },
     {
         "id": "pl.tmobile.miboa",
+        "label": "Mój T-Mobile",
+        "label_source": "https://play.google.com/store/apps/details?id=pl.tmobile.miboa",
         "description": "My T-Mobile\nHas login activity and MailBox.\nA lot metrics, analytics.",
         "removal": "delete"
     },
@@ -1643,11 +1669,15 @@
     },
     {
         "id": "telekom.hu.android.mobilvasarlas",
+        "label": "Mobilvásárlás",
+        "label_source": "https://play.google.com/store/apps/details?id=telekom.hu.android.mobilvasarlas",
         "description": "Mobile shopping\nApp for shopping or paying, so bloated and from T-Mobile",
         "removal": "delete"
     },
     {
         "id": "tmobile.hu.android.epgmiab",
+        "label": "Műsorújság",
+        "label_source": "https://play.google.com/store/apps/details?id=tmobile.hu.android.epgmiab",
         "description": "Newsreel\nAnother app to tv things, so bloated and from T-Mobile, not needed",
         "removal": "delete"
     },
@@ -1706,6 +1736,8 @@
     },
     {
         "id": "com.nttdocomo.android.anshinsecurity",
+        "label": "Anshin Security",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.anshinsecurity",
         "description": "Anshin-security (https://www.docomo.ne.jp/service/anshin_security/)\ndocomo's security suite providing virus scanning, spam call/email prevention and so on.\nSafe to remove, but you may want to check https://mydocomo.docomo.ne.jp for subscriptions. Frequently bundled with device insurance service.",
         "web": [
             "https://www.docomo.ne.jp/service/anshin_security/",
@@ -1733,6 +1765,8 @@
     },
     {
         "id": "com.nttdocomo.android.dmenu2",
+        "label": "d menu",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.dmenu2",
         "description": "d-menu\nWeb page shortcut and notification receiver.",
         "removal": "delete"
     },
@@ -1754,6 +1788,8 @@
     },
     {
         "id": "com.nttdocomo.android.idmanager",
+        "label": "d ACCOUNT Settings",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.idmanager",
         "description": "d ACCOUNT Settings\nAccount Settings for d-account, includes an authentication component for other docomo apps.\nSafe to remove if you don't use any docomo services, but ensure you check your login method as you may need this app for two-step authentication when logging in from other devices.",
         "dependencies": [
             "com.nttdocomo.android.docomoset"
@@ -1762,6 +1798,8 @@
     },
     {
         "id": "com.nttdocomo.android.mascot",
+        "label": "my daiz",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.mascot",
         "description": "my daiz (https://www.docomo.ne.jp/service/mydaiz/)\ndocomo's information (e.g. weather, news) app. Also displays a mascot (looks like tofu) on docomo LIVE UX. Requires lots of permissions.",
         "web": [
             "https://www.docomo.ne.jp/service/mydaiz/"
@@ -1770,11 +1808,15 @@
     },
     {
         "id": "com.nttdocomo.android.msg",
+        "label": "+Message",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.msg",
         "description": "+Message\nA messaging app using a carrier-customized RCS implementation by Softbank, au, and docomo. It adds LINE-like features to the standard SMS/RCS.\nSafe to remove, but recommended to have an alternative SMS app for OTPs.\nGoogle Messages is a simpler and more standard alternative.",
         "removal": "delete"
     },
     {
         "id": "com.nttdocomo.android.mymagazine",
+        "label": "SmartNews for docomo",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nttdocomo.android.mymagazine",
         "description": "SmartNews for docomo\nNews app. Special version of SmartNews for docomo user.",
         "removal": "delete"
     },
@@ -1852,6 +1894,8 @@
     },
     {
         "id": "ca.bell.selfserve.mybellmobile",
+        "label": "MyBell",
+        "label_source": "https://play.google.com/store/apps/details?id=ca.bell.selfserve.mybellmobile",
         "description": "Bell's 'award winning' (no source) app for managing your Bell account and services. Useless, especially if you don't use Bell. (https://play.google.com/store/apps/details?id=ca.bell.selfserve.mybellmobile). Note that Bell violates section F.1 of the Canadian Wireless Code by selling locked devices. If you use Bell, switch carriers if possible! Don't support lawbreaking companies.",
         "web": [
             "https://play.google.com/store/apps/details?id=ca.bell.selfserve.mybellmobile"
@@ -1860,6 +1904,8 @@
     },
     {
         "id": "com.quickplay.android.bellmediaplayer",
+        "label": "Bell Fibe TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.quickplay.android.bellmediaplayer",
         "description": "App for watching your Bell Fibe TV on the go. Useless, especially if you don't use Bell. (https://play.google.com/store/apps/details?id=com.quickplay.android.bellmediaplayer). Note that Bell violates section F.1 of the Canadian Wireless Code by selling locked devices. If you use Bell, switch carriers if possible! Don't support lawbreaking companies.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.quickplay.android.bellmediaplayer"
@@ -1873,6 +1919,8 @@
     },
     {
         "id": "com.kddi.android.cmail",
+        "label": "+Message",
+        "label_source": "https://play.google.com/store/apps/details?id=com.kddi.android.cmail",
         "description": "+Message\nA Japanese messaging and e-mail app.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.kddi.android.cmail"
@@ -1891,6 +1939,8 @@
     },
     {
         "id": "com.digitalturbine.android.apps.news.att",
+        "label": "Essentials",
+        "label_source": "https://play.google.com/store/apps/details?id=com.digitalturbine.android.apps.news.att",
         "description": "Essentials\nThis application results in fullscreen advertisements upon unlocking the device.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.digitalturbine.android.apps.news.att&hl=en_US",
@@ -1901,6 +1951,8 @@
     },
     {
         "id": "com.dot.app.sancharsaathi",
+        "label": "Sanchar Saathi",
+        "label_source": "https://play.google.com/store/apps/details?id=com.dot.app.sancharsaathi",
         "description": "Spyware billed as citizen-centric safety tool that is required by Goverment of India be pre-installed.",
         "web": [
             "https://www.reuters.com/sustainability/boards-policy-regulation/what-is-indias-politically-contentious-sanchar-saathi-cyber-safety-app-2025-12-02"
@@ -1914,6 +1966,8 @@
     },
     {
         "id": "com.fivemobile.myaccount",
+        "label": "MyRogers",
+        "label_source": "https://play.google.com/store/apps/details?id=com.fivemobile.myaccount",
         "description": "App for managing your Rogers account.\nRogers violates section F.1 of Canada's Wireless Code, they refuse to unlock devices sold before December 1, 2017, even if it doesn't affect you, don't support practices like this! Switch to another carrier (such as Telus) if possible.",
         "removal": "delete"
     },

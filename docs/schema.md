@@ -8,6 +8,7 @@ Package records live in five UTF-8 JSON arrays. An ID must be unique across all 
 | `description` | string, required | Research notes about the package. |
 | `removal` | string, required | One of the four recorded classifications below. |
 | `label` | string, optional | Readable English name. The browser falls back to the ID. |
+| `label_source` | string, optional | Where the label was read: a link to the app's source code or store page, or the phone and Android version that showed it. Older labels don't have one. |
 | `dependencies` | string array, optional | Packages this record says the app depends on. One that isn't listed has to be explained in the description or warning. |
 | `required_by` | string array, optional | Packages this record says depend on the app. |
 | `warning` | string, optional | Additional consequences or qualifications. |

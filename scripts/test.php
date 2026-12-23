@@ -219,6 +219,13 @@ try {
     $row = lookup_data(['all' => ['com.example.package' => $english], 'suggestions' => [], 'translations' => $translated], ['com.example.package' => 'com.example.package'])['packages'][0];
     check(str_contains($row[4], 'راديو'), 'Search finds a package by its translated name');
 
+    $fails(['label_source' => 'https://example.org/'], 'no label', 'Label source without a label rejected');
+    $fails(['label' => 'Example', 'label_source' => 'ftp://example.org/'], '`label_source`', 'Label source with another kind of link rejected');
+    check(str_contains(render_package('aosp', $fixture + ['label' => 'Example', 'label_source' => 'Example Phone (EX-1), Android 16'], []), 'Name shown on Example Phone (EX-1), Android 16.'), 'Page names the phone a label was read on');
+    check(str_contains(render_package('aosp', $fixture + ['label' => 'Example', 'label_source' => 'https://play.google.com/store/apps/details?id=com.example.package'], []), 'Name from <a href="https://play.google.com/store/apps/details?id=com.example.package">its store page</a>.'), 'Page links to the page a label was read on');
+    $wrong = array_keys(array_filter($data['all'], fn($item) => isset($item['label_source']) && ($item['label'] === $item['id'] || str_contains($item['label_source'], 'play.google.com') && !str_ends_with($item['label_source'], "?id={$item['id']}"))));
+    check($wrong === [], "A label with a source is a real name, and a store link is the package's own" . ($wrong ? ': ' . implode(', ', $wrong) : ''));
+
     $dep = array_replace($fixture, ['dependencies' => ['com.android.systemui', 'not.in.snapshot']]);
     $html = render_package('aosp', $dep, $data['all']);
     check(str_contains($html, 'href="com.android.systemui.html"'), 'Known dependency gets a working local target');

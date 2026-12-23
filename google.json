@@ -48,14 +48,16 @@
     },
     {
         "id": "com.android.hotwordenrollment.okgoogle",
-        "label": "OK Google enrollment",
-        "description": "\"OK Google\" detection service that hears everything.",
+        "label": "OK Google Hotword",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "\"OK Google\" detection service that hears everything.\nThis list used to call it \"OK Google enrollment\".",
         "removal": "delete"
     },
     {
         "id": "com.android.hotwordenrollment.xgoogle",
-        "label": "Google Assistant",
-        "description": "Formerly, X Google enrollment. \"OK Google\" detection service that hears everything.",
+        "label": "Hey Google Hotword",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Formerly, X Google enrollment. \"OK Google\" detection service that hears everything.\nThis list used to call it \"Google Assistant\".",
         "removal": "delete"
     },
     {
@@ -170,6 +172,8 @@
     },
     {
         "id": "com.google.android.accessibility.soundamplifier",
+        "label": "Sound Amplifier",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier",
         "description": "Accessibility sound amplifier (https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier"
@@ -649,8 +653,9 @@
     },
     {
         "id": "com.google.android.apps.restore",
-        "label": "Data Restore Tool",
-        "description": "The backup restore wizard used for pulling Android system backups from your Google account.\nRuns on boot.\nYou only need this if you factory restore, in which case it’s automatically re-enabled for you.",
+        "label": "Android Switch",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "The backup restore wizard used for pulling Android system backups from your Google account.\nRuns on boot.\nYou only need this if you factory restore, in which case it’s automatically re-enabled for you.\nThis list used to call it \"Data Restore Tool\".",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.restore"
         ],
@@ -690,6 +695,8 @@
     },
     {
         "id": "com.google.android.apps.security.securityhub",
+        "label": "Security Hub",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.security.securityhub",
         "description": "Checks security your phone(you can find it in settings). Not very useful.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.security.securityhub"
@@ -758,6 +765,8 @@
     },
     {
         "id": "com.google.android.apps.tycho",
+        "label": "Google Fi Wireless",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.tycho",
         "description": "Google Fi Wireless",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.tycho"
@@ -808,6 +817,8 @@
     },
     {
         "id": "com.google.android.apps.weather",
+        "label": "Weather",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.weather",
         "description": "The new Weather app by Google. If removed, \"At a Glance\" and the lock screen will still redirect to the Google app (like before).",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.weather"
@@ -902,6 +913,8 @@
     },
     {
         "id": "com.google.android.as.oss",
+        "label": "Private Compute Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.as.oss",
         "description": "Private Compute Services. On-device behavior analysis\nEnables live caption, music recognition and smart replies.\nSeems to be a dependency of System Intelligence.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.as.oss",
@@ -1062,6 +1075,8 @@
     },
     {
         "id": "com.google.android.gms.supervision",
+        "label": "System parental controls",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.gms.supervision",
         "description": "Family Link parental controls\nIt has something to Family Link parental controls.\nIntroduced in android 13.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.gms.supervision"
@@ -1102,6 +1117,8 @@
     },
     {
         "id": "com.google.android.healthconnect.controller",
+        "label": "Health Connect",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Health Connect by Android gives you a simple way to share data between your health, fitness, and wellbeing apps without compromising on privacy.\nOnce you've downloaded Health Connect, you can access it through your settings by going to Settings > Apps > Health Connect, or from your Quick Settings menu.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata"
@@ -1775,6 +1792,8 @@
     },
     {
         "id": "com.google.mainline.telemetry",
+        "label": "Support components",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Contains data on which versions of modules are installed. Google Play uses this data to determine if updates are available for the modules, and to show which security patch is installed.\nThis module doesn’t contain active code and has no functionality on its own.\nAnyway I wont trust it when adservices are also in mainline.",
         "web": [
             "https://www.xda-developers.com/android-project-mainline-modules-explanation/",
@@ -1925,6 +1944,8 @@
     },
     {
         "id": "com.google.android.apps.photosgo",
+        "label": "Gallery",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.photosgo",
         "description": "Google Gallery (https://play.google.com/store/apps/details?id=com.google.android.apps.photosgo)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.photosgo"

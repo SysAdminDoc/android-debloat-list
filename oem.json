@@ -88,6 +88,8 @@
     },
     {
         "id": "android.autoinstalls.config.samsung",
+        "label": "ConfigAPK",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "AutoInstalls a set of OEM apps on device setup (first boot/factory reset).",
         "removal": "delete"
     },
@@ -252,6 +254,8 @@
     },
     {
         "id": "android.ext.services",
+        "label": "Android Services Library",
+        "label_source": "https://android.googlesource.com/platform/packages/modules/ExtServices/+/refs/tags/android-16.0.0_r1/java/res/values/strings.xml",
         "description": "Looks like useless BUT you risk bootloop phone.",
         "removal": "unsafe"
     },
@@ -422,6 +426,8 @@
     },
     {
         "id": "blibli.mobile.commerce",
+        "label": "Blibli",
+        "label_source": "https://play.google.com/store/apps/details?id=blibli.mobile.commerce",
         "description": "Blibli Belanja Online Mall\nChinese payment blipay",
         "web": [
             "https://play.google.com/store/apps/details?id=blibli.mobile.commerce"
@@ -903,6 +909,8 @@
     },
     {
         "id": "cn.wps.moffice_eng",
+        "label": "WPS Office",
+        "label_source": "https://play.google.com/store/apps/details?id=cn.wps.moffice_eng",
         "description": "WPS Office\nChinese WPS Office pre-installed on Xiaomi devices.",
         "removal": "delete"
     },
@@ -927,6 +935,8 @@
     },
     {
         "id": "com.Qunar",
+        "label": "Qunar Travel",
+        "label_source": "https://play.google.com/store/apps/details?id=com.Qunar",
         "description": "Chinese partner app 'Qunar Travel'.",
         "removal": "delete"
     },
@@ -1154,6 +1164,8 @@
     },
     {
         "id": "com.amazon.amazonvideo.livingroom",
+        "label": "Prime Video",
+        "label_source": "https://play.google.com/store/apps/details?id=com.amazon.amazonvideo.livingroom",
         "description": "Prime video",
         "web": [
             "https://play.google.com/store/apps/details?id=com.amazon.amazonvideo.livingroom&hl=en&gl=US"
@@ -2549,6 +2561,8 @@
     },
     {
         "id": "com.android.camera2",
+        "label": "Camera",
+        "label_source": "https://android.googlesource.com/platform/packages/apps/Camera2/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
         "description": "Xiaomi Camera (I don't know why they kept this package name. It's really confusing.)\nIt's a proprietary app based on the AOSP sources:\nhttps://android.googlesource.com/platform/packages/apps/Camera2/+/master/src/com/android/camera\n",
         "web": [
             "https://android.googlesource.com/platform/packages/apps/Camera2/+/master/src/com/android/camera"
@@ -2568,6 +2582,8 @@
     },
     {
         "id": "com.android.cameraextensions",
+        "label": "CameraExtensionsProxy",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/packages/services/CameraExtensionsProxy/res/values/strings.xml",
         "description": "CameraExtensionsProxy.\nCamera-related third-party apps can call Android camera extensions such as Portrait, Night Mode, and HDR, which doesn't seem to work significantly on MIUI.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
@@ -2615,6 +2631,8 @@
     },
     {
         "id": "com.android.compos.payload",
+        "label": "CompOS",
+        "label_source": "https://android.googlesource.com/platform/packages/modules/Virtualization/+/refs/tags/android-16.0.0_r1/build/compos/CompOSPayloadApp/AndroidManifest.xml",
         "description": "CompOS\nHas something to 'com.android.compos'.",
         "removal": "caution"
     },
@@ -2783,6 +2801,8 @@
     },
     {
         "id": "com.android.messaging",
+        "label": "Messaging",
+        "label_source": "https://android.googlesource.com/platform/packages/apps/Messaging/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
         "description": "Android default messaging app",
         "removal": "replace"
     },
@@ -3173,6 +3193,8 @@
     },
     {
         "id": "com.android.providers.tv",
+        "label": "TV Storage",
+        "label_source": "https://android.googlesource.com/platform/packages/providers/TvProvider/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
         "description": "TV Storage\nProvides TV listings.",
         "removal": "unsafe"
     },
@@ -3581,11 +3603,15 @@
     },
     {
         "id": "com.android.theme.color.black",
+        "label": "Black",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorBlackOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
     {
         "id": "com.android.theme.color.cinnamon",
+        "label": "Cinnamon",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorCinnamonOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
@@ -3606,6 +3632,8 @@
     },
     {
         "id": "com.android.theme.color.green",
+        "label": "Green",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorGreenOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
@@ -3616,11 +3644,15 @@
     },
     {
         "id": "com.android.theme.color.ocean",
+        "label": "Ocean",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorOceanOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
     {
         "id": "com.android.theme.color.orchid",
+        "label": "Orchid",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorOrchidOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
@@ -3631,6 +3663,8 @@
     },
     {
         "id": "com.android.theme.color.purple",
+        "label": "Purple",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorPurpleOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
@@ -3651,6 +3685,8 @@
     },
     {
         "id": "com.android.theme.color.space",
+        "label": "Space",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/AccentColorSpaceOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "delete"
     },
@@ -3686,66 +3722,92 @@
     },
     {
         "id": "com.android.theme.icon.roundedrect",
+        "label": "Rounded Rectangle",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconShapeRoundedRectOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon.squircle",
+        "label": "Squircle",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconShapeSquircleOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon.teardrop",
+        "label": "Teardrop",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconShapeTeardropOverlay/res/values/strings.xml",
         "description": "Android color accent only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.circular.android",
+        "label": "Circular",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackCircularAndroidOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.circular.launcher",
+        "label": "Circular",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackCircularLauncherOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.circular.settings",
+        "label": "Circular",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackCircularSettingsOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.circular.systemui",
+        "label": "Circular",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackCircularSystemUIOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.circular.themepicker",
+        "label": "Circular",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackCircularThemePickerOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.filled.android",
+        "label": "Filled",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackFilledAndroidOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.filled.launcher",
+        "label": "Filled",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackFilledLauncherOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.filled.settings",
+        "label": "Filled",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackFilledSettingsOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.filled.systemui",
+        "label": "Filled",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackFilledSystemUIOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.filled.themepicker",
+        "label": "Filled",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackFilledThemePickerOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
@@ -3776,16 +3838,22 @@
     },
     {
         "id": "com.android.theme.icon_pack.rounded.android",
+        "label": "Rounded",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackRoundedAndroidOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.rounded.launcher",
+        "label": "Rounded",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackRoundedLauncherOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
     {
         "id": "com.android.theme.icon_pack.rounded.settings",
+        "label": "Rounded",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/overlays/IconPackRoundedSettingsOverlay/AndroidManifest.xml",
         "description": "Android icon pack only for google pixel or aosp or motorola",
         "removal": "replace"
     },
@@ -3884,6 +3952,8 @@
     },
     {
         "id": "com.android.tv.settings",
+        "label": "Settings",
+        "label_source": "https://android.googlesource.com/platform/packages/apps/TvSettings/+/refs/tags/android-16.0.0_r1/Settings/res/values/strings.xml",
         "description": "Needed for settings.",
         "removal": "unsafe"
     },
@@ -4121,6 +4191,8 @@
     },
     {
         "id": "com.apple.atve.sony.appletv",
+        "label": "Apple TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.apple.atve.sony.appletv",
         "description": "Apple Tv app on android Tv. Can be removed without any problem",
         "removal": "delete"
     },
@@ -4282,6 +4354,8 @@
     },
     {
         "id": "com.asus.calculator",
+        "label": "Calculator",
+        "label_source": "https://play.google.com/store/apps/details?id=com.asus.calculator",
         "description": "Calculator - unit converter (https://play.google.com/store/apps/details?id=com.asus.calculator)\nHas more permissions than a Calculator app reasonably should have.\nConnects to a few Google and currency exchange-rate servers.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.asus.calculator",
@@ -4328,6 +4402,8 @@
     },
     {
         "id": "com.asus.deskclock",
+        "label": "ASUS Digital Clock & Widget",
+        "label_source": "https://play.google.com/store/apps/details?id=com.asus.deskclock",
         "description": "ASUS Digital Clock & Widget\nContains google analytics.",
         "removal": "replace"
     },
@@ -4399,6 +4475,8 @@
     },
     {
         "id": "com.asus.ia.asusapp",
+        "label": "MyASUS",
+        "label_source": "https://play.google.com/store/apps/details?id=com.asus.ia.asusapp",
         "description": "My Asus (https://play.google.com/store/apps/details?id=com.asus.ia.asusapp)\nAsus service center (support + store)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.asus.ia.asusapp"
@@ -4691,6 +4769,8 @@
     },
     {
         "id": "com.asus.weathertime",
+        "label": "ASUS Weather",
+        "label_source": "https://play.google.com/store/apps/details?id=com.asus.weathertime",
         "description": "ASUS Weather\nit's for weather. Have Firebase Analytics.",
         "removal": "delete"
     },
@@ -4711,6 +4791,8 @@
     },
     {
         "id": "com.autonavi.minimap",
+        "label": "Amap",
+        "label_source": "https://play.google.com/store/apps/details?id=com.autonavi.minimap",
         "description": "高德地图 (Yeah no english translation) (https://play.google.com/store/apps/details?id=com.autonavi.minimap)\nXiaomi GPS\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.autonavi.minimap"
@@ -4719,6 +4801,8 @@
     },
     {
         "id": "com.baidu.BaiduMap",
+        "label": "Baidu Map",
+        "label_source": "https://play.google.com/store/apps/details?id=com.baidu.BaiduMap",
         "description": "Chinese Baidu Map.",
         "removal": "delete"
     },
@@ -4761,6 +4845,8 @@
     },
     {
         "id": "com.baidu.searchbox",
+        "label": "Baidu",
+        "label_source": "https://play.google.com/store/apps/details?id=com.baidu.searchbox",
         "description": "百度 (https://play.google.com/store/apps/details?id=com.baidu.searchbox)\nBaidu App search engine.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.baidu.searchbox"
@@ -4830,6 +4916,8 @@
     },
     {
         "id": "com.bbk.theme",
+        "label": "Themes",
+        "label_source": "https://play.google.com/store/apps/details?id=com.bbk.theme",
         "description": "Vivo theme (https://play.google.com/store/apps/details?id=com.bbk.theme)\nLets you add new themes, fonts and wallpapers.\nIt has annoying notifications that cannot be disabled by going to the app settings. This app use 50 permissions and can install packages (REQUEST_INSTALL_PACKAGES)\nNote: Removing this app will prevent you to change themes.\n\nPithus analysis: https://beta.pithus.org/report/0f15055131637d3dbc55d3a49b8e79b4f76ca09871abf9eb43b5f88afde11800",
         "web": [
             "https://play.google.com/store/apps/details?id=com.bbk.theme",
@@ -4895,6 +4983,8 @@
     },
     {
         "id": "com.casper.turkiye",
+        "label": "Casper Türkiye",
+        "label_source": "https://play.google.com/store/apps/details?id=com.casper.turkiye",
         "description": "Support app for Casper, see https://play.google.com/store/apps/details?id=com.casper.turkiye&hl=en",
         "web": [
             "https://play.google.com/store/apps/details?id=com.casper.turkiye&hl=en"
@@ -4998,6 +5088,8 @@
     },
     {
         "id": "com.coloros.alarmclock",
+        "label": "Clock",
+        "label_source": "https://play.google.com/store/apps/details?id=com.coloros.alarmclock",
         "description": "Stock Clock app.",
         "removal": "replace"
     },
@@ -5187,6 +5279,8 @@
     },
     {
         "id": "com.coloros.gallery3d",
+        "label": "OPPO Photos",
+        "label_source": "https://play.google.com/store/apps/details?id=com.coloros.gallery3d",
         "description": "Gallery\nStock gallery app.",
         "removal": "replace"
     },
@@ -5354,6 +5448,8 @@
     },
     {
         "id": "com.coloros.pictorial",
+        "label": "ColorOS Pictorial",
+        "label_source": "https://play.google.com/store/apps/details?id=com.coloros.pictorial",
         "description": "LockscreenMagazine\nRemoval will result in no longer being able to access Lockscreen settings.\n",
         "removal": "unsafe"
     },
@@ -5409,6 +5505,8 @@
     },
     {
         "id": "com.coloros.scenemode",
+        "label": "Simple mode",
+        "label_source": "https://play.google.com/store/apps/details?id=com.coloros.scenemode",
         "description": "Scene mode and simple mode",
         "removal": "delete"
     },
@@ -5536,6 +5634,8 @@
     },
     {
         "id": "com.coloros.weather.service",
+        "label": "WeatherService",
+        "label_source": "https://play.google.com/store/apps/details?id=com.coloros.weather.service",
         "description": "Name indicates it's for the weather, but removing this causes the screen to flash and the phone will eventually become unresponsive.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/585"
@@ -5662,6 +5762,8 @@
     },
     {
         "id": "com.dropbox.android",
+        "label": "Dropbox",
+        "label_source": "https://play.google.com/store/apps/details?id=com.dropbox.android",
         "description": "dropbox app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.dropbox.android"
@@ -5713,6 +5815,8 @@
     },
     {
         "id": "com.eg.android.AlipayGphone",
+        "label": "Alipay",
+        "label_source": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone",
         "description": "Chinese Alipay app.",
         "removal": "delete"
     },
@@ -6384,11 +6488,15 @@
     },
     {
         "id": "com.facemoji.lite.transsion",
+        "label": "Emoji Keyboard",
+        "label_source": "https://play.google.com/store/apps/details?id=com.facemoji.lite.transsion",
         "description": "Emoji Keyboard\nHave ads and it's not good for privacy.\nWARNING: On Infinix phones, this package is a hard dependency to show keyboard after initial reboot/startup. Without it, even if you have another keyboard installed, no keyboard will show.\nDon't remove if you're using an Infinix phone and need to enter password after boot.",
         "removal": "replace"
     },
     {
         "id": "com.facemoji.lite.xiaomi",
+        "label": "Emoji Keyboard",
+        "label_source": "https://play.google.com/store/apps/details?id=com.facemoji.lite.xiaomi",
         "description": "Xiaomi keyboard\nHave ads and analytics.\nBetter alternative: https://f-droid.org/en/packages/dev.patrickgold.florisboard/",
         "web": [
             "https://f-droid.org/en/packages/dev.patrickgold.florisboard/"
@@ -6397,6 +6505,8 @@
     },
     {
         "id": "com.facemoji.lite.xiaomi.gp",
+        "label": "Emoji Keyboard Lite",
+        "label_source": "https://play.google.com/store/apps/details?id=com.facemoji.lite.xiaomi.gp",
         "description": "Facemoji Keyboard Lite for Xiaomi - Emoji & Theme  (https://play.google.com/store/apps/details?id=com.facemoji.lite.xiaomi.gp)\nEmoji keyboard\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.facemoji.lite.xiaomi.gp"
@@ -6555,6 +6665,8 @@
     },
     {
         "id": "com.funbase.xradio",
+        "label": "FM",
+        "label_source": "https://play.google.com/store/apps/details?id=com.funbase.xradio",
         "description": "WOW FM\nApp for FMRadio",
         "removal": "replace"
     },
@@ -6565,6 +6677,8 @@
     },
     {
         "id": "com.futuredial.asusdatatransfer",
+        "label": "ASUS Phone Clone",
+        "label_source": "https://play.google.com/store/apps/details?id=com.futuredial.asusdatatransfer",
         "description": "ASUS Phone Clone\nit's app to move your data to new or old phone.",
         "removal": "delete"
     },
@@ -6586,6 +6700,8 @@
     },
     {
         "id": "com.gameloft.android.ANMP.GloftA9HM",
+        "label": "Asphalt Legends",
+        "label_source": "https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM",
         "description": "Asphalt 9: Legends",
         "removal": "delete"
     },
@@ -6659,11 +6775,15 @@
     },
     {
         "id": "com.google.ambient.streaming",
+        "label": "Cross-Device Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.ambient.streaming",
         "description": "Access and use your Android phone's apps from your Chromebook",
         "removal": "delete"
     },
     {
         "id": "com.google.android.accessibility.switchaccess",
+        "label": "Switch Access",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.accessibility.switchaccess",
         "description": "Switch Access",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.accessibility.switchaccess&hl=en_US"
@@ -6672,6 +6792,8 @@
     },
     {
         "id": "com.google.android.aicore",
+        "label": "Android AICore",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.aicore",
         "description": "AI Core\nLooks like AI things but code means nothing about AI or Performance.\nhttps://developer.android.com/ml/aicore Android apps can access this package for Google Gemini.",
         "web": [
             "https://developer.android.com/ml/aicore"
@@ -6680,6 +6802,8 @@
     },
     {
         "id": "com.google.android.apps.accessibility.voiceaccess",
+        "label": "Voice Access",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.accessibility.voiceaccess",
         "description": "Voice Access\nHelps anyone who has difficulty manipulating a touch screen (e.g. due to paralysis, tremor, or temporary injury) use their Android device by voice.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.accessibility.voiceaccess"
@@ -6693,6 +6817,8 @@
     },
     {
         "id": "com.google.android.apps.camera.services",
+        "label": "Pixel Camera Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.camera.services",
         "description": "Pixel Camera Services\nExperimental stuff, Camera Calibration.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1191"
@@ -6733,6 +6859,8 @@
     },
     {
         "id": "com.google.android.apps.healthdata",
+        "label": "Health Connect",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata",
         "description": "Useless frameworks and it's not needed for Health Connect.",
         "removal": "delete"
     },
@@ -6751,6 +6879,8 @@
     },
     {
         "id": "com.google.android.apps.mediashell",
+        "label": "Google Cast",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.mediashell",
         "description": "Chromecast built-in\nNeeded to support broadcast?",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.mediashell&hl=en&gl=US"
@@ -6759,11 +6889,15 @@
     },
     {
         "id": "com.google.android.apps.pixel.support",
+        "label": "Pixel Troubleshooting",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.pixel.support",
         "description": "Pixel Troubleshooting\nThere's Battery diagnostics also google, tiktok? account load.",
         "removal": "delete"
     },
     {
         "id": "com.google.android.apps.pixelmigrate",
+        "label": "Data Transfer Tool",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.pixelmigrate",
         "description": "Data Transfer Tool\nIt's probably restore apps on setup wizard first-boot setup.",
         "removal": "delete"
     },
@@ -6774,11 +6908,15 @@
     },
     {
         "id": "com.google.android.apps.tips",
+        "label": "My Pixel",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.tips",
         "description": "Pixel Tips\na lot bloated.",
         "removal": "delete"
     },
     {
         "id": "com.google.android.apps.tv.dreamx",
+        "label": "Google TV Ambient Mode",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.dreamx",
         "description": "Ambient Mode\nRunning wallpapers from this app like a slideshow.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.dreamx&hl=en&gl=US"
@@ -6787,6 +6925,8 @@
     },
     {
         "id": "com.google.android.apps.tv.launcherx",
+        "label": "Google TV Home",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx",
         "description": "Google TV\nLauncher to TV, there's no replace probably.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx&hl=en&gl=US"
@@ -6810,6 +6950,8 @@
     },
     {
         "id": "com.google.android.apps.wearables.maestro.companion",
+        "label": "Google Pixel Buds",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.wearables.maestro.companion",
         "description": "Google Pixel Buds\nSet up and manage your Pixel Buds right from your Android 6.0+ device with the Google Pixel Buds app.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.wearables.maestro.companion"
@@ -6818,6 +6960,8 @@
     },
     {
         "id": "com.google.android.apps.work.clouddpc",
+        "label": "Android Device Policy",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.work.clouddpc",
         "description": "Device Policy\nwork apps handling",
         "removal": "delete"
     },
@@ -6828,6 +6972,8 @@
     },
     {
         "id": "com.google.android.backdrop",
+        "label": "Backdrop Daydream",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.backdrop",
         "description": "Needed for screensaver.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.backdrop&hl=en&gl=US"
@@ -7005,6 +7151,8 @@
     },
     {
         "id": "com.google.android.katniss",
+        "label": "Google app for Android TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.katniss",
         "description": "Google app, no replacement?",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.katniss&hl=en&gl=US"
@@ -7215,6 +7363,8 @@
     },
     {
         "id": "com.google.android.tv",
+        "label": "Live Channels",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.tv",
         "description": "Live Channels\nTV tuner and watching stuff, sadly has google analytics.",
         "removal": "caution"
     },
@@ -7240,6 +7390,8 @@
     },
     {
         "id": "com.google.android.tv.remote.service",
+        "label": "Android TV Remote Service",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service",
         "description": "Android TV Remote Service, pairing requests from your phone.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.tv.remote.service&hl=en&gl=US"
@@ -7253,6 +7405,8 @@
     },
     {
         "id": "com.google.android.tvlauncher",
+        "label": "Android TV Home",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.tvlauncher",
         "description": "Android TV Home",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.tvlauncher&hl=en&gl=US",
@@ -7263,6 +7417,8 @@
     },
     {
         "id": "com.google.android.tvrecommendations",
+        "label": "Android TV Core Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.tvrecommendations",
         "description": "Android TV Core Services\nSometimes has only Notification to Android11UpgradeReceiver,\nand on some TV's has a lot frameworks, it's weird.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.tvrecommendations&hl=en&gl=US"
@@ -7281,6 +7437,8 @@
     },
     {
         "id": "com.google.android.wearable.assistant",
+        "label": "Google Gemini on Wear OS",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.wearable.assistant",
         "description": "Google Assistant for Android wearables (https://play.google.com/store/apps/details?id=com.google.android.wearable.assistant)\n\nHas obviously all the dangerous permissions: https://beta.pithus.org/report/efccf27aa68d9c263e4288d38af76f855b5fd4156034ebdaabeb185d8c4f1411",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.wearable.assistant",
@@ -7295,6 +7453,8 @@
     },
     {
         "id": "com.google.android.wearable.healthservices",
+        "label": "Health Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.wearable.healthservices",
         "description": "Health Services by Google\n (https://play.google.com/store/apps/details?id=com.google.android.wearable.healthservices)\n\nDisabling this on a Watch5 broke heart rate measuring and some workouts.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.wearable.healthservices"
@@ -7313,6 +7473,8 @@
     },
     {
         "id": "com.google.android.youtube.tv",
+        "label": "YouTube for Android TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.youtube.tv",
         "description": "YouTube app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.youtube.tv&hl=en_US"
@@ -7321,6 +7483,8 @@
     },
     {
         "id": "com.google.android.youtube.tvmusic",
+        "label": "YouTube Music",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.youtube.tvmusic",
         "description": "YouTube Music",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.youtube.tvmusic&hl=en&gl=US"
@@ -7480,11 +7644,15 @@
     },
     {
         "id": "com.heytap.headset",
+        "label": "HeyMelody",
+        "label_source": "https://play.google.com/store/apps/details?id=com.heytap.headset",
         "description": "HeyTap Melody App used to manage Oppo Bluetooth Earphones.",
         "removal": "replace"
     },
     {
         "id": "com.heytap.htms",
+        "label": "Mobile Services",
+        "label_source": "https://play.google.com/store/apps/details?id=com.heytap.htms",
         "description": "Mobile Services\nMobile services (removal may not be able to log in to OPPO account).",
         "removal": "caution"
     },
@@ -7560,6 +7728,8 @@
     },
     {
         "id": "com.heytap.themestore",
+        "label": "Theme",
+        "label_source": "https://play.google.com/store/apps/details?id=com.heytap.themestore",
         "description": "Theme Store with 73 permissions! (including CAMERA, CALL_PHONE, READ_CONTACTS, REQUEST_INSTALL_PACKAGES...) and 2 trackers.\n\nPithus analysis: https://beta.pithus.org/report/e8c4fc2bae420cf5f094ce914f25accdede5152f9d801db6eb32a4020a7726b2",
         "web": [
             "https://beta.pithus.org/report/e8c4fc2bae420cf5f094ce914f25accdede5152f9d801db6eb32a4020a7726b2"
@@ -7568,6 +7738,8 @@
     },
     {
         "id": "com.heytap.usercenter",
+        "label": "Account Center",
+        "label_source": "https://play.google.com/store/apps/details?id=com.heytap.usercenter",
         "description": "Login service for various HeyTap related services like HeyTap Cloud etc.\nNeeded if you want to join Early Access Testing for new ColorOS/RealmeUI\n\n[APK NEEDED]",
         "removal": "replace"
     },
@@ -7663,6 +7835,8 @@
     },
     {
         "id": "com.hiya.star",
+        "label": "Hiya Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "also called android-ss-service-lib (Samsung-exclusive)\nThird-party that provides caller profile information to help consumers identify incoming calls and block unwanted ones.\nNOTE : Never trust a company which promotes spam blocking features\n\nHave a look at their privacy policy. That's... pretty scary : https://hiya.com/fr/hiya-data-policy\nNeeded for Samsung Smart Call (com.samsung.android.smartcallprovider)",
         "removal": "delete",
         "required_by": [
@@ -7705,6 +7879,8 @@
     },
     {
         "id": "com.hmdglobal.support",
+        "label": "My Device by HMD",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hmdglobal.support",
         "description": "My Phone (https://play.google.com/store/apps/details?id=com.hmdglobal.support)\nLets you join the Nokia phones community, get app recommendations, explore your phone’s user guide and more.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.hmdglobal.support"
@@ -9323,6 +9499,8 @@
     },
     {
         "id": "com.infinix.xshare",
+        "label": "XShare",
+        "label_source": "https://play.google.com/store/apps/details?id=com.infinix.xshare",
         "description": "XShare\nIts app for Transfer & Share files, also has ads.",
         "removal": "delete"
     },
@@ -10950,6 +11128,8 @@
     },
     {
         "id": "com.mi.android.globalFileexplorer",
+        "label": "File Manager",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.android.globalFileexplorer",
         "description": "Xiaomi Files Manager (https://play.google.com/store/apps/details?id=com.mi.android.globalFileexplorer)\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.android.globalFileexplorer"
@@ -10958,6 +11138,8 @@
     },
     {
         "id": "com.mi.android.globallauncher",
+        "label": "POCO Launcher",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher",
         "description": "Poco Launcher\nSystem Launcher for POCO Phone, the way icons apps are organized and displayed.\nIf you remove this package you will loose navigation gestures and recent apps view.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher"
@@ -10985,6 +11167,8 @@
     },
     {
         "id": "com.mi.global.bbs",
+        "label": "Xiaomi Community",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.global.bbs",
         "description": "Mi Community (https://play.google.com/store/apps/details?id=com.mi.global.bbs)\nXiaomi Forum app\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.global.bbs"
@@ -10993,6 +11177,8 @@
     },
     {
         "id": "com.mi.global.pocobbs",
+        "label": "POCO Community",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.global.pocobbs",
         "description": "Poco Community\nIt's only a forum and community app for POCO phones.",
         "removal": "delete"
     },
@@ -11006,6 +11192,8 @@
     },
     {
         "id": "com.mi.global.shop",
+        "label": "Mi Store",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.global.shop",
         "description": "Mi Store (https://play.google.com/store/apps/details?id=com.mi.global.shop)\nXiaomi app store\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.global.shop"
@@ -11019,6 +11207,8 @@
     },
     {
         "id": "com.mi.globalbrowser",
+        "label": "Mi Browser",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.globalbrowser",
         "description": "Mi Browser\nPrivacy nightmare. You really should use something else.\n\nNote: Since MIUI 12, you can no longer uninstall this app. Disabling it still works fine.",
         "web": [
             "https://www.xda-developers.com/xiaomi-mi-web-browser-pro-mint-collecting-browsing-data-incognito-mode/"
@@ -11033,6 +11223,8 @@
     },
     {
         "id": "com.mi.globalminusscreen",
+        "label": "App Vault",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mi.globalminusscreen",
         "description": "Xiaomi App Vault",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.android.globalminusscreen&gl=US"
@@ -11209,6 +11401,8 @@
     },
     {
         "id": "com.mitv.tvhome.atv",
+        "label": "Xiaomi PatchWall",
+        "label_source": "https://play.google.com/store/apps/details?id=com.mitv.tvhome.atv",
         "description": "PatchWall\nIs it a spyware app? People recommend removing it.",
         "removal": "delete"
     },
@@ -11302,6 +11496,8 @@
     },
     {
         "id": "com.miui.android.fashiongallery",
+        "label": "Mi Wallpaper Carousel",
+        "label_source": "https://play.google.com/store/apps/details?id=com.miui.android.fashiongallery",
         "description": "Mi Wallpaper Carousel (https://play.google.com/store/apps/details?id=com.miui.android.fashiongallery)\nA lockscreen customization app. Displays a new photo every on your lock screen every time you turn ON your screen.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.miui.android.fashiongallery"
@@ -11560,6 +11756,8 @@
     },
     {
         "id": "com.miui.huanji",
+        "label": "Mi Mover",
+        "label_source": "https://play.google.com/store/apps/details?id=com.miui.huanji",
         "description": "Lets you transfer your contacts, messages, personal files, all the installed apps (but not it's data). Also all the settings (app + system) from an Android phone to a Xiaomi phone.\nThe two phones will establish a direct Wi-Fi connection.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.miui.huanji"
@@ -12261,6 +12459,8 @@
     },
     {
         "id": "com.monotype.android.font.samsungone",
+        "label": "SamsungOne",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung One font\n",
         "removal": "delete"
     },
@@ -12611,6 +12811,8 @@
     },
     {
         "id": "com.motorola.audiorecorder",
+        "label": "Recorder",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.audiorecorder",
         "description": "Audio recorder\nStock Audio recorder for Motorola",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.audiorecorder"
@@ -12687,6 +12889,8 @@
     },
     {
         "id": "com.motorola.camera3",
+        "label": "Moto Camera 3",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.camera3",
         "description": "Moto Camera 3\nMoto camera app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.camera3"
@@ -12700,6 +12904,8 @@
     },
     {
         "id": "com.motorola.camera3.content.ai",
+        "label": "Moto Camera Content 3",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.camera3.content.ai",
         "description": "This package is related to Motorola's camera application, specifically focusing on AI (artificial intelligence) features.",
         "removal": "replace"
     },
@@ -13048,6 +13254,8 @@
     },
     {
         "id": "com.motorola.livewallpaper3",
+        "label": "Moto Interactive Wallpaper",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.livewallpaper3",
         "description": "Moto interactive wallpapers\nResponds to your actions to bring your screen to life.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.livewallpaper3"
@@ -13101,6 +13309,8 @@
     },
     {
         "id": "com.motorola.mobiledesktop",
+        "label": "Smart Connect",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.mobiledesktop",
         "description": "Ready For\nConnect to a PC to stream mobile apps and other things.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.mobiledesktop"
@@ -13114,11 +13324,15 @@
     },
     {
         "id": "com.motorola.motcameradesktop",
+        "label": "Smart Connect Video",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.motcameradesktop",
         "description": "Camera Desktop Settings\nMoto Webcam, video call effects.",
         "removal": "delete"
     },
     {
         "id": "com.motorola.moto",
+        "label": "Moto",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.moto",
         "description": "Moto (https://play.google.com/store/apps/details?id=com.motorola.moto)\nApp providing Moto Actions, Moto Display, and other feature families that let you customize the way you interact with your device. \nMoto Actions is another app (https://play.google.com/store/apps/details?id=com.motorola.actions). Gestures set with \"Moto\" prior will continue to work provided \"Moto Actions\" remains installed.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.moto",
@@ -13252,6 +13466,8 @@
     },
     {
         "id": "com.motorola.mykey",
+        "label": "AI Key",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.mykey",
         "description": "This package is related to Motorola’s 'MyKey' feature, which is a tool designed to manage key settings and restrictions for device usage.",
         "removal": "replace"
     },
@@ -13272,6 +13488,8 @@
     },
     {
         "id": "com.motorola.om",
+        "label": "Moto Unplugged",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.om",
         "description": "The package 'com.motorola.om' is associated with Motorola's operational management or device management tools.",
         "removal": "replace"
     },
@@ -13382,6 +13600,8 @@
     },
     {
         "id": "com.motorola.securevault",
+        "label": "Secure folder",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.securevault",
         "description": "Secure Folder keeps chosen apps and files behind a separate lock.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.securevault",
@@ -13392,6 +13612,8 @@
     },
     {
         "id": "com.motorola.securityhub",
+        "label": "Moto Secure",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.securityhub",
         "description": "Moto Secure\nUnnecessary tools to keep device secure.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.securityhub"
@@ -13480,6 +13702,8 @@
     },
     {
         "id": "com.motorola.spaces",
+        "label": "Family Space",
+        "label_source": "https://play.google.com/store/apps/details?id=com.motorola.spaces",
         "description": "Family Space\nLimits time spending on app for kids.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.spaces"
@@ -13650,6 +13874,8 @@
     },
     {
         "id": "com.netflix.ninja",
+        "label": "Netflix",
+        "label_source": "https://play.google.com/store/apps/details?id=com.netflix.ninja",
         "description": "Netflix app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.netflix.ninja&hl=en_US"
@@ -13790,11 +14016,15 @@
     },
     {
         "id": "com.nothing.hearthstone",
+        "label": "Nothing Widgets",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nothing.hearthstone",
         "description": "Nothing Widgets\nWidgets that can be found in homescreen.",
         "removal": "replace"
     },
     {
         "id": "com.nothing.launcher",
+        "label": "Nothing Launcher",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nothing.launcher",
         "description": "The home screen on Nothing phones.",
         "web": [
             "https://github.com/MuntashirAkon/android-debloat-list/pull/92"
@@ -13934,6 +14164,8 @@
     },
     {
         "id": "com.nothing.weather",
+        "label": "Nothing Weather",
+        "label_source": "https://play.google.com/store/apps/details?id=com.nothing.weather",
         "description": "Weather\nNothing Weather",
         "removal": "delete"
     },
@@ -14491,6 +14723,8 @@
     },
     {
         "id": "com.oneplus.membership",
+        "label": "Red Cable Club",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oneplus.membership",
         "description": "Red Cable Club\nBattery drain if account added.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oneplus.membership"
@@ -14595,6 +14829,8 @@
     },
     {
         "id": "com.oneplus.opshelf",
+        "label": "OnePlus Shelf",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oneplus.opshelf",
         "description": "OnePlus Shelf (https://play.google.com/store/apps/details?id=com.oneplus.opshelf)\nWidget panel accessible from swiping down on the top-right side of the screen allowing quick access to apps, meteo, spotify, memos...\n\nPithus analysis: https://beta.pithus.org/report/a50f166c8c2fae1204650c7af1cb287e20ad5286a89b013ada787f4b1b90fc64.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oneplus.opshelf",
@@ -14604,6 +14840,8 @@
     },
     {
         "id": "com.oneplus.opsports",
+        "label": "OnePlus Sports",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oneplus.opsports",
         "description": "Cricket Scores (https://play.google.com/store/apps/details?id=com.oneplus.opsports)\nLets you access and follow cricket teams and tournaments.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oneplus.opsports"
@@ -14761,6 +14999,8 @@
     },
     {
         "id": "com.oneplus.store",
+        "label": "OnePlus Store",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oneplus.store",
         "description": "OnePlus Store\nOffers getting favorites OnePlus phones in good price.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oneplus.store"
@@ -14774,6 +15014,8 @@
     },
     {
         "id": "com.oneplus.twspods",
+        "label": "OnePlus Buds",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oneplus.twspods",
         "description": "OnePlus Buds (https://play.google.com/store/apps/details?id=com.oneplus.twspods)\nCompanion app for Oneplus Buds. For updating firmware and changing settings.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oneplus.twspods"
@@ -14912,6 +15154,8 @@
     },
     {
         "id": "com.oplus.account",
+        "label": "Account Center",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oplus.account",
         "description": "Account Center. Required for most OnePlus features. Removal gets rid of Login with OnePlus Account notification.",
         "removal": "replace"
     },
@@ -15244,6 +15488,8 @@
     },
     {
         "id": "com.oplus.melody",
+        "label": "Wireless Earphones",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oplus.melody",
         "description": "Wireless Earphones\nWireless headset advanced configuration related (after uninstallation some Bluetooth headset setting options will be missing items, if you do not have headset setting problems, it is recommended to uninstall)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.oplus.melody"
@@ -15444,6 +15690,8 @@
     },
     {
         "id": "com.oplus.screenrecorder",
+        "label": "Screen recording",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oplus.screenrecorder",
         "description": "Screenrecorder",
         "removal": "replace"
     },
@@ -15519,6 +15767,8 @@
     },
     {
         "id": "com.oplus.themestore",
+        "label": "Theme Store",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oplus.themestore",
         "description": "Theme Store\nTo change fonts, wallpapers, etc. of your device. Note that you can download but you can't apply unless you have registered for/sign in with HeyTap account.",
         "removal": "delete"
     },
@@ -15776,6 +16026,8 @@
     },
     {
         "id": "com.oppo.quicksearchbox",
+        "label": "Global Search",
+        "label_source": "https://play.google.com/store/apps/details?id=com.oppo.quicksearchbox",
         "description": "Single swipe from top to bottom search that has lots of Chinese in it\n",
         "removal": "delete"
     },
@@ -15859,6 +16111,8 @@
     },
     {
         "id": "com.policydm",
+        "label": "Samsung Security Policy Update",
+        "label_source": "https://play.google.com/store/apps/details?id=com.policydm",
         "description": "Samsung security policy update (https://play.google.com/store/apps/details?id=com.policydm)\nUpdatable policy files designed to increase android security and detect malicious behaviour.\nHas nothing to do with OTA updates or Android Security patches.\nCan be removed without issue (https://gitlab.com/W1nst0n/universal-android-debloater/-/issues/15)\nSee \"com.samsung.android.spdclient\" for more information.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.policydm",
@@ -15868,6 +16122,8 @@
     },
     {
         "id": "com.preff.kb.xm",
+        "label": "Emoji Keyboard Pro",
+        "label_source": "https://play.google.com/store/apps/details?id=com.preff.kb.xm",
         "description": "'Emoji & Font Keyboard' on Xiaomi.\nXiaomi won't let me uninstall it. If it's same for you, consider disabling it instead.\nMake sure to install an alternate keyboard app before doing so.",
         "removal": "replace"
     },
@@ -15995,6 +16251,8 @@
     },
     {
         "id": "com.realme.as.music",
+        "label": "Music",
+        "label_source": "https://play.google.com/store/apps/details?id=com.realme.as.music",
         "description": "Realme Music app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.realme.as.music"
@@ -16008,6 +16266,8 @@
     },
     {
         "id": "com.realme.link",
+        "label": "realme Link",
+        "label_source": "https://play.google.com/store/apps/details?id=com.realme.link",
         "description": "RealMe Link (https://play.google.com/store/apps/details?id=com.realme.link)\nCompanion app for various realme IoT devices. Useless if you don't have a realme watch/band",
         "web": [
             "https://play.google.com/store/apps/details?id=com.realme.link"
@@ -16134,16 +16394,22 @@
     },
     {
         "id": "com.samsung.aasaservice",
+        "label": "SecurityPolicy",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Sometimes, eat a LOT of battery (according to some reddit users)\nSecurity policy apps (kind of things which prevents installation of applications)\n",
         "removal": "delete"
     },
     {
         "id": "com.samsung.accessibility",
+        "label": "Accessibility",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Accessibility settings (useful for apps creating virtual buttons such as a pie-menu)\nWeirdly, removing this package can cause a bootloop if you set a lock code on your phone.\n Also used for clearing system cache from apps such as SD-Maid.",
         "removal": "caution"
     },
     {
         "id": "com.samsung.accessory",
+        "label": "Samsung Accessory Service",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.accessory",
         "description": "Samsung Accessory Service (https://play.google.com/store/apps/details?id=com.samsung.accessory)\nLets you transfer data between your Samsung phone and Samsung accessories (GALAXY Gear/Watch...) \n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.accessory"
@@ -16152,6 +16418,8 @@
     },
     {
         "id": "com.samsung.accessory.beansmgr",
+        "label": "Gear IconX (2018) Plugin",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.accessory.beansmgr",
         "description": "Gear IconX Plugin (https://play.google.com/store/apps/details?id=com.samsung.accessory.beansmgr)\nAllows you to use features such as device settings and status view when connected to a Samsung Gear IconX (2018) device.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.accessory.beansmgr"
@@ -16175,6 +16443,8 @@
     },
     {
         "id": "com.samsung.advp.imssettings",
+        "label": "IMS Settings",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Needed for VoLTE (Voice over LTE) https://en.wikipedia.org/wiki/Voice_over_LTE\nIMS(Ip Multimedia Subsystem) is an open industry standard for voice and multimedia communications over packet-based IP networks (VoLTE/VoIP/Wifi calling).\nNOTE: This package could be needed for messaging apps that send SMS/RCS code to verify your phone number.",
         "web": [
             "https://en.wikipedia.org/wiki/Voice_over_LTE"
@@ -16197,11 +16467,15 @@
     },
     {
         "id": "com.samsung.android.ConnectivityOverlay",
+        "label": "ConnectivityOverlay",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Needed for wifi",
         "removal": "unsafe"
     },
     {
         "id": "com.samsung.android.ConnectivityUxOverlay",
+        "label": "ConnectivityUxOverlay",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Overlay to wifi icon",
         "removal": "unsafe"
     },
@@ -16294,6 +16568,8 @@
     },
     {
         "id": "com.samsung.android.app.aodservice",
+        "label": "AlwaysOnDisplay",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Always On Display\nNOTE: This package handles the clock on the lockscreen, in addition to the AOD functionality.\nWhen enabled in settings it shows clock and notifications when you raise the phone or touch the screen.\nThis is basically a lower-power lock-screen. It could in theory reduce power draw if you check notifications/clock often as OLED screens draw minimal power showing a mostly black screen(black = pixel off), but in practice the number of times you'll unintentionally trigger it will likely eat up any potential power savings and more. And if your device doesn't have an OLED screen this will draw way more power.\nMost of these power savings could be applied to your standard lock-screen simply by making your background image completely black.",
         "removal": "replace"
     },
@@ -16331,6 +16607,8 @@
     },
     {
         "id": "com.samsung.android.app.camera.sticker.facearavatar.preload",
+        "label": "Crocro and friends",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Annoying Stickers/stamps of the Samsung camera app. C'mon it feels like Snapshat.",
         "web": [
             "https://developer.samsung.com/galaxy/stickers"
@@ -16352,6 +16630,8 @@
     },
     {
         "id": "com.samsung.android.app.clipboardedge",
+        "label": "Clipboard edge",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Clipboard edge panel\n",
         "removal": "delete"
     },
@@ -16386,6 +16666,8 @@
     },
     {
         "id": "com.samsung.android.app.dofviewer",
+        "label": "Portrait",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Live focus\nAllows you to adjust the level of background blur in the camera app.\nFrom the Samsung Gallery, you can also select from a range of background blur shapes to add characters and shapes to a photo.",
         "web": [
             "https://www.samsung.com/global/galaxy/what-is/live-focus/"
@@ -16440,6 +16722,8 @@
     },
     {
         "id": "com.samsung.android.app.interpreter",
+        "label": "Interpreter",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Interpreter app, enables Live translation of foreign languages",
         "removal": "replace"
     },
@@ -16524,8 +16808,9 @@
     },
     {
         "id": "com.samsung.android.app.omcagent",
-        "label": "Samsung Configuration update",
-        "description": "Open Market Customization Agent (AKA 'Recommended Apps')\nInstalls more Samsung \"Recommended Apps\" after device setup.",
+        "label": "Recommended apps",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Open Market Customization Agent (AKA 'Recommended Apps')\nInstalls more Samsung \"Recommended Apps\" after device setup.\nThis list used to call it \"Samsung Configuration update\".",
         "removal": "delete"
     },
     {
@@ -16539,6 +16824,8 @@
     },
     {
         "id": "com.samsung.android.app.parentalcare",
+        "label": "Parental controls",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Parental control to block apps on new samsung phones",
         "removal": "delete"
     },
@@ -16552,6 +16839,8 @@
     },
     {
         "id": "com.samsung.android.app.reminder",
+        "label": "Reminder",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung bixby reminder (https://www.samsung.com/global/galaxy/apps/bixby/reminder/)\nSet up smart reminders to get notified when and where you need to. You can even link websites, videos, photos and more.\nUses wifi/data regularly.\n",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/bixby/reminder/"
@@ -16625,11 +16914,15 @@
     },
     {
         "id": "com.samsung.android.app.soundpicker",
+        "label": "Sound picker",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Lets you select a sound for alarm/ringtone\n",
         "removal": "unsafe"
     },
     {
         "id": "com.samsung.android.app.spage",
+        "label": "Samsung Free",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung Free (previously known as 'Bixby Home') is a vertically scrolling list of information that Bixby can interact with for example weather, fitness activity and buttons\nfor controlling their smart home gadgets.",
         "web": [
             "https://galaxystore.samsung.com/prepost/000005445489?appId=com.samsung.android.app.spage"
@@ -16648,6 +16941,8 @@
     },
     {
         "id": "com.samsung.android.app.taskedge",
+        "label": "Tasks",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Handle task edge panel\nThrough Tasks edge, you can quickly perform frequently used tasks, such as composing messages and creating events.",
         "web": [
             "https://www.samsung.com/levant/support/mobile-devices/galaxy-s7-edge-how-do-i-add-tasks-edge/"
@@ -16674,6 +16969,8 @@
     },
     {
         "id": "com.samsung.android.app.updatecenter",
+        "label": "App update",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "App update\nInstalls app updates",
         "removal": "delete"
     },
@@ -16699,6 +16996,8 @@
     },
     {
         "id": "com.samsung.android.app.watchmanager",
+        "label": "Galaxy Wearable",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.app.watchmanager",
         "description": "Samsung Galaxy Wearable (Samsung Gear) (https://play.google.com/store/apps/details?id=com.samsung.android.app.watchmanager)\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.app.watchmanager"
@@ -16707,6 +17006,8 @@
     },
     {
         "id": "com.samsung.android.app.watchmanagerstub",
+        "label": "Wearable Manager Installer",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Stub for the Galaxy Wearable app.\nStub = https://stackoverflow.com/questions/10648280/what-is-stub-and-aidl-for-in-java",
         "web": [
             "https://stackoverflow.com/questions/10648280/what-is-stub-and-aidl-for-in-java"
@@ -16744,6 +17045,8 @@
     },
     {
         "id": "com.samsung.android.aremoji",
+        "label": "Galaxy Avatar",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "AR Emoji mode for Samsung camera ",
         "web": [
             "https://www.samsung.com/global/galaxy/what-is/ar-emoji/"
@@ -16752,6 +17055,8 @@
     },
     {
         "id": "com.samsung.android.aremojieditor",
+        "label": "Avatar Editor",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "AR Emoji Editor\nEdits those AR people emoji things\n",
         "removal": "delete"
     },
@@ -16773,11 +17078,15 @@
     },
     {
         "id": "com.samsung.android.audiomirroring",
+        "label": "AudioMirroring",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "AudioMirroring\nAudio Mirroring to Cast other devices will not work after remove.\nAlso this app running in the background.",
         "removal": "replace"
     },
     {
         "id": "com.samsung.android.authfw",
+        "label": "Authentication Framework",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Used by Samsung Pass\nBiometric authentication service that can be used to sign in to websites and apps in your mobile.",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/samsung-pass/"
@@ -16793,6 +17102,8 @@
     },
     {
         "id": "com.samsung.android.bbc.bbcagent",
+        "label": "BBCAgent",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "BBCAgent (B. B. Container Agent?)\nCollects device information and manages installation/uninstallation of trusted apps in KNOX containers\n",
         "removal": "delete"
     },
@@ -16803,6 +17114,8 @@
     },
     {
         "id": "com.samsung.android.beaconmanager",
+        "label": "Nearby device scanning agent",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Replaced by Samsung Smart Things (com.samsung.android.ststub)\nAllows users to control, automate, and monitor their home environment via mobile device. ",
         "web": [
             "https://en.wikipedia.org/wiki/SmartThings"
@@ -16825,11 +17138,15 @@
     },
     {
         "id": "com.samsung.android.biometrics.app.setting",
+        "label": "Biometrics",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Biometric settings\n",
         "removal": "replace"
     },
     {
         "id": "com.samsung.android.bixby.agent",
+        "label": "Bixby",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Removing this will disable the bixby hardware key without breaking Bixby itself.\n",
         "removal": "delete"
     },
@@ -16860,6 +17177,8 @@
     },
     {
         "id": "com.samsung.android.bixby.wakeup",
+        "label": "Voice wake-up",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Bixby voice wake-up",
         "removal": "delete"
     },
@@ -16875,11 +17194,15 @@
     },
     {
         "id": "com.samsung.android.bixbyvision.framework",
+        "label": "BixbyVision Framework",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "BixbyVision Framework",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.bluelightfilter",
+        "label": "Eye comfort shield",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Blue light filter\nUsing the sunrise/sunset option uses the ACCESS_FINE_LOCATION permission. It's better to program the activation of the filter according to the time.\nNote: reducing blue light can prevent eyestrain and other health issues. See https://www.webmd.com/eye-health/blue-light-reduce-effects",
         "web": [
             "https://www.webmd.com/eye-health/blue-light-reduce-effects"
@@ -16894,12 +17217,16 @@
     },
     {
         "id": "com.samsung.android.calendar",
+        "label": "Samsung Calendar",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.calendar",
         "description": "Samsung Calendar App\n",
         "removal": "replace",
         "suggestions": "calendars"
     },
     {
         "id": "com.samsung.android.callassistant",
+        "label": "Call Services",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Appears to handle a whole bunch of AI services related to Gallery and Phone. Can break stuff in OneUI 6.1+",
         "removal": "caution"
     },
@@ -16923,6 +17250,8 @@
     },
     {
         "id": "com.samsung.android.carkey",
+        "label": "Digital Key Framework",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Digital Key Framework\nFrameworks to CarKey app, only China.",
         "removal": "delete"
     },
@@ -16991,6 +17320,8 @@
     },
     {
         "id": "com.samsung.android.da.daagent",
+        "label": "Dual Messenger",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung dual messenger (https://www.samsung.com/global/galaxy/what-is/dual-messenger/)\nAllows you to use two separate accounts for the same app.\n",
         "web": [
             "https://www.samsung.com/global/galaxy/what-is/dual-messenger/"
@@ -16999,6 +17330,8 @@
     },
     {
         "id": "com.samsung.android.dbsc",
+        "label": "Galaxy Service Setup",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Galaxy Service Setup\nDevice-Based Service Consent. Pairs with `com.sec.spp.push` to broadcast new service consent requests to your device.\nReally slimey move by Samsung to name it this in the wake of Google announcing their own DBSC (Device Bound Session Credentials) which will phase out third-party cookies and help secure browsers against cookie theft.",
         "web": [
             "https://blog.chromium.org/2024/04/fighting-cookie-theft-using-device.html"
@@ -17007,6 +17340,8 @@
     },
     {
         "id": "com.samsung.android.dck.timesync",
+        "label": "DckTimeSyncApplication",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "DckTimeSyncService\nOnly logs found",
         "removal": "delete"
     },
@@ -17029,6 +17364,8 @@
     },
     {
         "id": "com.samsung.android.dkey",
+        "label": "Samsung Wallet Digital Key",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Wallet Digital Key\nUsed for cars, only China.",
         "removal": "delete"
     },
@@ -17112,6 +17449,8 @@
     },
     {
         "id": "com.samsung.android.emergency",
+        "label": "Emergency SOS",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Emergency SOS\nHas a lot of permissions, lets you send SOS messages and calls.",
         "removal": "replace"
     },
@@ -17122,6 +17461,8 @@
     },
     {
         "id": "com.samsung.android.fast",
+        "label": "Secure Wi-Fi",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Secure Wi-Fi\nSamsung VPN service powered by McAfee\nNote: If you need to use a VPN use something more trustworthy*",
         "web": [
             "https://www.pcmag.com/news/mcafee-samsung-partner-on-built-in-security-vpn-for-galaxy-s9",
@@ -17136,6 +17477,8 @@
     },
     {
         "id": "com.samsung.android.fmm",
+        "label": "Find My Mobile",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Find My Mobile\nTracks down your device when it gets lost. \nLets you remotely lock your device, block access to Samsung Pay and wipe data from the entire device.",
         "web": [
             "https://www.samsung.com/global/galaxy/what-is/find-my-mobile/",
@@ -17145,6 +17488,8 @@
     },
     {
         "id": "com.samsung.android.forest",
+        "label": "Digital Wellbeing",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Digital Wellbeing (old version of com.samsung.android.wellbeing)\nTracks and limits how long the device and each app are used.",
         "web": [
             "https://galaxystore.samsung.com/prepost/000004807357",
@@ -17160,6 +17505,8 @@
     },
     {
         "id": "com.samsung.android.galaxycontinuity",
+        "label": "Samsung Flow",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.galaxycontinuity",
         "description": "Samsung Flow (https://play.google.com/store/apps/details?id=com.samsung.android.galaxycontinuity)\nIt's a service to 'seamlessly' connect your devices. You can authenticate your Tablet/PC with your smartphone, share content between devices, and sync notifications or view contents from your smartphone on your Tablet/PC.\nYou can turn on the smartphone's Mobile Hotspot to keep your Tablet/PC connected. You can also log in to your Tablet/PC with your biometric data (Iris, Fingerprints) if you register with Samsung Pass.\n\nHas more than 81 permissions. Not the kind of app you want to keep installed if you don't use it. It increases the attack surface and can potentially compromise a lot of things (including your computer). FYI, 4 CVE has been discovered between 2021 and 2022: https://www.opencve.io/cve?vendor=samsung&product=samsung_flow\n\nPithus analysis: https://beta.pithus.org/report/77216cd6209c73d00332180319249ac6e4ef8479e68d2a21c97a52fdc5f3d62b",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.galaxycontinuity",
@@ -17181,6 +17528,8 @@
     },
     {
         "id": "com.samsung.android.game.gamehome",
+        "label": "Gaming Hub",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung Game Launcher \nAll in one hub for mobiles games",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/game-launcher/"
@@ -17215,6 +17564,8 @@
     },
     {
         "id": "com.samsung.android.gearoplugin",
+        "label": "Gear S Plugin",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.gearoplugin",
         "description": "Gear S Plugin (https://play.google.com/store/apps/details?id=com.samsung.android.gearoplugin)\nPlugin for com.samsung.android.app.watchmanager\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.gearoplugin"
@@ -17223,11 +17574,15 @@
     },
     {
         "id": "com.samsung.android.globalpostprocmgr",
+        "label": "Galaxy editing service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "GlobalPostProcMgr\nUnknown app, has Draft Recovery.\nUninstalling breaks camera functionality.",
         "removal": "caution"
     },
     {
         "id": "com.samsung.android.gru",
+        "label": "Galaxy Resource Updater",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Galaxy Resource Updater\nNeeded for galaxy store probably and not sure but also for system updates?",
         "removal": "caution"
     },
@@ -17264,6 +17619,8 @@
     },
     {
         "id": "com.samsung.android.honeyboard",
+        "label": "Samsung Keyboard",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung keyboard",
         "web": [
             "https://developer.android.com/training/articles/direct-boot",
@@ -17292,11 +17649,15 @@
     },
     {
         "id": "com.samsung.android.incallui",
+        "label": "Call",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "UI when \"being called/in call\". It's basically the screen that shows you who is calling, lets you answer and hang up, switch to speaker, etc\n",
         "removal": "unsafe"
     },
     {
         "id": "com.samsung.android.inputshare",
+        "label": "Multi control",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Multi-Control, allows certain apps to be continued on multiple Galaxy devices (like Internet or Notes)",
         "removal": "delete"
     },
@@ -17312,6 +17673,8 @@
     },
     {
         "id": "com.samsung.android.ipsgeofence",
+        "label": "Samsung Visit In",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Visit In app\n\nIPSGeofence\nIPS = Indoor Positioning System.\nThe concept of Indoor Positioning System designates a network of connected devices within a building making it possible to trace the position of another device – and therefore potentially of a person – in environments where GPS systems are \nnot efficient .\nGeofencing is a technique which consists in activating preconfigured actions when a device enters a certain geographical area.\nFor example, a user can use it to automatically turn on Wi-Fi and home lights when their smartphone is detected nearby.\nIn short, if enabled, this app will track your location everywhere and all the time!",
         "web": [
             "https://www.comparitech.com/blog/vpn-privacy/what-is-geofencing-privacy/"
@@ -17330,11 +17693,15 @@
     },
     {
         "id": "com.samsung.android.kgclient",
+        "label": "Device Services",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Payment Services\nRemoving this package will LOCK YOU OUT of your device with a full-screen overlay message saying that Device Services was uninstalled in an unauthorised manner. This is persistent upon reboots until a factory data reset is initiated. Filesystem can still be accessed if ADB permissions were granted beforehand.\nUnless you know what you're doing, you shouldn't uninstall this package.",
         "removal": "unsafe"
     },
     {
         "id": "com.samsung.android.kidsinstaller",
+        "label": "Samsung Kids Installer",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Kids Home (https://www.samsung.com/global/galaxy/apps/samsung-kids-home/)\nLets you shape a \"safe environment\" for your child.\nNOTE : You shouldn't give your phone to a child. That bad ! ",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/samsung-kids-home/",
@@ -17344,6 +17711,8 @@
     },
     {
         "id": "com.samsung.android.kmxservice",
+        "label": "Knox Matrix",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "KmxService\nKnox Matrix. Provides a feature to securely generate and store keys used for end-to-end encryption (E2EE).\nIt encrypts/decrypts data on the user’s device and transmits it to the server.\nThe user’s original data cannot be checked as decryption is impossible from the server, which only has encrypted data, and is safely protected from external attacks.",
         "web": [
             "https://www.apkmirror.com/apk/samsung-electronics-co-ltd/kmxservice/"
@@ -17358,6 +17727,8 @@
     },
     {
         "id": "com.samsung.android.knox.app.networkfilter",
+        "label": "KnoxNetworkFilter",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "knoxNwFilter\nIs responsible for Bluetooth to work.",
         "removal": "caution"
     },
@@ -17398,11 +17769,15 @@
     },
     {
         "id": "com.samsung.android.knox.kpecore",
+        "label": "KPECore",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung KPECore\nKPE stands for 'Knox Platform for Enterprise'",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.knox.mpos",
+        "label": "Samsung Knox mPOS Enabler",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.knox.mpos",
         "description": "Knox mPOS Enabler offers a range of security/usability features, enabling secure and contactless payments on Samsung devices.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.knox.mpos"
@@ -17411,11 +17786,15 @@
     },
     {
         "id": "com.samsung.android.knox.pushmanager",
+        "label": "KnoxPushManager",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "KnoxPushManager\n",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.knox.zt.framework",
+        "label": "KnoxZT Framework",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "KnoxZT Framework\nTo learn how you type, Touch Dynamics\nwill collect and analyze sensor data while typing.",
         "removal": "delete"
     },
@@ -17466,6 +17845,8 @@
     },
     {
         "id": "com.samsung.android.mcf.autohotspot",
+        "label": "AutoHotspotMDE",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Appears to manage automatic connections for Samsung's Auto Hotspot.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
@@ -17498,12 +17879,15 @@
     },
     {
         "id": "com.samsung.android.mdecservice",
-        "label": "Call & Message Continuity",
-        "description": "Not 100% sure, but by looking at the decompiled Java/Dalvik/A.R.T. code it seems the app provides a way to receive call and SMS on Samsung accessories.\nIn any case it is only useful for Samsung IoT stuff.\nEmbeded Google Firebase analytics.",
+        "label": "Call & text on other devices",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Not 100% sure, but by looking at the decompiled Java/Dalvik/A.R.T. code it seems the app provides a way to receive call and SMS on Samsung accessories.\nIn any case it is only useful for Samsung IoT stuff.\nEmbeded Google Firebase analytics.\nThis list used to call it \"Call & Message Continuity\".",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.mdm",
+        "label": "Knox Core Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "MDMApp (Mobile Device Management app)\nUsed to monitor and manage remotely  mobile devices.\nFor example locking split-screen, blocking safe mode boot, enabling branding logo in the lock screen, remotely configuring IMAP email...\nMost likely related to KNOX ",
         "web": [
             "https://www.samsungknox.com/en/solutions/it-solutions/knox-manage",
@@ -17513,6 +17897,8 @@
     },
     {
         "id": "com.samsung.android.mdx",
+        "label": "Link to Windows Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Link to Windows Service\nWorks in conjunction with the Microsoft Your Phone app and activates a connection to your PC on Windows\n",
         "removal": "delete"
     },
@@ -17542,6 +17928,8 @@
     },
     {
         "id": "com.samsung.android.messageguardsync",
+        "label": "Message Guard Sync",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Updates the policies of Samsung Message Guard, which checks incoming images for hidden attacks.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
@@ -17551,6 +17939,8 @@
     },
     {
         "id": "com.samsung.android.messaging",
+        "label": "Messages",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung Messaging app\n",
         "removal": "replace",
         "suggestions": "sms"
@@ -17577,6 +17967,8 @@
     },
     {
         "id": "com.samsung.android.mocca",
+        "label": "MoccaMobile",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "MoccaMobile\nRequire google play services.\nDiagnostics, logs, car crash, better remove this app.",
         "removal": "delete"
     },
@@ -17588,6 +17980,8 @@
     },
     {
         "id": "com.samsung.android.mtp",
+        "label": "MTP application",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "MTP application\nIt doesn't cause a bootloop, but its highly not recommended to remove it.\nThis app is needed for transfer files to PC/Phone.",
         "removal": "unsafe"
     },
@@ -17600,6 +17994,8 @@
     },
     {
         "id": "com.samsung.android.networkdiagnostic",
+        "label": "NetworkDiagnostic",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Network Diagnostic\nAutostart after boot. 9 permissions (including ACCESS_FINE_LOCATION : precise GPS location) + 1 unknown permission : SEC_FACTORY_PHONE\nSeems to be telemetry.\n",
         "removal": "delete"
     },
@@ -17616,6 +18012,8 @@
     },
     {
         "id": "com.samsung.android.oneconnect",
+        "label": "SmartThings",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.oneconnect",
         "description": "Samsung Smart Things (https://play.google.com/store/apps/details?id=com.samsung.android.oneconnect)\nLets you manage all your Samsung and SmartThings-compatible devices.\n\nProbably needs com.samsung.android.beaconmanager",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.oneconnect",
@@ -17643,11 +18041,15 @@
     },
     {
         "id": "com.samsung.android.photoremasterservice",
+        "label": "PhotoRemasterService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "PhotoRemasterService\nIf removed, Photo Remaster in the gallery won't work.",
         "removal": "replace"
     },
     {
         "id": "com.samsung.android.privacydashboard",
+        "label": "Permission usage",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Privacy dashboard in settings:\nhttps://insights.samsung.com/2023/08/17/what-is-privacy-dashboard-and-how-does-it-protect-my-data-2/",
         "web": [
             "https://insights.samsung.com/2023/08/17/what-is-privacy-dashboard-and-how-does-it-protect-my-data-2/"
@@ -17664,7 +18066,8 @@
     },
     {
         "id": "com.samsung.android.provider.filterprovider",
-        "label": "com.samsung.android.provider.filterprovider",
+        "label": "Filter Provider",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "FilterProvider dependency to Samsung Camera\nProvides access to filters (when you swipe right from the camera app)",
         "removal": "caution",
         "warning": "Samsung camera will crash if this package is deleted."
@@ -17735,6 +18138,8 @@
     },
     {
         "id": "com.samsung.android.rampart",
+        "label": "Auto Blocker",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Auto Blocker\nUses for blocking unknown apps install, commands.",
         "removal": "delete"
     },
@@ -17754,6 +18159,8 @@
     },
     {
         "id": "com.samsung.android.samsungpass",
+        "label": "Samsung Pass",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Pass app",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/samsung-pass/"
@@ -17762,6 +18169,8 @@
     },
     {
         "id": "com.samsung.android.samsungpassautofill",
+        "label": "Autofill with Samsung Pass",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Auto Fill for Samsung Pass\nOnce your account information is registered, you can use iris, fingerprint, or face recognition to sign in.",
         "web": [
             "https://www.samsung.com/us/support/answer/ANS00082282/"
@@ -17770,11 +18179,15 @@
     },
     {
         "id": "com.samsung.android.samsungpositioning",
+        "label": "SamsungPositioning",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Run at startup and ask for an unknown permission SEC_FACTORY_PHONE\nThis package seems to be used for samsung apps needing location.\n",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.scloud",
+        "label": "Samsung Cloud",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Cloud (https://www.samsung.com/us/support/owners/app/samsung-cloud)",
         "web": [
             "https://www.samsung.com/us/support/owners/app/samsung-cloud"
@@ -17808,6 +18221,8 @@
     },
     {
         "id": "com.samsung.android.scpm",
+        "label": "Samsung Cloud Assistant",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Cloud Platform Manager. Other Samsung apps read their policies from it.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
@@ -17845,6 +18260,8 @@
     },
     {
         "id": "com.samsung.android.sdk.handwriting",
+        "label": "HandwritingService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Handwriting Service\nOnly for Samsung Note? ",
         "web": [
             "https://www.samsung.com/sg/support/mobile-devices/how-do-you-convert-handwriting-to-text-and-other-formats-using-s-pen-and-samsung-notes/"
@@ -17853,6 +18270,8 @@
     },
     {
         "id": "com.samsung.android.sdk.ocr",
+        "label": "OCRDataProvider",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "It's for OCR (Optical Character Recognition), used among Samsung apps like the gallery, without this, you can't extract text from images.",
         "removal": "replace"
     },
@@ -17876,6 +18295,8 @@
     },
     {
         "id": "com.samsung.android.sdm.config",
+        "label": "Service provider setup",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Configuration Update for Samsung Deskphone Manager (SDM)\nSDM allows a user to synchronize your smartphone with a IP deskphone\n",
         "removal": "delete"
     },
@@ -17915,6 +18336,8 @@
     },
     {
         "id": "com.samsung.android.service.health",
+        "label": "Health Platform",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.service.health",
         "description": "Health Platform (https://play.google.com/store/apps/details?id=com.samsung.android.service.health)\n\nIt is a data aggregator. You can use it to link multiple health apps (like Strava, google fit etc) together. This app will unify their collected data and store them all together.\nConstantly phones to Samsung servers.\n\nPithus analysis: https://beta.pithus.org/report/968364daf4fbb1828dfe9d8dbcce6d5f7f9a79522a5267c4be5bba19e6cd88b0",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.service.health",
@@ -17924,6 +18347,8 @@
     },
     {
         "id": "com.samsung.android.service.livedrawing",
+        "label": "Live messages",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Live Message enables you to draw your own animated GIFs or emojis.",
         "web": [
             "https://www.samsung.com/global/galaxy/what-is/live-message/"
@@ -17942,8 +18367,9 @@
     },
     {
         "id": "com.samsung.android.service.stplatform",
-        "label": "SmartThings Framework",
-        "description": "I guess it's app for installing sponsored apps. Useless Framework.",
+        "label": "SmartThings Companion",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "I guess it's app for installing sponsored apps. Useless Framework.\nThis list used to call it \"SmartThings Framework\".",
         "removal": "delete"
     },
     {
@@ -17975,6 +18401,8 @@
     },
     {
         "id": "com.samsung.android.shortcutbackupservice",
+        "label": "ShortcutBNR",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "ShortcutBNR \nRelated to smartSwitch Samsung Cloud features\n",
         "removal": "delete"
     },
@@ -18007,6 +18435,8 @@
     },
     {
         "id": "com.samsung.android.sm.devicesecurity",
+        "label": "App protection",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Device security for the Smart Manager app using McAfee antivirus engine.\nThis is the antivirus in Settings -> Device care -> Security\nPrivacy nightmare(LOTS of permissions!) for a bit of security.\nARCHIVE: https://web.archive.org/web/20200607140002/https://www.hybrid-analysis.com/sample/05dab93ee2102a2fb6edf16e85750eb1f0189d7b82703c6a00c92cd08d62bb28?environmentId=200\n\nSome people reported that without this package they weren't able to install apps anymore BUT I personally removed this and\nI still can install apps.\nI think(not sure) that you can remove this safely if you also remove com.samsung.aasaservice and com.samsung.android.sm",
         "web": [
             "https://www.hybrid-analysis.com/sample/05dab93ee2102a2fb6edf16e85750eb1f0189d7b82703c6a00c92cd08d62bb28?environmentId=200",
@@ -18086,7 +18516,8 @@
     },
     {
         "id": "com.samsung.android.smartsuggestions",
-        "label": "Smart suggestions",
+        "label": "Personal data intelligence",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Smart suggestions. On the Galaxy A57 it's also tied to the Mobile networks page in Settings.",
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1394"
@@ -18150,6 +18581,8 @@
     },
     {
         "id": "com.samsung.android.spdclient",
+        "label": "Samsung Security Policy Update",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.spdclient",
         "description": "Security policy updates (part of KNOX)\nUpdates the SELinux policies according to Security Enhancements for Android (SE for Android)\nThere are privacy implications to the data collected by Samsung\nNot mandatory if you know what you are doing and if you don't install software from unknown sources.\nNeeds confirmation but removing this package could change SELinux mode (enforcing by default)",
         "web": [
             "https://security.stackexchange.com/questions/161190/does-samsungs-security-enhancements-for-android-offer-anything-for-consumers",
@@ -18180,6 +18613,8 @@
     },
     {
         "id": "com.samsung.android.stickercenter",
+        "label": "Sticker Center",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Sticker center. Used to retrieve stickers from the web in the camera app.",
         "web": [
             "https://developer.samsung.com/galaxy/stickers"
@@ -18232,6 +18667,8 @@
     },
     {
         "id": "com.samsung.android.svoiceime",
+        "label": "Samsung voice input",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung voice input \nVoice input powered by Bixby. See above.\n",
         "removal": "delete"
     },
@@ -18317,6 +18754,8 @@
     },
     {
         "id": "com.samsung.android.uds",
+        "label": "Ultra data saving",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.uds",
         "description": "Ultra data saving\nHave boring notifications and theres no point of keeping this app.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.android.uds"
@@ -18378,6 +18817,8 @@
     },
     {
         "id": "com.samsung.android.visionintelligence",
+        "label": "Bixby Vision",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Bixby Vision\nAugmented reality camera that can identify objects in real-time and potentially offer the user\nto purchase them online, translate text, read QR codes, and recognize landmarks. ",
         "web": [
             "https://www.samsung.com/global/galaxy/apps/bixby/vision/"
@@ -18386,6 +18827,8 @@
     },
     {
         "id": "com.samsung.android.visualars",
+        "label": "Smart Touch Call",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Smart Touch Call.\nIt allows the user to \"Get voice and Screen interactive service when you call a customer service\".\nBloated with Google API stuff",
         "removal": "delete"
     },
@@ -18429,6 +18872,8 @@
     },
     {
         "id": "com.samsung.android.watch.compass",
+        "label": "Samsung Compass",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.watch.compass",
         "description": "Samsung Compass app.",
         "removal": "delete"
     },
@@ -18645,6 +19090,8 @@
     },
     {
         "id": "com.samsung.android.wcmurlsnetworkstack",
+        "label": "WcmUrlsNetworkStackOverlay",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "China URL connection. generate_204 (it's only config, not sure if it's needed for checking wifi connection)",
         "removal": "caution"
     },
@@ -18670,6 +19117,8 @@
     },
     {
         "id": "com.samsung.android.wear.shealth",
+        "label": "Samsung Health",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.android.wear.shealth",
         "description": "Samsung Health app for WearOS.",
         "removal": "replace"
     },
@@ -18702,6 +19151,8 @@
     },
     {
         "id": "com.samsung.android.widget.pictureframe",
+        "label": "Gallery",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung gallery widget, shows your selected photos as widget",
         "removal": "replace"
     },
@@ -18717,6 +19168,8 @@
     },
     {
         "id": "com.samsung.android.wifi.ai",
+        "label": "WiFiAiService",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "No activities, provides WiFi diagnostics, has several ai models that it is not clear how useful they are.",
         "removal": "replace"
     },
@@ -18829,6 +19282,8 @@
     },
     {
         "id": "com.samsung.cmh",
+        "label": "CMHProvider",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "CMH Provider is a dependency for the the samsung gallery app. This package asks for a lot of permissions. \nIt seems to be be used for cloud and story stuff in the gallery and also seems needed for content recognition.\nHas the same shared user id as com.samsung.faceservice, com.samsung.mlp, com.samsung.mpl\n \nNOTE : On some phone models, deleting this package can also prevent to preview photos from the camera app.\nSeems to trigger com.samsung.faceservice, com.samsung.mlp, com.samsung.mpl when needed.\n",
         "removal": "replace"
     },
@@ -18839,6 +19294,8 @@
     },
     {
         "id": "com.samsung.crane",
+        "label": "Phone",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Call+ (https://support.vodafone.co.uk/Vodafone-apps/Call-and-Message/60900956/What-is-Call.htm)\nCall+ features on Samsung dialer\nNOTE: I have the feeling that these features are carrier/country dependant because I don't have them. But I have this package anyway.\n",
         "web": [
             "https://support.vodafone.co.uk/Vodafone-apps/Call-and-Message/60900956/What-is-Call.htm"
@@ -18898,6 +19355,8 @@
     },
     {
         "id": "com.samsung.ecomm.global.in",
+        "label": "Samsung Shop",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.ecomm.global.in",
         "description": "Samsung Shop (https://play.google.com/store/apps/details?id=com.samsung.ecomm)\nApp where you can buy all (and only) Samsung products.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.ecomm",
@@ -18926,6 +19385,8 @@
     },
     {
         "id": "com.samsung.faceservice",
+        "label": "FaceService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Face service detection\nAnalyzes all the photos in the Samsung Gallery to detect human faces using Samsung’s built-in face detection technology. Once FaceService identifies that the photo contains a face, it shows a button that allows users to add name tags to the photo and create a People Album of similar photos by selecting the name tag.\n\nSame shared user id as com.samsung.ipservice, com.samsung.mlp, com.samsung.cmh\nNeeded for face recognition in the Gallery\nNOTE : Removing this package does not break face unlock\n",
         "removal": "delete"
     },
@@ -19020,6 +19481,8 @@
     },
     {
         "id": "com.samsung.internal.systemui.navbar.gestural_no_hint",
+        "label": "Gestural Navigation Bar",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Gestural Navigation Bar",
         "removal": "caution"
     },
@@ -19040,16 +19503,22 @@
     },
     {
         "id": "com.samsung.internal.systemui.navbar.sec_gestural",
+        "label": "Gestural Navigation Bar",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Gestural Navigation Bar",
         "removal": "caution"
     },
     {
         "id": "com.samsung.internal.systemui.navbar.sec_gestural_no_hint",
+        "label": "Gestural Navigation Bar",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Gestural Navigation Bar",
         "removal": "caution"
     },
     {
         "id": "com.samsung.ipservice",
+        "label": "IPService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Set of hidden network settings (inlcuding frequency bands choice)\nHow to see these settings : https://forum.xda-developers.com/galaxy-note-8/help/q-hidden-network-settings-pie-t3914421/page4\n\nSame shared user id as com.samsung.faceservice, com.samsung.mlp, com.samsung.cmh\nUsed by Galaxy Finder & Galaxy Vision to access web data\nDo removing this package break face/content recognition?  \n#\nName and permissions of this package suggest that it is used by Galaxy Finder to seek stuff on the web.\nSame shared user id as com.samsung.faceservice, com.samsung.mlp, com.samsung.cmh\n",
         "web": [
             "https://forum.xda-developers.com/galaxy-note-8/help/q-hidden-network-settings-pie-t3914421/page4"
@@ -19141,6 +19610,8 @@
     },
     {
         "id": "com.samsung.memorysaver",
+        "label": "Storage Saver",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.memorysaver",
         "description": "Helps you to free up space by letting you delete duplicates and move contents and apps on an SD card.",
         "removal": "replace"
     },
@@ -19164,6 +19635,8 @@
     },
     {
         "id": "com.samsung.oda.service",
+        "label": "SamsungOdaService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "SamsungOdaService\nRequires google play services.\nAnother spying app collects sim info and other things.",
         "web": [
             "https://github.com/MuntashirAkon/android-debloat-list/issues/88"
@@ -19243,6 +19716,8 @@
     },
     {
         "id": "com.samsung.samsungpssdplus",
+        "label": "Samsung Magician",
+        "label_source": "https://play.google.com/store/apps/details?id=com.samsung.samsungpssdplus",
         "description": "Samsung Magician\nAllows users to conveniently manage their Samsung Portable SSD settings.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.samsung.samsungpssdplus"
@@ -19251,6 +19726,8 @@
     },
     {
         "id": "com.samsung.sdm",
+        "label": "System update",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Handles OTA system Updates.\n",
         "removal": "replace"
     },
@@ -19261,6 +19738,8 @@
     },
     {
         "id": "com.samsung.sec.android.application.csc",
+        "label": "CSC",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Do something related to Country Specific Code (CSC). Maybe it only let you change your CSC\nEvery Android device from Samsung has a folder called CSC.\nThis folder contains some XML files that keep the configuration codes for the country and carrier-based customization options.\nMaybe it's safe to remove if you'll never change your CSC but it needs testing and I lack time for this.\n(I already have plenty of other packages uninstallation to test)\n",
         "removal": "replace"
     },
@@ -19288,11 +19767,15 @@
     },
     {
         "id": "com.samsung.ssu",
+        "label": "Network unlock",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Network Unlock\nNetwork unlock? It's needed for SIM probably.",
         "removal": "caution"
     },
     {
         "id": "com.samsung.storyservice",
+        "label": "Gallery stories",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung StoryService\nCreate stories in the Gallery from your pictures and videos.\nUse of content recognition (so may be related)",
         "web": [
             "https://www.samsung.com/uk/support/mobile-devices/what-is-video-collage-and-how-do-i-use-it/",
@@ -19368,6 +19851,8 @@
     },
     {
         "id": "com.samsung.unifiedtp",
+        "label": "Tethering Provision",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Unified tethering provisioner. Tethering still works for me without it.",
         "removal": "replace"
     },
@@ -19434,6 +19919,8 @@
     },
     {
         "id": "com.scee.psxandroid",
+        "label": "PlayStation App",
+        "label_source": "https://play.google.com/store/apps/details?id=com.scee.psxandroid",
         "description": "PlayStation app",
         "web": [
             "https://play.google.com/store/apps/details?id=com.scee.psxandroid"
@@ -19460,6 +19947,8 @@
     },
     {
         "id": "com.sec.android.CcInfo",
+        "label": "CcInfo",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "CcInfo\nSamsung logs/analytics.",
         "removal": "delete"
     },
@@ -19481,6 +19970,8 @@
     },
     {
         "id": "com.sec.android.RilServiceModeApp",
+        "label": "Service mode RIL",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Service mode RIL hidden app. Used for debug and diagnostics\ndial *#0011# for modem connectivity info, *#9090# for diagnostics control\n#\nRIL means Radio Interface Layer. It's the bridge between Android phone framework services and the hardware.\nSamsung RIL is a add on from Samsung : Modem <=> Linux kernel <=> libsamsung-ipc <=> Samsung-RIL <=> Android framework <=> Android applications",
         "web": [
             "https://wladimir-tm4pda.github.io/porting/telephony.html",
@@ -19539,11 +20030,15 @@
     },
     {
         "id": "com.sec.android.app.billing",
+        "label": "Samsung Checkout",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung billing/Checkout\nUsed to purchase apps through Samsung Store application that is delivered with Samsung phones. \nActs as bridge between Samsung Store and payment servers.\n",
         "removal": "delete"
     },
     {
         "id": "com.sec.android.app.bluetoothagent",
+        "label": "Bluetooth Agent",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Bluetooth Agent\nBluetooth test service.",
         "removal": "delete"
     },
@@ -19558,6 +20053,8 @@
     },
     {
         "id": "com.sec.android.app.camera",
+        "label": "Camera",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung camera app\nSafe to remove (but not recommended)\n",
         "removal": "replace"
     },
@@ -19577,11 +20074,15 @@
     },
     {
         "id": "com.sec.android.app.chromecustomizations",
+        "label": "ChromeCustomizations",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung stuff on the homepage of Google Chrome\n",
         "removal": "delete"
     },
     {
         "id": "com.sec.android.app.clockpackage",
+        "label": "Clock",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sec.android.app.clockpackage",
         "description": "Samsung clock\n",
         "removal": "replace"
     },
@@ -19616,6 +20117,8 @@
     },
     {
         "id": "com.sec.android.app.factorykeystring",
+        "label": "DeviceKeystring",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "DeviceKeyString : Dialable hidden diagnostic/debug app\nDial *#0283# to open audio LoopbackTest control, dial *#2663# for TSP firmware update\n",
         "removal": "delete"
     },
@@ -19667,6 +20170,8 @@
     },
     {
         "id": "com.sec.android.app.magnifier",
+        "label": "Magnifier",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Lets you use your device as a magnifying glass making it easier to read any small font or expand the details of any object, for example.\n",
         "removal": "delete"
     },
@@ -19707,6 +20212,8 @@
     },
     {
         "id": "com.sec.android.app.personalization",
+        "label": "Perso",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Has something to do with personalization?\nHas 2 permissions: `READ_PHONE_STATE` and `CHANGE_PHONE_STATE`",
         "removal": "replace"
     },
@@ -19732,6 +20239,8 @@
     },
     {
         "id": "com.sec.android.app.quicktool",
+        "label": "Tools",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "The Quick Tools panel includes a ruler, a compass and a torch. To add this to the Edge Panel (com.samsung.android.app.clipboardedge)\n",
         "removal": "delete"
     },
@@ -19742,6 +20251,8 @@
     },
     {
         "id": "com.sec.android.app.safetyassurance",
+        "label": "Emergency sharing",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Safety assurance is related to emergency features. It is especially used for SOS messages.\nHas obviously a huge amount of permissions.\n\nPithus analysis: https://beta.pithus.org/report/a06501fce61a39cb2b38df088eba4d0ce7ca3ed8fce3e8b672d8eb807538fb1f",
         "web": [
             "https://www.samsung.com/nz/support/mobile-devices/samsung-sos-smart-phone-emergency-message-guide/",
@@ -19800,6 +20311,8 @@
     },
     {
         "id": "com.sec.android.app.servicemodeapp",
+        "label": "Service mode",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "SysDump hidden app\nLow-level debugging and diagnostics tools (dial *#9900# to open it)\n",
         "removal": "delete"
     },
@@ -19811,6 +20324,8 @@
     },
     {
         "id": "com.sec.android.app.setupwizardlegalprovider",
+        "label": "SetupWizardLegalProvider",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "SetupWizardLegalProvider\nAll the legal terms you need to accept when you boot your phone for the first time. \nThe Welcome screen which guides you through the basics of setting up your device is the android setup wizard.\n",
         "removal": "delete"
     },
@@ -19841,8 +20356,9 @@
     },
     {
         "id": "com.sec.android.app.soundalive",
-        "label": "Samsung SoundAlive",
-        "description": "Responsible for Dolby Atmos and other equalizer stuff (accessible from the Settings app).\nNeeded by Adapt Sound (com.sec.hearingadjust) which is a pretty useful feature.",
+        "label": "Sound quality and effects",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Responsible for Dolby Atmos and other equalizer stuff (accessible from the Settings app).\nNeeded by Adapt Sound (com.sec.hearingadjust) which is a pretty useful feature.\nThis list used to call it \"Samsung SoundAlive\".",
         "removal": "delete"
     },
     {
@@ -19883,11 +20399,15 @@
     },
     {
         "id": "com.sec.android.app.ve.vebgm",
+        "label": "Samsung Editing Assets",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Editing Assets (\"Video Editor BackGround Music\").\nThis app lets you choose background music from the Video Editor app.",
         "removal": "delete"
     },
     {
         "id": "com.sec.android.app.vepreload",
+        "label": "Studio",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung video editor\nLets you add add transitions, music, stickers and text to your videos. You can also change the speed of the action, \nor even add filters to switch up the mood of your videos.\n",
         "removal": "replace"
     },
@@ -19927,6 +20447,8 @@
     },
     {
         "id": "com.sec.android.app.wlantest",
+        "label": "WlanTest",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "wlan test\nHidden test app responding to the #232339*# and *#232338*# secret codes\nFYI : wlan = wireless LAN (https://en.wikipedia.org/wiki/Wireless_LAN)\nNOTE: Disabling this test will rise the exclamation mark on the WI-Fi icon and will show the message \"Unable to connect to the host\" in Settings -> Connections -> More connections settings - Private DNS - provider hostname.\nThe connection seems to work despite those esthetic errors.",
         "web": [
             "https://en.wikipedia.org/wiki/Wireless_LAN"
@@ -19964,6 +20486,8 @@
     },
     {
         "id": "com.sec.android.cover.ledcover",
+        "label": "LED Cover Service",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung LED cover service\nDisplay stuff on the LED case.\nHOW IT WORKS : https://forum.xda-developers.com/galaxy-note-8/accessories/how-led-cover-t3686694",
         "web": [
             "https://www.samsung.com/us/support/troubleshooting/TSG01001489/",
@@ -19973,6 +20497,8 @@
     },
     {
         "id": "com.sec.android.daemonapp",
+        "label": "Weather",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Unified Daemon app \nprovides support for a number of different apps on your device. These include the Weather, Yahoo Finance and Yahoo News apps amongst others. \nThe data is used by apps such as the Alarm, Calendar app and the camera.\n",
         "removal": "delete"
     },
@@ -19983,6 +20509,8 @@
     },
     {
         "id": "com.sec.android.desktopmode.uiservice",
+        "label": "Samsung DeX",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung DeX\nExtends your smartphone into a \"desktop computing experience\".\nConcretely this lets you access all your mobile apps and content from a computer.\nOnly works on Windows/MacOS. You will need to install the Samsung DeX app on your computer.",
         "web": [
             "https://en.wikipedia.org/wiki/Samsung_DeX",
@@ -20004,6 +20532,8 @@
     },
     {
         "id": "com.sec.android.easyMover",
+        "label": "Smart Switch",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Smart Switch Mobile (https://play.google.com/store/apps/details?id=com.sec.android.easyMover)\nAllows you to easily transfer content (contacts, photos, music, notes, etc.) to a new Samsung Galaxy device. ",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sec.android.easyMover",
@@ -20020,6 +20550,8 @@
     },
     {
         "id": "com.sec.android.easyonehand",
+        "label": "EasyOneHand",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Easy One Hand mode\nAllows you to temporarily scale down the display size of your screen for easier control of your phone with just one hand.",
         "web": [
             "https://www.samsung.com/au/support/mobile-devices/using-one-handed-mode/"
@@ -20028,6 +20560,8 @@
     },
     {
         "id": "com.sec.android.emergencylauncher",
+        "label": "Launcher",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung Launcher when in emergency(low battery) mode.",
         "removal": "replace"
     },
@@ -20059,6 +20593,8 @@
     },
     {
         "id": "com.sec.android.gallery3d",
+        "label": "Gallery",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Gallery app (https://play.google.com/store/apps/details?id=com.sec.android.gallery3d)\nNote: Samsung Gallery is a dependency for the camera so it's not a good idea to delete it.\nNote : Good to know. When the original version of the image is deleted, the copy of it within the com.sec.android.gallery3d  folder is not removed.\nNOTE : Deleting this package will also prevent to preview photos from the camera app.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sec.android.gallery3d",
@@ -20081,6 +20617,8 @@
     },
     {
         "id": "com.sec.android.iaft",
+        "label": "iaft",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "iaft\nHas permission dump, trace errors probably.",
         "removal": "delete"
     },
@@ -20114,6 +20652,8 @@
     },
     {
         "id": "com.sec.android.mimage.avatarstickers",
+        "label": "Avatar Stickers",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Samsung My Emoji Stickers\nLet you turn yourself into an emoji. Woah ! What an incredible feature...",
         "web": [
             "https://www.samsung.com/us/support/answer/ANS00078920/"
@@ -20127,6 +20667,8 @@
     },
     {
         "id": "com.sec.android.mimage.photoretouching",
+        "label": "Photo Editor",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Photo Editor\nDisabling this will disable the inbuilt photo editor accessed via the stock gallery.\nSafe to remove if you don't use Samsung gallery.\n",
         "removal": "replace"
     },
@@ -20219,6 +20761,8 @@
     },
     {
         "id": "com.sec.android.sdhms",
+        "label": "Samsung Device Health Manager Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Device Health Manager Service\nBattery estimation service for Samsung Care/Device maintenance (com.samsung.android.lool)\nThere is some weird stuff in the java code. I don't understand why there is a need to parse torrent files for instance\nor why there is a string \"googleapis.com/drive\"",
         "web": [
             "https://developers.google.com/drive/api/v3/reference"
@@ -20254,6 +20798,8 @@
     },
     {
         "id": "com.sec.android.soagent",
+        "label": "Software update",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "System application that is responsible for checking and installing software updates.",
         "removal": "caution"
     },
@@ -20335,6 +20881,8 @@
     },
     {
         "id": "com.sec.android.widgetapp.easymodecontactswidget",
+        "label": "Favorite Contacts",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Favourite Contacts widget\nLets you add favorite contacts to home screen\nIs it only usable when enabling the \"simple use\" senior mode?",
         "web": [
             "https://www.samsung.com/au/getstarted/advanced/create-favourite-contacts-on-your-home-screen/"
@@ -20364,6 +20912,8 @@
     },
     {
         "id": "com.sec.app.RilErrorNotifier",
+        "label": "RilNotifier",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "RilNotifier\nDebug app for the RIL\nSee \"com.sec.android.RilServiceModeApp\"\n",
         "removal": "delete"
     },
@@ -20374,6 +20924,8 @@
     },
     {
         "id": "com.sec.automation",
+        "label": "TetheringAutomation",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Tethering Automation enables sharing phone internet to the PC with a usb cable.\nSafe to remove (but it's a useful feature)\n",
         "removal": "replace"
     },
@@ -20407,6 +20959,8 @@
     },
     {
         "id": "com.sec.enterprise.knox.cloudmdm.smdms",
+        "label": "Enrollment Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Knox Enrollment Service\nmdm = mobile device management = software used by an IT department to monitor employees' mobile devices.\nUsed to enroll/register a large number of phones to the KNOX MDM service\nFYI : https://blog.quarkslab.com/abusing-samsung-knox-to-remotely-install-a-malicious-application-story-of-a-half-patched-vulnerability.html",
         "web": [
             "https://docs.samsungknox.com/admin/knox-mobile-enrollment/enroll-your-devices.htm",
@@ -20449,6 +21003,8 @@
     },
     {
         "id": "com.sec.epdgtestapp",
+        "label": "EpdgTestApp",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Test app for ePDG (see com.sec.epdg)\n",
         "removal": "delete"
     },
@@ -20472,6 +21028,8 @@
     },
     {
         "id": "com.sec.facatfunction",
+        "label": "FacAtFunction",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "FacAtFunction\nUI Display, Sensors Tests",
         "removal": "delete"
     },
@@ -20482,6 +21040,8 @@
     },
     {
         "id": "com.sec.factory.camera",
+        "label": "FactoryCamera",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Camera Test (dial *#34971539# to open CameraFirmware Standard)\n",
         "removal": "delete"
     },
@@ -20501,6 +21061,8 @@
     },
     {
         "id": "com.sec.hearingadjust",
+        "label": "Adapt sound",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung Adapt Sound\nConfigures a sound profile according to your ears.\nImprove audio experience in the end (even with headphones)\n#\nSettings > Sound  and vibration > Sound Quality and effects > Adapt Sound\nNOTE : com.sec.android.app.soundalive is needed",
         "web": [
             "https://www.howtogeek.com/316375/how-to-use-adapt-sound-on-the-galaxy-s7-and-s8-for-better-sound-quality/"
@@ -20509,6 +21071,8 @@
     },
     {
         "id": "com.sec.hiddenmenu",
+        "label": "IOTHiddenMenu",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "IOTHiddenMenu\nHidden menu used to access other hidden debug apps (those accessible with a secret code)\n",
         "removal": "delete"
     },
@@ -20533,6 +21097,8 @@
     },
     {
         "id": "com.sec.imsservice",
+        "label": "IMS Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "IMS(Ip Multimedia Subsystem) is an open industry standard for voice and multimedia communications over packet-based IP networks (VoLTE/VoIP/Wifi calling).\nVideo calling is also affected.\nNote: Samsung Dialer will crash if you disable this package and have wifi-calling activated in the Dialer's settings.\nMay be unsafe to disable. Needs more testing.",
         "removal": "caution"
     },
@@ -20652,6 +21218,8 @@
     },
     {
         "id": "com.sec.modem.settings",
+        "label": "SilentLogging",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Name : SilentLogging\nThis package runs at startup and logs things (related to the modem ?). Seems Pretty shady to me (I don't like its orwellian name).\n",
         "removal": "delete"
     },
@@ -20668,6 +21236,8 @@
     },
     {
         "id": "com.sec.providers.assisteddialing",
+        "label": "Assisted Dialing",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
         "description": "Assisted Dialing\nI found mcc countrycode OTA lookup, not needed",
         "removal": "delete"
     },
@@ -20702,8 +21272,9 @@
     },
     {
         "id": "com.sec.sve",
-        "label": "SecVideoEngineService",
-        "description": "Arguably a Samsung video engine service (handling enconding/decoding?) for displaying video through Samsung apps.\n3 permissions: RECORD_AUDIO, CAMERA, INTERACT_ACROSS_USERS_FULL",
+        "label": "Samsung Call Media",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Arguably a Samsung video engine service (handling enconding/decoding?) for displaying video through Samsung apps.\n3 permissions: RECORD_AUDIO, CAMERA, INTERACT_ACROSS_USERS_FULL\nThis list used to call it \"SecVideoEngineService\".",
         "removal": "caution",
         "warning": "Removing it will break WiFi Calling."
     },
@@ -20732,6 +21303,8 @@
     },
     {
         "id": "com.sec.vsim.ericssonnsds.webapp",
+        "label": "NSDSWebApp",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "NSDSWebApp.\nVirtual SIM is an application-enabled service that requires you to install an app to use a number. \nWith this technology, it is possible for one to have numbers of different countries. \nNon Sim Device Solution (NSDS) is needed for VoLTE and VoWifi (Wifi Calling) if you have a virtual SIM. \nNSDS allows connecting non sim devices to IMS core: https://uk.linkedin.com/in/hemant-kumar-dewnarain-2b779679\n",
         "web": [
             "https://uk.linkedin.com/in/hemant-kumar-dewnarain-2b779679"
@@ -20787,11 +21360,15 @@
     },
     {
         "id": "com.sina.weibo",
+        "label": "Weibo",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sina.weibo",
         "description": "Chinese Weibo app.",
         "removal": "delete"
     },
     {
         "id": "com.skms.android.agent",
+        "label": "SKMSAgentService",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Samsung KMS agent service a client application for Android devices to support eSE-based (embedded secure element) mobile-NFC Services.\nKMS = Key Management System\nKNOX feature (https://en.wikipedia.org/wiki/Samsung_Knox)",
         "web": [
             "https://developer.samsung.com/ese/overview.html",
@@ -21036,6 +21613,8 @@
     },
     {
         "id": "com.snap.camerakit.plugin.v1",
+        "label": "Camera Kit",
+        "label_source": "https://play.google.com/store/apps/details?id=com.snap.camerakit.plugin.v1",
         "description": "Camera Kit\nit's used for effects.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.snap.camerakit.plugin.v1"
@@ -21364,6 +21943,8 @@
     },
     {
         "id": "com.sony.dtv.calibrationmonitor",
+        "label": "Calman for BRAVIA",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.dtv.calibrationmonitor",
         "description": "Screen calibration app\nUseful app, but can be removed if you don't need it.",
         "web": [
             "https://play.google.com/store/apps/details/Calman%20for%20BRAVIA?id=com.sony.dtv.calibrationmonitor&hl=en_US"
@@ -21684,6 +22265,8 @@
     },
     {
         "id": "com.sony.dtv.livingfit",
+        "label": "Living Decor",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.dtv.livingfit",
         "description": "Turns your tv into an accessory by showing pictures. This is different to the screensaver and won't affect it.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sony.dtv.livingfit&hl=en_US"
@@ -21739,6 +22322,8 @@
     },
     {
         "id": "com.sony.dtv.promos",
+        "label": "My BRAVIA",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.dtv.promos",
         "description": "Sony's promotion app with offers. You need an account to use it",
         "removal": "delete"
     },
@@ -21749,6 +22334,8 @@
     },
     {
         "id": "com.sony.dtv.seeds.iot",
+        "label": "TV Control with Smart Speakers",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.dtv.seeds.iot",
         "description": "Allows you to control your TV with smart speaker e.g Alexa:\nhttps://play.google.com/store/apps/details?id=com.sony.dtv.seeds.iot&hl=en_US",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sony.dtv.seeds.iot&hl=en_US"
@@ -21757,6 +22344,8 @@
     },
     {
         "id": "com.sony.dtv.smarthelp",
+        "label": "BRAVIA Help",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.dtv.smarthelp",
         "description": "App with documentation of how to use a smart TV. Removing it has no effect",
         "removal": "delete"
     },
@@ -22131,6 +22720,8 @@
     },
     {
         "id": "com.sonyericsson.music",
+        "label": "Music",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sonyericsson.music",
         "description": "Sony music player (https://play.google.com/store/apps/details?id=com.sonyericsson.music)\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sonyericsson.music"
@@ -22509,6 +23100,8 @@
     },
     {
         "id": "com.sonymobile.support",
+        "label": "Support for Xperia",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sonymobile.support",
         "description": "Sony Support (https://play.google.com/store/apps/details?id=com.sonymobile.support)\nUseless support app. \n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sonymobile.support"
@@ -22797,6 +23390,8 @@
     },
     {
         "id": "com.taboola.scoop",
+        "label": "Wallpaper Carousel",
+        "label_source": "https://play.google.com/store/apps/details?id=com.taboola.scoop",
         "description": "Random wallpaper on lock screen (as i saw it personalizes it too). You need to open this app to make it work and when you swipe from right to left, it opens a menu on the right where random news appears.",
         "removal": "delete"
     },
@@ -24832,6 +25427,8 @@
     },
     {
         "id": "com.tencent.ngjp",
+        "label": "Arena of Valor",
+        "label_source": "https://play.google.com/store/apps/details?id=com.tencent.ngjp",
         "description": "Arena of Valor",
         "removal": "delete"
     },
@@ -24924,6 +25521,8 @@
     },
     {
         "id": "com.transsion.XOSLauncher",
+        "label": "XOS Launcher",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.XOSLauncher",
         "description": "Launcher with ads, tracking.\nAfter remove you will lose recent apps.",
         "removal": "caution"
     },
@@ -25110,6 +25709,8 @@
     },
     {
         "id": "com.transsion.carlcare",
+        "label": "Carlcare",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.carlcare",
         "description": "Carlcare (https://play.google.com/store/apps/details?id=com.transsion.carlcare)\nAfter-sales Service app. Lets you check spare parts price,warranty,repair status and nearest service center. Full of trackers. Talks with Facebook (https://reports.exodus-privacy.eu.org/fr/reports/com.transsion.carlcare/latest/)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.carlcare",
@@ -25268,6 +25869,8 @@
     },
     {
         "id": "com.transsion.healthlife",
+        "label": "My Health",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.healthlife",
         "description": "My Health\nProvides you with interesting and professional analyses of running, steps, weight management etc.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.healthlife"
@@ -25276,6 +25879,8 @@
     },
     {
         "id": "com.transsion.hilauncher",
+        "label": "HiOS Launcher",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.hilauncher",
         "description": "HiOS Launcher\nIt have google analytics and it's so bloated.\nThe recent apps button does not work after uninstallation.",
         "removal": "unsafe"
     },
@@ -25383,6 +25988,8 @@
     },
     {
         "id": "com.transsion.magazineservice.hios",
+        "label": "Magazine Lockscreen HiOS",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.magazineservice.hios",
         "description": "Shows trending news, games and wallpapers on the lockscreen. Talks to ads services\nPithus analysis: https://beta.pithus.org/report/fcda43fab1ed9cdc95281cdb96b77938afc8ca4b6e0ada418cac282a78f0cc9f",
         "web": [
             "https://beta.pithus.org/report/fcda43fab1ed9cdc95281cdb96b77938afc8ca4b6e0ada418cac282a78f0cc9f"
@@ -25391,6 +25998,8 @@
     },
     {
         "id": "com.transsion.magazineservice.xos",
+        "label": "Magazine Lockscreen XOS",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.magazineservice.xos",
         "description": "Magazine Lockscreen XOS\nResource-hog bloatware that uses a lot of telemetry. For lock screen to look at pictures... https://play.google.com/store/apps/details?id=com.transsion.magazineservice.xos",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.magazineservice.xos"
@@ -25454,6 +26063,8 @@
     },
     {
         "id": "com.transsion.notebook",
+        "label": "Notepad",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.notebook",
         "description": "Notepad app\nThese apps have telemetry on them and are completely replaceable.",
         "removal": "delete"
     },
@@ -25485,6 +26096,8 @@
     },
     {
         "id": "com.transsion.phoenix",
+        "label": "Phoenix",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.phoenix",
         "description": "Phoenix Browser",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.phoenix&hl=en",
@@ -25604,6 +26217,8 @@
     },
     {
         "id": "com.transsion.tecnospot",
+        "label": "MYTECNO",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.tecnospot",
         "description": "TECNO SPOT (https://play.google.com/store/apps/details?id=com.transsion.tecnospot)\nTecno official app to access the Tecno forum. Useless and full of trackers (https://reports.exodus-privacy.eu.org/fr/reports/com.transsion.tecnospot/latest/)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.tecnospot",
@@ -25684,6 +26299,8 @@
     },
     {
         "id": "com.transsion.vishaplayerhd",
+        "label": "Visha",
+        "label_source": "https://play.google.com/store/apps/details?id=com.transsion.vishaplayerhd",
         "description": "Visha Player\nNeeded to run videos.",
         "removal": "replace"
     },
@@ -25721,6 +26338,8 @@
     },
     {
         "id": "com.trassion.infinix.xclub",
+        "label": "XClub",
+        "label_source": "https://play.google.com/store/apps/details?id=com.trassion.infinix.xclub",
         "description": "XClub\nXStore to buy.",
         "removal": "delete"
     },
@@ -25731,6 +26350,8 @@
     },
     {
         "id": "com.uievolution.gguide.android",
+        "label": "G-Guide TV Listings (docomo)",
+        "label_source": "https://play.google.com/store/apps/details?id=com.uievolution.gguide.android",
         "description": "This hidden chinese app means nothing",
         "removal": "delete"
     },
@@ -25796,6 +26417,8 @@
     },
     {
         "id": "com.vewd.core.integration.dia",
+        "label": "Internet Browser for Sony TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.vewd.core.integration.dia",
         "description": "Sony's browser app. Some apps redirect to the browser so it can be useful. You can use another browser as long as you have another one installed.",
         "removal": "delete"
     },
@@ -25924,6 +26547,8 @@
     },
     {
         "id": "com.vivo.browser",
+        "label": "Vivo Browser",
+        "label_source": "https://play.google.com/store/apps/details?id=com.vivo.browser",
         "description": "Vivo browser full of trackers (https://play.google.com/store/apps/details?id=com.vivo.browser)\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.vivo.browser"
@@ -26019,6 +26644,8 @@
     },
     {
         "id": "com.vivo.easyshare",
+        "label": "EasyShare",
+        "label_source": "https://play.google.com/store/apps/details?id=com.vivo.easyshare",
         "description": "Easy share\nSharing apps to another phone.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.vivo.easyshare"
@@ -26226,6 +26853,8 @@
     },
     {
         "id": "com.vivo.magazine",
+        "label": "PaperHub",
+        "label_source": "https://play.google.com/store/apps/details?id=com.vivo.magazine",
         "description": "Lockscreen Poster Service\nUseless things to lockscreen also it has trackers",
         "removal": "delete"
     },
@@ -26613,6 +27242,8 @@
     },
     {
         "id": "com.wsomacp",
+        "label": "Configuration message",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "omacp = OMA Client Provisioning. It is a protocol specified by the Open Mobile Alliance (OMA).\nConfiguration messages parser. Used for provisioning APN settings to Samsung devices via SMS \nIn my case, it was automatic and I never needed configuration messages.\nMaybe it's useful if carriers change their APN. But you still can change the config manually, it's not difficult.\nKeep in mind these special types of SMS can be abused (though you would need to select to apply the APN in the popup).",
         "web": [
             "https://research.checkpoint.com/2019/advanced-sms-phishing-attacks-against-modern-android-based-smartphones/",
@@ -26627,6 +27258,8 @@
     },
     {
         "id": "com.wssyncmldm",
+        "label": "Software update",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Software update\nFetch System OTA updates\nWorks along with com.sec.android.soagent\nRequired on Samsung Smartphones for OTA.",
         "removal": "caution"
     },
@@ -26960,6 +27593,8 @@
     },
     {
         "id": "com.xiaomi.midrop",
+        "label": "ShareMe",
+        "label_source": "https://play.google.com/store/apps/details?id=com.xiaomi.midrop",
         "description": "Share Me (Mi Drop) (https://play.google.com/store/apps/details?id=com.xiaomi.midrop)\nP2P file transfer tool.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.xiaomi.midrop"
@@ -27289,6 +27924,8 @@
     },
     {
         "id": "com.xiaomi.smarthome",
+        "label": "Xiaomi Home",
+        "label_source": "https://play.google.com/store/apps/details?id=com.xiaomi.smarthome",
         "description": "Mi Home (https://play.google.com/store/apps/details?id=com.xiaomi.smarthome)\nIoT. Lets you control with Xiaomi Smart Home Suite devices.\n",
         "web": [
             "https://play.google.com/store/apps/details?id=com.xiaomi.smarthome"
@@ -27470,6 +28107,8 @@
     },
     {
         "id": "com.xingin.xhs",
+        "label": "rednote",
+        "label_source": "https://play.google.com/store/apps/details?id=com.xingin.xhs",
         "description": "Chinese Little Red Book.",
         "removal": "delete"
     },
@@ -27495,6 +28134,8 @@
     },
     {
         "id": "com.yandex.browser",
+        "label": "Yandex Browser",
+        "label_source": "https://play.google.com/store/apps/details?id=com.yandex.browser",
         "description": "Yandex' browser\nMay be installed with Samsung firmware update to comply with http://publication.pravo.gov.ru/Document/View/0001202011230051 if you're Russian. Can be installed manually from Google Play.",
         "web": [
             "http://publication.pravo.gov.ru/Document/View/0001202011230051"
@@ -27523,6 +28164,8 @@
     },
     {
         "id": "com.youview.poa",
+        "label": "YouView",
+        "label_source": "https://play.google.com/store/apps/details?id=com.youview.poa",
         "description": "Youview live tv app\nSometimes a remote on your button opens this but that can be changed in the settings. Safe to remove.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.youview.poa&hl=en_US/"
@@ -27544,6 +28187,8 @@
     },
     {
         "id": "com.zhihu.android",
+        "label": "Zhihu",
+        "label_source": "https://play.google.com/store/apps/details?id=com.zhihu.android",
         "description": "Chinese know.",
         "removal": "delete"
     },
@@ -28027,6 +28672,8 @@
     },
     {
         "id": "ctrip.android.view",
+        "label": "Ctrip",
+        "label_source": "https://play.google.com/store/apps/details?id=ctrip.android.view",
         "description": "Chinese Ctrip.",
         "removal": "delete"
     },
@@ -28097,6 +28744,8 @@
     },
     {
         "id": "jp.co.radius.neplayer_asus",
+        "label": "NePLAYER for ASUS",
+        "label_source": "https://play.google.com/store/apps/details?id=jp.co.radius.neplayer_asus",
         "description": "NePLAYER\nJapanese NePLAYER Lite for ASUS",
         "removal": "delete"
     },
@@ -28172,6 +28821,8 @@
     },
     {
         "id": "net.oneplus.forums",
+        "label": "OnePlus Community",
+        "label_source": "https://play.google.com/store/apps/details?id=net.oneplus.forums",
         "description": "OnePlus Community (https://play.google.com/store/apps/details?id=net.oneplus.forums)\nLiterally just their forum... in an app.\nJust use a Browser if you wanna access the forums.",
         "web": [
             "https://play.google.com/store/apps/details?id=net.oneplus.forums"
@@ -28627,6 +29278,8 @@
     },
     {
         "id": "ru.yandex.disk",
+        "label": "Yandex Disk",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.yandex.disk",
         "description": "Yandex' file cloud storage\nMay be installed with Samsung firmware update to comply with http://publication.pravo.gov.ru/Document/View/0001202011230051 if you're Russian. Can be installed manually from Google Play.",
         "web": [
             "http://publication.pravo.gov.ru/Document/View/0001202011230051"
@@ -28635,6 +29288,8 @@
     },
     {
         "id": "ru.yandex.searchplugin",
+        "label": "Yandex Start",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.yandex.searchplugin",
         "description": "Yandex' search engine plugin\nMay be installed with Samsung firmware update to comply with http://publication.pravo.gov.ru/Document/View/0001202011230051 if you're Russian. Can be installed manually from Google Play.",
         "web": [
             "http://publication.pravo.gov.ru/Document/View/0001202011230051"
@@ -28643,6 +29298,8 @@
     },
     {
         "id": "ru.yandex.yandexmaps",
+        "label": "Yandex Maps and Navigator",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.yandex.yandexmaps",
         "description": "Yandex' Maps\nMay be installed with Samsung firmware update to comply with http://publication.pravo.gov.ru/Document/View/0001202011230051 if you're Russian. Can be installed manually from Google Play.",
         "web": [
             "http://publication.pravo.gov.ru/Document/View/0001202011230051"
@@ -28662,6 +29319,8 @@
     },
     {
         "id": "sg.gov.mnd.OneService",
+        "label": "OneService",
+        "label_source": "https://play.google.com/store/apps/details?id=sg.gov.mnd.OneService",
         "description": "map app with a lot tracking",
         "web": [
             "https://play.google.com/store/apps/details?id=sg.gov.mnd.OneService"
@@ -28851,6 +29510,8 @@
     },
     {
         "id": "zte.com.cn.filer",
+        "label": "File Manager",
+        "label_source": "https://play.google.com/store/apps/details?id=zte.com.cn.filer",
         "description": "File Manager\nStock File Manager",
         "removal": "replace"
     },
@@ -28900,8 +29561,9 @@
     },
     {
         "id": "com.samsung.android.app.readingglass",
-        "label": "Samsung Reading Glass",
-        "description": "Magnifier accessibility utility that lets the camera be used as a magnifying glass, often surfaced through the Accessibility menu and Edge Panel.",
+        "label": "Magnify",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Magnifier accessibility utility that lets the camera be used as a magnifying glass, often surfaced through the Accessibility menu and Edge Panel.\nThis list used to call it \"Samsung Reading Glass\".",
         "removal": "delete",
         "warning": "Removing disables the Reading Glass accessibility shortcut. Users who rely on screen magnification should keep this."
     },
@@ -28927,22 +29589,25 @@
     },
     {
         "id": "com.samsung.android.hwresourceshare",
-        "label": "Samsung Hardware Resource Share",
-        "description": "Backbone of Samsung Quick Share / nearby device transfer that brokers Wi-Fi Direct and Bluetooth resource handoff between Samsung apps.",
+        "label": "Camera Share",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Backbone of Samsung Quick Share / nearby device transfer that brokers Wi-Fi Direct and Bluetooth resource handoff between Samsung apps.\nThis list used to call it \"Samsung Hardware Resource Share\".",
         "removal": "caution",
         "warning": "Required for Samsung Quick Share, Music Share, and nearby file/screen sharing. Removing breaks those flows."
     },
     {
         "id": "com.samsung.android.hwresourceshare.storage",
-        "label": "Samsung Hardware Resource Share Storage",
-        "description": "Storage backend / shared content provider used by Hardware Resource Share for cached transfer payloads.",
+        "label": "Storage Share",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Storage backend / shared content provider used by Hardware Resource Share for cached transfer payloads.\nThis list used to call it \"Samsung Hardware Resource Share Storage\".",
         "removal": "caution",
         "warning": "Removing alongside or independently of com.samsung.android.hwresourceshare breaks Quick Share."
     },
     {
         "id": "com.samsung.android.intellivoiceservice",
-        "label": "Samsung IntelliVoice Service",
-        "description": "On-device wake-word and voice-trigger stack that powers 'Hi Bixby', voice unlock, and call/voice command features.",
+        "label": "Samsung Intelligence Service",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "On-device wake-word and voice-trigger stack that powers 'Hi Bixby', voice unlock, and call/voice command features.\nThis list used to call it \"Samsung IntelliVoice Service\".",
         "removal": "delete",
         "warning": "Removing disables Bixby wake-word and any 'always-listening' voice triggers. Standard voice features through Google Assistant continue to work."
     },
@@ -29004,8 +29669,9 @@
     },
     {
         "id": "com.samsung.android.mydevice",
-        "label": "Samsung My Device",
-        "description": "Samsung diagnostic / device-info app that surfaces hardware test menus, device specs, and remote support hooks.",
+        "label": "Nearby devices",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Samsung diagnostic / device-info app that surfaces hardware test menus, device specs, and remote support hooks.\nThis list used to call it \"Samsung My Device\".",
         "removal": "delete"
     },
     {
@@ -29038,7 +29704,8 @@
     },
     {
         "id": "com.samsung.android.privateaccesstokens",
-        "label": "Samsung Private Access Tokens",
+        "label": "Automatic verification",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Implements RFC 9578 Privacy Pass / Private Access Tokens so apps can prove they aren't bots without exposing identity. Privacy-positive component.",
         "web": [
             "https://datatracker.ietf.org/doc/rfc9578/"
@@ -29069,14 +29736,16 @@
     },
     {
         "id": "com.samsung.android.service.airviewdictionary",
-        "label": "Samsung Air View Dictionary",
-        "description": "Provides hover-over translation / dictionary lookup when the S Pen hovers over text.",
+        "label": "Translate",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
+        "description": "Provides hover-over translation / dictionary lookup when the S Pen hovers over text.\nThis list used to call it \"Samsung Air View Dictionary\".",
         "removal": "delete"
     },
     {
         "id": "com.samsung.android.service.pentastic",
-        "label": "Samsung Pentastic Service",
-        "description": "Background service for the S Pen 'Pentastic' framework on Galaxy Note / S Ultra / Tab S devices — handles Air Actions, BLE remote, hover gestures, and AOD / screen-off memo entry points for the S Pen.",
+        "label": "Glance",
+        "label_source": "Galaxy S22 Ultra (SM-S908U1), Android 16",
+        "description": "Background service for the S Pen 'Pentastic' framework on Galaxy Note / S Ultra / Tab S devices — handles Air Actions, BLE remote, hover gestures, and AOD / screen-off memo entry points for the S Pen.\nThis list used to call it \"Samsung Pentastic Service\".",
         "removal": "delete",
         "warning": "Only relevant on devices that ship with an S Pen. Removing on an S-Pen device disables Air Actions (BLE remote), screen-off memo capture, and some hover gestures. Safe to remove on non-S-Pen devices."
     },
@@ -29289,6 +29958,8 @@
     },
     {
         "id": "org.lineageos.jelly",
+        "label": "Browser",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Jelly/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Browser App, based on chromium.\nSafe to remove if you don't need it or have replaced it with another app.\nOtherwise there will be no browser app on your device.",
         "removal": "delete"
     },
@@ -29299,31 +29970,43 @@
     },
     {
         "id": "org.lineageos.recorder",
+        "label": "Recorder",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Recorder/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Voice Recorder App.\nSafe to remove if you don't need it or have replaced it with another app.",
         "removal": "delete"
     },
     {
         "id": "org.lineageos.aperture",
+        "label": "Camera",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Aperture/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Camera App.\nSafe to remove if you've replaced it with another app.\nOtherwise there will be no camera app on your device.",
         "removal": "replace"
     },
     {
         "id": "org.lineageos.etar",
+        "label": "Calendar",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Etar/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Calendar App.\nSafe to remove if you've replaced it with another app.\nOtherwise there will be no calendar app on your device.",
         "removal": "replace"
     },
     {
         "id": "org.lineageos.glimpse",
+        "label": "Gallery",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Glimpse/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Gallery App.\nSafe to remove if you've replaced it with another app.\nOtherwise there will be no gallery app on your device.",
         "removal": "replace"
     },
     {
         "id": "org.lineageos.twelve",
+        "label": "Music",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Twelve/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS Music App.\nSafe to remove if you don't need it or have replaced it with another app.",
         "removal": "delete"
     },
     {
         "id": "org.lineageos.camelot",
+        "label": "PDF Viewer",
+        "label_source": "https://github.com/LineageOS/android_packages_apps_Camelot/blob/lineage-22.2/app/src/main/res/values/strings.xml",
         "description": "LineageOS PDF Viewer App.\nSafe to remove if you don't need it or have replaced it with another app.",
         "removal": "delete"
     },
@@ -29595,6 +30278,8 @@
     },
     {
         "id": "com.sony.nfx.app.sfrc",
+        "label": "News Suite by Sony",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sony.nfx.app.sfrc",
         "description": "Tied to Sony's recommendations and can be safely got rid of, maybe break suggestions/recommendations",
         "removal": "replace"
     },
@@ -29853,6 +30538,8 @@
     },
     {
         "id": "com.yandex.searchapp",
+        "label": "Yandex",
+        "label_source": "https://play.google.com/store/apps/details?id=com.yandex.searchapp",
         "description": "Yandex' Search App\nRussian search app, similar to the Google search bar that appears on the phone's home screen.",
         "removal": "delete"
     },
@@ -29863,21 +30550,29 @@
     },
     {
         "id": "ru.ivi.client",
+        "label": "Ivi",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.ivi.client",
         "description": "Ivi, russian video service, preinstalled by russian law from 2019",
         "removal": "delete"
     },
     {
         "id": "ru.litres.android",
+        "label": "Litres",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.litres.android",
         "description": "Litres, russian bookstore service, preinstalled by russian law from 2019",
         "removal": "delete"
     },
     {
         "id": "ru.ozon.app.android",
+        "label": "OZON",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.ozon.app.android",
         "description": "Ozon, russian marketplace, preinstalled by russian law from 2019",
         "removal": "delete"
     },
     {
         "id": "ru.dublgis.dgismobile",
+        "label": "2GIS",
+        "label_source": "https://play.google.com/store/apps/details?id=ru.dublgis.dgismobile",
         "description": "2GIS, russian mapping service, preinstalled by rus law from 2019",
         "removal": "delete"
     },
@@ -29903,6 +30598,8 @@
     },
     {
         "id": "com.android.providers.media.module",
+        "label": "Media picker",
+        "label_source": "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
         "description": "Media picker module\nNot recommended to remove this as it can break apps that use the photo picker.\n",
         "removal": "caution"
     },
@@ -30098,6 +30795,8 @@
     },
     {
         "id": "com.google.android.apps.pixel.creativeassistant",
+        "label": "Pixel Studio",
+        "label_source": "https://play.google.com/store/apps/details?id=com.google.android.apps.pixel.creativeassistant",
         "description": "Creative Assistant for media editing and artistic tasks on Pixel devices.",
         "removal": "replace"
     },
@@ -30247,6 +30946,8 @@
     },
     {
         "id": "com.android.internal.display.cutout.emulation.avoidAppsInCutout",
+        "label": "Render apps below cutout area",
+        "label_source": "https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-16.0.0_r1/packages/overlays/AvoidAppsInCutoutOverlay/res/values/strings.xml",
         "description": "Avoid displaying apps in the notch area of the screen.",
         "removal": "replace"
     },
@@ -30600,6 +31301,8 @@
     },
     {
         "id": "com.blackview.weather",
+        "label": "Good Weather",
+        "label_source": "https://play.google.com/store/apps/details?id=com.blackview.weather",
         "description": "Weather\nBlackview's weather app. Can be disabled via Settings.",
         "web": [
             "https://www.blackview.hk/privacy"
@@ -30693,6 +31396,8 @@
     },
     {
         "id": "com.sec.android.app.music",
+        "label": "Samsung Music",
+        "label_source": "https://play.google.com/store/apps/details?id=com.sec.android.app.music",
         "description": "Samsung's proprietary music app, allows you to play local music or connect your Spotify account (https://play.google.com/store/apps/details?id=com.sec.android.app.music). Safe to uninstall, and there's much better open source alternatives for both local music and Spotify.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.sec.android.app.music"
@@ -30711,6 +31416,8 @@
     },
     {
         "id": "com.uncube.launcher3",
+        "label": "Torque Launcher",
+        "label_source": "https://play.google.com/store/apps/details?id=com.uncube.launcher3",
         "description": "Torque Launcher\nDefault launcher for BlueStacks. Has ads.\nDON'T REMOVE IF YOU HAVEN'T INSTALLED ANOTHER LAUNCHER!",
         "web": [
             "https://play.google.com/store/apps/details?id=com.uncube.launcher3&hl=en-US"
@@ -30841,11 +31548,15 @@
     },
     {
         "id": "com.blackview.app.cloudfolder",
+        "label": "Rec. Apps",
+        "label_source": "https://play.google.com/store/apps/details?id=com.blackview.app.cloudfolder",
         "description": "Rec. Apps\nThis adware provides a widget that allows you to install sponsored apps like Temu. Can be disabled via Settings.",
         "removal": "delete"
     },
     {
         "id": "com.blackview.searchcenter",
+        "label": "Search Center",
+        "label_source": "https://play.google.com/store/apps/details?id=com.blackview.searchcenter",
         "description": "Search Centre\nCan be disabled via Settings.",
         "removal": "delete"
     },
@@ -31249,6 +31960,8 @@
     },
     {
         "id": "com.apple.atve.androidtv.appletv",
+        "label": "Apple TV",
+        "label_source": "https://play.google.com/store/apps/details?id=com.apple.atve.androidtv.appletv",
         "description": "Apple TV\nFactory-installed Apple TV app. Reverts to factory-version when uninstalled by normal means.\n(Shipped with Philips Android TVs, but may be present on other devices as well.)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.apple.atve.androidtv.appletv"
@@ -31315,6 +32028,8 @@
     },
     {
         "id": "com.samsung.SMT.lang_pt_br_f00",
+        "label": "SamsungTTS Brazilian Portuguese Default voice 1 - Classic",
+        "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Voice pack for Samsung TTS in Portuguese (Brazil).",
         "removal": "replace"
     },
@@ -31325,6 +32040,8 @@
     },
     {
         "id": "in.gov.uidai.pehchaan",
+        "label": "Aadhaar",
+        "label_source": "https://play.google.com/store/apps/details?id=in.gov.uidai.pehchaan",
         "description": "National ID app based on a unique 12 digit number and biometrics information. Privately mandated by Government of India to be pre-installed on devices.\nSource: https://www.reuters.com/world/china/indias-proposal-preload-national-id-app-aadhaar-phones-faced-pushback-2026-03-19/",
         "web": [
             "https://www.reuters.com/world/china/indias-proposal-preload-national-id-app-aadhaar-phones-faced-pushback-2026-03-19/"
@@ -31358,6 +32075,8 @@
     },
     {
         "id": "com.hihonor.phoneservice",
+        "label": "My Honor",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hihonor.phoneservice",
         "description": "My Honor.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.hihonor.phoneservice&hl=fr",
@@ -31401,16 +32120,22 @@
     },
     {
         "id": "com.hihonor.magazine",
+        "label": "Magic Pictorial",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hihonor.magazine",
         "description": "Magic Pictorial/Magazine unlock.\nSafe to remove if you're not using it.",
         "removal": "delete"
     },
     {
         "id": "com.hihonor.android.thememanager",
+        "label": "Themes",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hihonor.android.thememanager",
         "description": "Honor's Theme manager.\nDisabling it will prevent you from changing themes.",
         "removal": "replace"
     },
     {
         "id": "com.hihonor.search",
+        "label": "HONOR Search",
+        "label_source": "https://play.google.com/store/apps/details?id=com.hihonor.search",
         "description": "HONOR Search.\nSafe to remove if you're not using it.",
         "web": [
             "https://www.honor.com/sa-en/support/content/en-us15829481/"
