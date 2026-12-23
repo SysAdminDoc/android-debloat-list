@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from build import load_json, safe_clean, validate_links, write_archive
+from build import CATEGORIES, DATA_FILE, DATA_INFO_FILE, ROOT, load_json, release_data, safe_clean, validate_links, write_archive
 
 
 class BuildChecks(unittest.TestCase):
@@ -86,6 +86,42 @@ class BuildChecks(unittest.TestCase):
             root = Path(temp).resolve()
             with self.assertRaises(ValueError):
                 safe_clean(root / "dist/../source", root)
+
+    def test_merged_data_holds_every_record_unchanged(self):
+        merged = json.loads(release_data(ROOT, "0.1.0", "2026-01-31")[DATA_FILE])
+        expected = []
+        for category in CATEGORIES:
+            records = load_json(ROOT / f"{category}.json")
+            # Other tools read the root files as plain arrays, so their shape can't change.
+            self.assertIsInstance(records, list)
+            expected += [(category, record) for record in records]
+        actual = [(record["category"], {key: value for key, value in record.items() if key != "category"})
+                  for record in merged["packages"]]
+        self.assertEqual(actual, expected)
+        lists = {file.stem: load_json(file) for file in (ROOT / "suggestions").glob("*.json")}
+        self.assertEqual(merged["suggestions"], lists)
+
+    def test_descriptor_matches_the_merged_file(self):
+        files = release_data(ROOT, "0.1.0", "2026-01-31")
+        info, data = json.loads(files[DATA_INFO_FILE]), json.loads(files[DATA_FILE])
+        self.assertEqual(info["file"], {"name": DATA_FILE, "bytes": len(files[DATA_FILE]),
+                                        "sha256": hashlib.sha256(files[DATA_FILE]).hexdigest()})
+        self.assertEqual((info["version"], info["date"]), ("0.1.0", "2026-01-31"))
+        self.assertEqual(info["packages"], len(data["packages"]))
+        self.assertIsInstance(info["schema_version"], int)
+        for key in ("version", "date", "schema_version", "license", "sources"):
+            self.assertEqual(info[key], data[key])
+        self.assertTrue(all(source["name"] and source["url"] and source["license"] for source in info["sources"]))
+        self.assertEqual(files, release_data(ROOT, "0.1.0", "2026-01-31"))
+
+    def test_merged_data_rejects_a_clashing_field(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for category in CATEGORIES:
+                (root / f"{category}.json").write_text("[]", encoding="utf-8")
+            (root / "oem.json").write_text('[{"id": "com.example", "category": "own"}]', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "com.example already has a category"):
+                release_data(root, "0.1.0", "2026-01-31")
 
 
 if __name__ == "__main__":

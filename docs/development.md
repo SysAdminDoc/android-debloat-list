@@ -4,7 +4,7 @@ This is a data repository with a static reference browser. It doesn't build an A
 
 ## Tools
 
-- [PHP](https://www.php.net/downloads.php) 8.2 or later. This release was checked with PHP 8.5.10.
+- [PHP](https://www.php.net/downloads.php) 8.4 or later, which gets security fixes until the end of 2028. The scripts are checked with PHP 8.4 and 8.6.
 - [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html) 0.5.4.
 - Python 3.11 or later for the standard-library release builder.
 
@@ -18,7 +18,7 @@ python scripts/build.py
 
 If the tools aren't on PATH, use `python scripts/build.py --php /path/to/php --mdbook /path/to/mdbook`. On Windows, pass paths to the corresponding `.exe` files.
 
-The build checks inputs before cleaning its own generated directories. It removes only `browser/src/`, `browser/book/` and `dist/`, refuses symbolic links, then generates the reference and writes a versioned offline ZIP. Tests also run before generation. Linter diagnostics are saved in `build/lint-results.txt`, including every label that only repeats its ID; build output is in `build/release-build.log`.
+The build checks inputs before cleaning its own generated directories. It removes only `browser/src/`, `browser/book/` and `dist/`, refuses symbolic links, then generates the reference and writes a versioned offline ZIP, the merged data file with its description, and `SHA256SUMS.txt`. Tests also run before generation. Linter diagnostics are saved in `build/lint-results.txt`, including every label that only repeats its ID; build output is in `build/release-build.log`.
 
 ## Run the reference
 
@@ -40,7 +40,12 @@ Open `browser/book/index.html`. Use the theme button to switch between dark and 
 1. Update `VERSION`, the README badge, `browser/book.toml` and `CHANGELOG.md`. Keep dataset freshness separate from the presentation version.
 2. Run the full build. Verify all generated package pages and local links, then exercise search and navigation in the extracted download.
 3. Capture the actual browser in dark, light and narrow layouts. Preserve every attempt under `assets/concepts/` and record selected file hashes.
-4. Commit the reviewed source. Create a source ZIP from that exact Git commit, publish both ZIP files with SHA-256 checksums, then download them again and verify their hashes.
+4. Commit the reviewed source. Create a source ZIP from that exact Git commit and add its hash to `SHA256SUMS.txt`.
+5. Create the release as a draft with `gh release create vX.Y.Z --draft` and attach every file: both ZIPs, `android-debloat-list.json`, `android-debloat-list.info.json` and `SHA256SUMS.txt`. Compare the draft's file list with `dist/`.
+6. Publish the draft. This repository uses GitHub's immutable releases, so from then on nobody can replace a file, add a forgotten one or move the tag. Only the title and notes can still change.
+7. Run `gh release verify vX.Y.Z`, then download every file again and check it with `gh release verify-asset vX.Y.Z FILE` and `SHA256SUMS.txt`. The release API should report `immutable: true`.
+
+If a published file turns out to be wrong, fix it in a new version.
 
 The release builder doesn't push, deploy or contact a device. `scripts/publish_browser.sh` only builds locally. The old script's forced upstream push has been removed.
 

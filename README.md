@@ -16,7 +16,7 @@ Look up an Android package before you change it. This reference brings together 
 | --- | --- |
 | Look up a package by any part of its name | Extract the [offline ZIP](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip), open `reference/index.html` and use its search button. |
 | Check every package on your phone at once | Open Check a package list in the reference and paste the output of `adb shell pm list packages`. The page works offline and sends nothing. |
-| Use the records in another tool | Read [the JSON format](docs/schema.md). This is the ADL format, not the UAD-NG schema. |
+| Use the records in another tool | Read [the JSON format](docs/schema.md). This is the ADL format, not the UAD-NG schema. Releases after v0.1.0 also have [everything in one file](docs/schema.md#one-file-for-other-tools) with a version and a checksum. |
 | Check a recorded alternative | Open the matching file in [suggestions/](suggestions) or follow Replacement notes in the browser. Some categories are empty. |
 | Correct an entry | [Report a wrong record](https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml) with your phone model and Android version. To edit the data yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). |
 
@@ -48,7 +48,7 @@ Most records came from other lists, and only some name a phone they were tested 
 
 ## Build and inspect
 
-Install PHP 8.2+, mdBook 0.5.4 and Python 3.11+. Then run:
+Install PHP 8.4+, mdBook 0.5.4 and Python 3.11+. Then run:
 
 ```sh
 php scripts/lint.php
@@ -56,7 +56,7 @@ php scripts/test.php
 python scripts/build.py
 ```
 
-The build produces `dist/android-debloat-list-v0.1.0-offline.zip`. It includes the reference, unchanged JSON data, source and license notices. See [Build and verify](docs/development.md) for tool paths and release checks.
+The build produces `dist/android-debloat-list-v0.1.0-offline.zip`. It includes the reference, unchanged JSON data, source and license notices. Beside it are the merged data file and its description. See [Build and verify](docs/development.md) for tool paths and release checks.
 
 The source ZIP and SHA-256 checksums are on the [release page](https://github.com/SysAdminDoc/android-debloat-list/releases/tag/v0.1.0).
 

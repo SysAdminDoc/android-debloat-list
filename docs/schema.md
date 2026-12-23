@@ -20,6 +20,23 @@ Package records live in five UTF-8 JSON arrays. An ID must be unique across all 
 
 The formal schemas are [bloatware_list.json](../schema/bloatware_list.json) and [suggestion_list.json](../schema/suggestion_list.json). Labels are optional in both the data contract and the browser. `php scripts/lint.php` checks every record against these schemas, so a misspelled field name fails.
 
+## One file for other tools
+
+Every release after v0.1.0 also has the whole dataset in one file, so a tool doesn't have to fetch five files from a branch and guess whether they changed.
+
+| Address | Contents |
+| --- | --- |
+| `releases/latest/download/android-debloat-list.info.json` | A few hundred bytes: version, data date, schema version, license, source projects, and the size and SHA-256 of the data file. |
+| `releases/latest/download/android-debloat-list.json` | The same version details, then `packages` and `suggestions`. |
+
+Both addresses start with `https://github.com/SysAdminDoc/android-debloat-list/` and always lead to the newest release. For a fixed version, use `releases/download/vX.Y.Z/` and the same filename. Fetch the small file first, compare `version` with what you have, and check the hash after downloading the big one.
+
+`packages` holds the records from all five files with nothing left out. Each record has one extra field, `category`, with the name of the file it came from. `suggestions` maps each list's name to its apps.
+
+`schema_version` is 1. It goes up when a field is removed, renamed or changes meaning. A new optional field doesn't raise it, so ignore fields you don't know.
+
+The five files in the repository keep their names and stay plain arrays.
+
 ## Device results
 
 The same package can be harmless on one phone and lock another. Each entry in `device_results` records one report:

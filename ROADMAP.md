@@ -19,29 +19,6 @@ No bulk data refresh or removal-policy change is included in the presentation re
 
 Each item names the evidence behind it. Issue numbers without a project name belong to MuntashirAkon/android-debloat-list.
 
-### P2
-
-- [ ] P2 — Publish one versioned data file with each release
-  Why: Other tools fetch the five files straight from a branch and can't tell when the data or its shape changed.
-  Evidence: issue 89; https://datapackage.org/recipes/data-package-version/; https://github.com/mdn/browser-compat-data; https://github.com/kyro206/ADB-App/blob/main/scripts/update-db.mjs
-  Touches: scripts/build.py, scripts/test_build.py, docs/schema.md, README.md
-  Acceptance: WHEN a release is built, the system SHALL produce one merged JSON file plus a descriptor with the data version, data date, schema version, licence, source projects, size and SHA-256. The five root files keep their names and shape.
-  Complexity: M
-
-- [ ] P2 — Turn on immutable releases
-  Why: Files in the current release can be replaced after people have checked their hashes.
-  Evidence: https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases; release v0.1.0 reports `immutable: false`.
-  Touches: repository settings, docs/development.md
-  Acceptance: WHEN the next release is published, GitHub SHALL report it as immutable with a release attestation, with every file attached before publication.
-  Complexity: S
-
-- [ ] P2 — Raise the stated PHP minimum to a supported version
-  Why: PHP 8.2 stops getting security fixes on 2026-12-31.
-  Evidence: https://www.php.net/supported-versions.php; README.md:50; docs/development.md:7
-  Touches: README.md, docs/development.md
-  Acceptance: WHEN a contributor reads the setup steps, the stated minimum SHALL be a version with security support through 2027 or later, and lint, tests and the generator pass on it.
-  Complexity: S
-
 ### P3
 
 - [ ] P3 — Allow translated labels, notes and warnings

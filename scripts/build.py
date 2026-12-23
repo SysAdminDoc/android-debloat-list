@@ -16,6 +16,13 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("aosp", "carrier", "google", "misc", "oem")
+PROJECT = "https://github.com/SysAdminDoc/android-debloat-list"
+LICENSE_ID = "AGPL-3.0-or-later"
+# Raise this when a field in the merged data file is removed, renamed or changes meaning. New fields don't count.
+DATA_SCHEMA_VERSION = 1
+# These names carry no version, so releases/latest/download/NAME always answers with the newest file.
+DATA_FILE = "android-debloat-list.json"
+DATA_INFO_FILE = "android-debloat-list.info.json"
 
 
 def load_json(file):
@@ -94,6 +101,40 @@ def write_archive(target, files, version, data_date):
     return manifest
 
 
+def release_data(root, version, data_date):
+    """Merge the five lists and the suggestion lists into one file, and describe it in a second one."""
+    root = Path(root)
+    packages = []
+    for category in CATEGORIES:
+        for record in load_json(root / f"{category}.json"):
+            if "category" in record:
+                raise ValueError(f"{record['id']} already has a category field")
+            packages.append({"id": record["id"], "category": category, **record})
+    suggestions = {file.stem: load_json(file) for file in sorted((root / "suggestions").glob("*.json"))}
+    head = {
+        "name": "android-debloat-list",
+        "version": version,
+        "date": data_date,
+        "schema_version": DATA_SCHEMA_VERSION,
+        "license": LICENSE_ID,
+        "homepage": PROJECT,
+        "sources": [
+            {"name": "Android Debloat List", "url": "https://github.com/MuntashirAkon/android-debloat-list",
+             "license": LICENSE_ID},
+            {"name": "Universal Android Debloater Next Generation",
+             "url": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation",
+             "license": "GPL-3.0", "reviewed_commit": load_json(root / "baselines/uad-ng.json")["commit"]},
+            {"name": "CleanYourTV", "url": "https://github.com/Gathin23/cleanyourtv", "license": "MIT",
+             "license_text": PROJECT + "/blob/master/docs/licenses/cleanyourtv-MIT.txt"},
+        ],
+    }
+    data = {**head, "packages": packages, "suggestions": suggestions}
+    content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+    info = {**head, "packages": len(packages), "suggestion_lists": len(suggestions),
+            "file": {"name": DATA_FILE, "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}}
+    return {DATA_FILE: content, DATA_INFO_FILE: (json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--php", default=shutil.which("php"))
@@ -164,8 +205,14 @@ def main():
     (ROOT / "dist").mkdir()
     target = ROOT / f"dist/android-debloat-list-v{version}-offline.zip"
     manifest = write_archive(target, files, version, info["date"])
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    (ROOT / "dist/SHA256SUMS.txt").write_text(f"{digest}  {target.name}\n", encoding="utf-8")
+    merged = release_data(ROOT, version, info["date"])
+    if json.loads(merged[DATA_INFO_FILE])["packages"] != expected:
+        raise ValueError("The merged data file is missing package records")
+    for name, content in merged.items():
+        (ROOT / "dist" / name).write_bytes(content)
+    sums = {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in (target, *(ROOT / "dist" / name for name in merged))}
+    digest = sums[target.name]
+    (ROOT / "dist/SHA256SUMS.txt").write_text("".join(f"{value}  {name}\n" for name, value in sums.items()), encoding="utf-8", newline="\n")
     print(json.dumps({"version": version, "package_pages": actual, "local_links_checked": checks,
                       "files": len(manifest["files"]), "bytes": target.stat().st_size, "sha256": digest}))
 

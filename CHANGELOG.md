@@ -30,6 +30,9 @@
 - Added 181 Android TV, Google TV and Fire TV packages from CleanYourTV's lists. Each one names at least two TVs it was turned off on and says whether the TV was restarted afterwards. Packages that handle the tuner, inputs, remote or home screen are never listed for removal.
 - Added warnings for TV packages that cost someone a function. A TCL 43C641 restarted every time it woke from standby without `com.tcl.usercenter`, and a Sony BRAVIA lost its USB network adapter without `com.sony.dtv.sonybugreportsys` or `com.sonyericsson.idd.agent`.
 - Added 29 phone packages that owners asked for in the parent project, from Nothing, Motorola, Samsung, TECNO and Google phones. Nine existing records got their device, a clearer description or a stricter level.
+- Each release now includes the whole dataset in one file, `android-debloat-list.json`, for other tools to use. A small companion file gives its version, data date, format version, sources, size and SHA-256. The five separate files haven't changed shape.
+- Published releases are locked by GitHub from the next one on. Nobody can swap a file after you've checked its hash, and `gh release verify` confirms where it came from.
+- Building the reference now needs PHP 8.4 or later. PHP 8.2 stops getting security fixes at the end of 2026.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 
