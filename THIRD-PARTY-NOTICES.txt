@@ -3,6 +3,12 @@ Android Debloat List v0.1.0
 The dataset, reference generator and custom presentation retain AGPL-3.0-or-later.
 Copyright (C) 2022 Muntashir Al-Islam and contributors. See LICENSE and COPYING.
 
+The Android TV records draw on the per-model lists in CleanYourTV, copyright
+Gathin, MIT. The descriptions are written for this project.
+Source: https://github.com/Gathin23/cleanyourtv
+License: licenses/cleanyourtv-MIT.txt in the offline download,
+or docs/licenses/cleanyourtv-MIT.txt in the source repository.
+
 The offline reference contains assets from mdBook 0.5.4. All of them are
 unmodified except the page template, browser/theme/index.hbs, which is changed
 for this reference and stays under mdBook's license.

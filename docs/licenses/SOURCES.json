@@ -34,5 +34,11 @@
     "source": "mdBook v0.5.4 bundled font license",
     "bytes": 4528,
     "sha256": "d1e6d465a83ba1a3be52db6484868cf5812ae9bbf91abdad3900ba0165afcf93"
+  },
+  {
+    "name": "cleanyourtv-MIT.txt",
+    "source": "https://raw.githubusercontent.com/Gathin23/cleanyourtv/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/LICENSE",
+    "bytes": 1259,
+    "sha256": "e0941eca3b403700368b495fd9a91af4e15242fabb992ed27af95c0d4cdc6f83"
   }
 ]

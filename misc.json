@@ -2604,6 +2604,41 @@
         "suggestions": "music_apps"
     },
     {
+        "id": "com.spotify.tv.android",
+        "label": "Spotify",
+        "description": "Spotify for Android TV.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "Nokia R4",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-31",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/nokia-r4/debloat.txt"
+            },
+            {
+                "device": "TCL BeyondTV (AP03, Poland)",
+                "os": "Android TV 9",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv-pl/debloat.txt"
+            },
+            {
+                "device": "Hitachi 65QLEDSM20",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/hitachi-65qledsm20/debloat.txt"
+            }
+        ]
+    },
+    {
         "id": "com.staplegames.blocksClassicSGGP",
         "label": "Blocks",
         "description": "Preinstalled game on some Samsung phones.\nExodus report: 9 permissions, 26 trackers",
@@ -2641,6 +2676,32 @@
             "https://beta.pithus.org/report/949bf802e335ad0db47b1551cde46af2b2ef13da4b38be969c60c9439b94f05b"
         ],
         "removal": "delete"
+    },
+    {
+        "id": "com.ted.android.tv",
+        "label": "TED",
+        "description": "TED talks for Android TV.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "Philips 75PUS8303/12",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-07",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-75pus8303/debloat.txt"
+            },
+            {
+                "device": "Philips 55OLED707/12",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-55oled707/debloat.txt"
+            }
+        ]
     },
     {
         "id": "com.telenav.app.android.cingular",
@@ -2831,6 +2892,32 @@
             "https://play.google.com/store/apps/details?id=com.wb.goog.got.conquest"
         ],
         "removal": "delete"
+    },
+    {
+        "id": "com.wbd.stream",
+        "label": "HBO Max",
+        "description": "HBO Max streaming app.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "CHiQ U43QM8V",
+                "os": "Google TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/chiq-u43qm8v/debloat.txt"
+            },
+            {
+                "device": "TCL 43P615",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43p615/debloat.txt"
+            }
+        ]
     },
     {
         "id": "com.whatsapp",
@@ -3126,6 +3213,72 @@
         "label": "Peel Universal Smart TV Remote Control",
         "description": "Lets you remotely control devices like your TV, DVD or Blu-ray player (Discontinued)",
         "removal": "delete"
+    },
+    {
+        "id": "tv.pluto.android",
+        "label": "Pluto TV",
+        "description": "Free TV channels with ads from Pluto TV.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "TCL 43P615",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43p615/debloat.txt"
+            },
+            {
+                "device": "Philips 55OLED707/12",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-55oled707/debloat.txt"
+            }
+        ]
+    },
+    {
+        "id": "tv.wuaki.apptv",
+        "label": "Rakuten TV",
+        "description": "Rakuten TV for Android TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-32s6200/debloat.txt",
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-55c715/debloat.txt"
+        ],
+        "removal": "delete",
+        "warning": "Some TVs turn this package back on at every start, so check it again after a restart. Several TCL models did.",
+        "device_results": [
+            {
+                "device": "TCL 43P615",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43p615/debloat.txt"
+            },
+            {
+                "device": "Philips 55OLED707/12",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-55oled707/debloat.txt"
+            },
+            {
+                "device": "TCL 55C745",
+                "os": "Google TV 14",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-55c745/debloat.txt"
+            }
+        ]
     },
     {
         "id": "vendor.qti.data.txpwradmin",

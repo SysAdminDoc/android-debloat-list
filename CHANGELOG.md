@@ -21,12 +21,15 @@
 - Added `scripts/compare_uad.py`, which lists what UAD-NG changed since the last review and never edits package files. It replaces the old import script, which skipped every package already listed here.
 - Added published vulnerabilities to 18 packages: the CVE number, what an attacker can do, the affected versions, the fix if there is one, and the advisory. On some Infinix phones, `com.transsion.agingfunction` lets any app factory-reset the phone.
 - Added 45 packages that only UAD-NG listed, with its list as their source. `com.android.permissioncontroller` and two Omnipod insulin pump apps are `unsafe`.
-- Removed 41 apps that people install themselves, such as Magisk, AdAway, NewPipe and Bitwarden. No phone maker or carrier is known to ship them, and a tool that removes everything marked `delete` would have taken them out. Brave and X stay because HTC and Huawei shipped them. The dataset now has 5,484 package records.
+- Removed 41 apps that people install themselves, such as Magisk, AdAway, NewPipe and Bitwarden. No phone maker or carrier is known to ship them, and a tool that removes everything marked `delete` would have taken them out. Brave and X stay because HTC and Huawei shipped them.
 - Search finds a package by any part of its ID, label, warning, phone name or CVE number. The old search only matched the start of a word, so `honeyboard` found nothing. Results show the removal level and can be narrowed by level or category.
 - Added an offline page that checks a pasted package list. Paste the output of `adb shell pm list packages` and it groups the packages by level, with a link to each record.
 - Made the reference easier to use with a keyboard or screen reader. Links in text are underlined, the contents button works with both, and single letters no longer trigger shortcuts while you read.
 - The offline download unpacks to less and searches faster. The search data went from 23 MB to under 1 MB, and the contents list isn't repeated on every page any more.
 - Removed the old Highlight.js program from the reference. The pages never needed it.
+- Added 181 Android TV, Google TV and Fire TV packages from CleanYourTV's lists. Each one names at least two TVs it was turned off on and says whether the TV was restarted afterwards. Packages that handle the tuner, inputs, remote or home screen are never listed for removal.
+- Added warnings for TV packages that cost someone a function. A TCL 43C641 restarted every time it woke from standby without `com.tcl.usercenter`, and a Sony BRAVIA lost its USB network adapter without `com.sony.dtv.sonybugreportsys` or `com.sonyericsson.idd.agent`.
+- Added 29 phone packages that owners asked for in the parent project, from Nothing, Motorola, Samsung, TECNO and Google phones. Nine existing records got their device, a clearer description or a stricter level.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

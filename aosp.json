@@ -1230,6 +1230,15 @@
         "removal": "unsafe"
     },
     {
+        "id": "com.android.service.ims.presence",
+        "label": "Presence",
+        "description": "Part of IMS, the system behind calls and messages over mobile data. It shares whether you are reachable. Reported on AOSP Android 11 in the Virtual Master app.",
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/68"
+        ],
+        "removal": "caution"
+    },
+    {
         "id": "com.android.settings",
         "description": "AOSP Settings app.",
         "removal": "unsafe"

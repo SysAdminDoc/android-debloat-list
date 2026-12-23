@@ -1,5 +1,39 @@
 [
     {
+        "id": "android.autoinstalls.config.google.gtvpai",
+        "description": "Tells Google Play which partner apps to install on a Google TV during setup.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "CHiQ U43QM8V",
+                "os": "Google TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/chiq-u43qm8v/debloat.txt"
+            },
+            {
+                "device": "TCL 75A300 Pro",
+                "os": "Google TV 12",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-31",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-75a300-pro/debloat.txt"
+            },
+            {
+                "device": "JVC 4K Smart TV (KTC_JVC_4K_24GV1)",
+                "os": "Google TV 14",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-28",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/jvc-4k-smart-tv-elliniko/debloat.txt"
+            }
+        ]
+    },
+    {
         "id": "com.android.chrome",
         "label": "Google Chrome",
         "description": "Google Chrome: Slow & Painful\nOccasionally runs in the background, not to mention how it tracks everything.",
@@ -49,6 +83,40 @@
         "removal": "caution",
         "warning": "Quick access to Google Pay cards from the power menu stops working.",
         "suppress": "LabelSameAsId"
+    },
+    {
+        "id": "com.android.tv.feedbackconsent",
+        "description": "Asks for permission to send diagnostic reports from an Android TV.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "Haier H75S5UG",
+                "os": "Android TV 14",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-12-05",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/haier-h75s5ug/debloat.txt"
+            },
+            {
+                "device": "Telefunken SWTV-24AE-FHD",
+                "os": "Google TV 14",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-01",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/motorola-swtv-24ae-fhd/debloat.txt"
+            },
+            {
+                "device": "Walton GSMART 2KTV",
+                "os": "Android TV 14",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "In use for about two weeks with the whole list disabled, including after a restart.",
+                "date": "2026-12-03",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/walton-gsmart-2ktv/debloat.txt"
+            }
+        ]
     },
     {
         "id": "com.android.vending",
@@ -459,6 +527,41 @@
         "removal": "delete"
     },
     {
+        "id": "com.google.android.apps.nbu.smartconnect.tv",
+        "label": "Smart Connect",
+        "description": "Google's data saver for TVs on a mobile data plan. It works as a VPN.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "Thomson ATV R1",
+                "os": "Android TV 9",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/thomson-atv-r1/debloat.txt"
+            },
+            {
+                "device": "SAMPO OLED-55ZW8212",
+                "os": "Google TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-08",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sampo-oled-55zw8212/debloat.txt"
+            },
+            {
+                "device": "Hitachi 65QLEDSM20",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/hitachi-65qledsm20/debloat.txt"
+            }
+        ]
+    },
+    {
         "id": "com.google.android.apps.nexuslauncher",
         "label": "Pixel Launcher",
         "description": "Used to be called Nexus Launcher (back when Google phones were called Nexus, not Pixel).",
@@ -503,6 +606,15 @@
             "https://play.google.com/store/apps/details?id=com.google.android.apps.photos.scanner"
         ],
         "removal": "delete"
+    },
+    {
+        "id": "com.google.android.apps.pixel.health",
+        "label": "Thermometer",
+        "description": "Temperature measurement app for Google Pixel phones. Reported on the Pixel 8 and later.",
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/66"
+        ],
+        "removal": "caution"
     },
     {
         "id": "com.google.android.apps.plus",
@@ -1070,6 +1182,100 @@
         "suggestions": "launchers"
     },
     {
+        "id": "com.google.android.leanbacklauncher",
+        "description": "The older Android TV home screen.",
+        "removal": "caution",
+        "warning": "This may be the TV's only home screen. Install another one and set it as Home first.",
+        "device_results": [
+            {
+                "device": "Thomson ATV R1",
+                "os": "Android TV 9",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/thomson-atv-r1/debloat.txt"
+            },
+            {
+                "device": "Xiaomi Mi TV (MiTV-MOOQ0)",
+                "os": "Android TV 10",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/xiaomi-mitv-mooq0/debloat.txt"
+            },
+            {
+                "device": "Sony BRAVIA KDL-43W950D",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-24",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sony-kdl-43w950d/debloat.txt"
+            }
+        ]
+    },
+    {
+        "id": "com.google.android.leanbacklauncher.partnercustomizer",
+        "description": "Lets the TV's maker add rows, channels and buttons to the Android TV home screen.",
+        "removal": "caution",
+        "device_results": [
+            {
+                "device": "Salora SMART24TV",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-29",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/salora-smart24tv/debloat.txt"
+            },
+            {
+                "device": "KIVI 65U710KB",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-26",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/kivi-65u710kb/debloat.txt"
+            }
+        ]
+    },
+    {
+        "id": "com.google.android.leanbacklauncher.recommendations",
+        "description": "Recommendation rows for the older Android TV home screen.",
+        "removal": "caution",
+        "device_results": [
+            {
+                "device": "TCL 50EP660",
+                "os": "Android TV 9",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-50ep660/debloat.txt"
+            },
+            {
+                "device": "Xiaomi Mi TV (MiTV-MOOQ0)",
+                "os": "Android TV 10",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-19",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/xiaomi-mitv-mooq0/debloat.txt"
+            },
+            {
+                "device": "Philips 75PUS8303/12",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-07",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-75pus8303/debloat.txt"
+            }
+        ]
+    },
+    {
         "id": "com.google.android.location",
         "label": "UnifiedNlp",
         "description": "Handles location services on older devices. On newer ones Google location services is part of Google Play Services and Android location service is provided by com.android.location.fused or com.android.location.",
@@ -1353,10 +1559,78 @@
         "removal": "delete"
     },
     {
+        "id": "com.google.android.tv.assistant",
+        "description": "Controls the light that shows when Google Assistant is listening on a TV.",
+        "removal": "caution",
+        "device_results": [
+            {
+                "device": "TCL 43P615",
+                "os": "Android TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43p615/debloat.txt"
+            },
+            {
+                "device": "TCL BeyondTV (AP03, Poland)",
+                "os": "Android TV 9",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-21",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv-pl/debloat.txt"
+            },
+            {
+                "device": "TCL Smart TV Pro (G03_4K_GB)",
+                "os": "Google TV 11",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-20",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-g03-google-tv/debloat.txt"
+            }
+        ]
+    },
+    {
         "id": "com.google.android.tv.remote",
         "label": "Android TV Remote Control",
         "description": "(Discontinued) Android TV remote control",
         "removal": "delete"
+    },
+    {
+        "id": "com.google.android.tvtutorials",
+        "description": "First-run tutorials on Android TV.",
+        "removal": "delete",
+        "device_results": [
+            {
+                "device": "Philips 75PUS8303/12",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-07",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-75pus8303/debloat.txt"
+            },
+            {
+                "device": "Sony BRAVIA KDL-43W950D",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-10-24",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sony-kdl-43w950d/debloat.txt"
+            },
+            {
+                "device": "Philips 49PUS6561/12",
+                "os": "Android TV 8.0",
+                "action": "disabled",
+                "outcome": "works",
+                "note": "Checked after a restart, with the whole list disabled.",
+                "date": "2026-11-01",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/philips-49pus6561/debloat.txt"
+            }
+        ]
     },
     {
         "id": "com.google.android.videoeditor",

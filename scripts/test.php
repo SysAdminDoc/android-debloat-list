@@ -31,6 +31,38 @@ try {
     $smallInfo = dataset_info($small, '2026-01-31');
     check([$smallInfo['packages'], $smallInfo['missing_labels'], $smallInfo['unsafe_without_warning'], $smallInfo['empty_descriptions'], $smallInfo['empty_suggestion_lists'], $smallInfo['date']] === [1, 1, 1, 1, 1, '2026-01-31'], 'Counts follow the data');
 
+    // Packages owners asked for, with the phone each report names. None has a report of a clean removal and restart.
+    $requested = [
+        '/66' => ['com.google.android.apps.pixel.health' => 'Pixel 8'],
+        '/68' => ['com.android.service.ims.presence' => 'Virtual Master'],
+        '/74' => ['com.transsion.aichargeprovider' => 'POVA 6 Neo', 'com.google.android.devicelockcontroller' => 'POVA 6 Neo'],
+        '/80' => ['com.sec.android.providers.iwlansettings' => 'SM-J327P', 'com.sec.android.app.SamsungContentsAgent' => 'SM-J327P', 'com.sec.sprint.wfc' => 'SM-J327P', 'com.sec.android.app.camera.plb' => 'SM-J327P', 'com.sec.android.app.easylauncher' => 'SM-J327P'],
+        '/85' => array_fill_keys(['com.motorola.motosecurecore', 'com.motorola.smartfeed', 'com.motorola.account', 'com.motorola.hce', 'com.motorola.iotservice', 'com.motorola.playautoinstallext', 'com.inmobi.weather'], 'Moto G57 Power'),
+        '/92' => ['com.nothing.games' => 'CMF'] + array_fill_keys(['com.nothing.aiwidget', 'com.nothing.audioeffect', 'com.nothing.essentialapps', 'com.nothing.essentialintelligence', 'com.nothing.experience', 'com.nothing.gallery', 'com.nothing.games', 'com.nothing.glyph', 'com.nothing.glyphnotification',
+            'com.nothing.launcher', 'com.nothing.ntessentialrecorder', 'com.nothing.ntessentialspace', 'com.nothing.ntfactorytest', 'com.nothing.ntscreenshot', 'com.nothing.sarservicevendor', 'com.nothing.universal.search', 'com.nothing.user.center', 'com.nothing.userguide',
+            'com.nothing.wallpaper', 'com.nothing.wallpapersstub'], 'Nothing'),
+    ];
+    $wrong = [];
+    foreach ($requested as $report => $ids) foreach ($ids as $id => $device) {
+        $item = $data['all'][$id] ?? null;
+        $before = in_array($id, ['com.sec.android.app.camera.plb', 'com.sec.android.app.easylauncher'], true); // listed before the report, at a level it doesn't question
+        if (!$item || !str_contains($item['description'] . ($item['warning'] ?? ''), $device) || !array_filter($item['web'] ?? [], fn($url) => str_contains($url, 'android-debloat-list/') && str_ends_with($url, $report))
+            || (!$before && !in_array($item['removal'], ['caution', 'unsafe'], true))) $wrong[] = $id;
+    }
+    check($wrong === [], 'Requested phone packages name their device and report' . ($wrong ? ': ' . implode(', ', $wrong) : ''));
+
+    // Android TV packages were tested by turning off a whole list, so each needs more than one TV and a word about the restart.
+    $tv = array_filter($data['all'], fn($item) => (bool)array_filter($item['device_results'] ?? [], fn($result) => $result['outcome'] === 'works' && str_contains($result['source'], '/cleanyourtv/')));
+    $wrong = array_keys(array_filter($tv, function ($item) {
+        $worked = array_filter($item['device_results'], fn($result) => $result['outcome'] === 'works');
+        return count(array_unique(array_column($worked, 'device'))) < 2
+            || array_filter($worked, fn($result) => !str_contains($result['note'] ?? '', 'restart') || !preg_match('/(Android|Google TV|Fire OS)[^0-9]* \d/', $result['os']));
+    }));
+    check(count($tv) >= 181 && $wrong === [], 'Android TV packages name two TVs, their Android version and the restart' . ($wrong ? ': ' . implode(', ', $wrong) : ''));
+    $input = ['fusion.android.tv.demo', 'com.cltv.fast', 'com.tcl.channelplus', 'com.mediatek.androidbox', 'com.smartdevice.leanbacklauncher.customizer', 'com.sony.dtv.tvlaunchercustomizer', 'com.tcl.partnercustomizer', 'com.tcl.dashboard', 'com.tcl.keyhelp', 'com.tcl.micmanager', 'com.tcl.interactive', 'com.smartdevice.myapp'];
+    $soft = array_filter($tv, fn($item, $id) => $item['removal'] === 'delete' && (in_array($id, $input, true) || preg_match('/leanbacklauncher|tvlauncher|tvinput|tuner/', $id)), ARRAY_FILTER_USE_BOTH);
+    check(array_diff($input, array_keys($tv)) === [] && $soft === [], 'No tuner, input, remote or home screen package on a TV is listed for removal');
+
     // The search data has to find every package by any part of its name, warning, device or CVE number.
     $lookup = lookup_data($data, $paths, (string)file_get_contents("$root/browser/reading-guide.md"));
     $rows = array_column($lookup['packages'], null, 0);

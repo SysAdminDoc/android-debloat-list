@@ -21,20 +21,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
 
 ### P2
 
-- [ ] P2 — Add phone packages requested in the parent project
-  Why: Owners already supplied the names and what the packages do.
-  Evidence: issues 66, 68, 74, 80 and 85, and https://github.com/MuntashirAkon/android-debloat-list/pull/92 (Nothing OS)
-  Touches: aosp.json, google.json, oem.json, scripts/test.php
-  Acceptance: WHEN one of the requested IDs is searched, the system SHALL show a record that cites the report and names the device. A level softer than `caution` needs a report of removal and restart.
-  Complexity: M
-
-- [ ] P2 — Cover preinstalled Android TV packages
-  Why: 1,759 of the 1,934 packages in CleanYourTV's per-model lists aren't here, and 181 of those appear on ten or more lists.
-  Evidence: https://github.com/Gathin23/cleanyourtv (MIT, 552 lists); issues 69 to 72
-  Touches: google.json, oem.json, THIRD-PARTY-NOTICES.txt, scripts/test.php
-  Acceptance: WHEN one of the 181 IDs is searched, the system SHALL show a record that names at least two TV models with their Android version and says whether a restart was reported. Tuner, input, remote and launcher packages SHALL NOT be `delete`.
-  Complexity: L
-
 - [ ] P2 — Publish one versioned data file with each release
   Why: Other tools fetch the five files straight from a branch and can't tell when the data or its shape changed.
   Evidence: issue 89; https://datapackage.org/recipes/data-package-version/; https://github.com/mdn/browser-compat-data; https://github.com/kyro206/ADB-App/blob/main/scripts/update-db.mjs
