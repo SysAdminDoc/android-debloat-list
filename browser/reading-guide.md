@@ -35,6 +35,6 @@ Browsing and search work locally with JavaScript enabled. Nothing is uploaded by
 
 ## Contribute evidence
 
-Report the exact package ID, your ROM and version, and what you observed. Separate direct observations from assumptions. Don't include account data, device identifiers or private logs.
+Report the exact package ID, your phone model, its Android or ROM version, and what you observed. Separate direct observations from assumptions. Don't include account data, serial numbers or private logs.
 
-[Report a package correction](https://github.com/SysAdminDoc/android-debloat-list/issues/new/choose) in this fork, or read the [upstream project](https://github.com/MuntashirAkon/android-debloat-list) when contributing upstream.
+[Report a wrong record](https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml) in this fork, or read the [upstream project](https://github.com/MuntashirAkon/android-debloat-list) when contributing upstream.

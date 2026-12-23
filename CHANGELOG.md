@@ -7,6 +7,7 @@
 - Moved eleven packages from `delete` to `caution`. Removing them broke Quick Settings, the SIM card manager, battery protection, Mobile networks or other parts of Settings on the phones named in each warning.
 - Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
 - Fixed the package pages in the Light, Rust, Coal and Navy themes. In Rust, the "Keep this package installed." note was almost the same colour as its background.
+- Turned on GitHub Issues and rewrote the correction form so it asks for the package ID, phone model, Android or ROM version and what happened. Every package page has a link that opens it with the ID filled in.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

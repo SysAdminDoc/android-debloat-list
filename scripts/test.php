@@ -82,6 +82,7 @@ try {
     check(!str_contains(render_package('aosp', $fixture, []), 'Safe to delete'), 'Removal label does not promise safety');
     check(!str_contains(external_link('javascript:alert(1)', 'Reference'), 'href='), 'Executable reference URL is not linked');
     check(str_contains(external_link('https://example.org/?a=1&b=2', 'Reference'), '&amp;'), 'Reference attributes are escaped');
+    check(str_contains(render_package('aosp', $fixture, []), 'template=request_change.yml&amp;package=com.example.package"'), 'Package page opens the report form with its own ID');
     $dep = array_replace($fixture, ['dependencies' => ['com.android.systemui', 'not.in.snapshot']]);
     $html = render_package('aosp', $dep, $data['all']);
     check(str_contains($html, 'href="com.android.systemui.html"'), 'Known dependency gets a working local target');

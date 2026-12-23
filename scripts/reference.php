@@ -3,6 +3,7 @@
 
 const ADL_CATEGORIES = ['aosp' => 'AOSP', 'carrier' => 'Carrier', 'google' => 'Google', 'misc' => 'Other packages', 'oem' => 'Device makers'];
 const ADL_REMOVALS = ['delete' => 'Listed for removal', 'replace' => 'Replacement needed', 'caution' => 'Caution', 'unsafe' => 'Unsafe to remove'];
+const ADL_REPORT_FORM = 'https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml';
 
 function html(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -126,6 +127,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
         $content .= "</ul>\n";
     }
     $content .= '<div class="record-footer"><p>Source: <a href="https://github.com/SysAdminDoc/android-debloat-list/blob/master/' . $type . '.json">' . $type . '.json</a>. Dataset snapshot: 2026-05-14.</p>';
+    $content .= '<p><a href="' . html(ADL_REPORT_FORM . '&package=' . rawurlencode($item['id'])) . '">Report a problem with this record</a>. The form opens on GitHub with this package ID filled in.</p>';
     $content .= '<p><a href="app-manager://details?id=' . rawurlencode($item['id']) . '">Open in App Manager</a> requires a compatible app on your device. This reference cannot remove packages.</p>';
     return $content . '<p><a href="../index.html">Reference overview</a> · <a href="../reading-guide.html">How to read an entry</a></p></div>' . "\n";
 }

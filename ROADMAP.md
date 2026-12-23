@@ -21,13 +21,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
 
 ### P0
 
-- [ ] P0 — Restore a working way to report a wrong record
-  Why: The README, reading guide and contributing guide all send corrections to a page that returns 404.
-  Evidence: https://github.com/SysAdminDoc/android-debloat-list has Issues turned off; three issue forms already exist in `.github/ISSUE_TEMPLATE/`.
-  Touches: repository settings, README.md, CONTRIBUTING.md, browser/reading-guide.md, .github/ISSUE_TEMPLATE/request_change.yml
-  Acceptance: WHEN a reader follows any "report a correction" link, the system SHALL open a form that requires the package ID, device model, Android or ROM version, and what happened.
-  Complexity: S
-
 ### P1
 
 - [ ] P1 — Report UAD-NG changes for review instead of only adding missing IDs

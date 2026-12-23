@@ -17,7 +17,7 @@ Look up an Android package before you change it. This reference brings together 
 | Look up a package by its exact ID | Extract the [offline ZIP](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip), open `reference/index.html` and use its search button. |
 | Use the records in another tool | Read [the JSON format](docs/schema.md). This is the ADL format, not the UAD-NG schema. |
 | Check a recorded alternative | Open the matching file in [suggestions/](suggestions) or follow Replacement notes in the browser. Some categories are empty. |
-| Correct an entry | Read [CONTRIBUTING.md](CONTRIBUTING.md) and [report your evidence](https://github.com/SysAdminDoc/android-debloat-list/issues/new/choose). |
+| Correct an entry | [Report a wrong record](https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml) with your phone model and Android version. To edit the data yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). |
 
 You don't need PHP or a connected phone to read the download. Search runs locally with JavaScript enabled. External references and the optional App Manager link open another site or app only when you follow them.
 

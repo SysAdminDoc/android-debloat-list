@@ -1,51 +1,59 @@
-name: Request changes in the existing bloatware
-description: Request maintainers to change the documentation of the existing bloatware
+name: Report a wrong record
+description: Tell us about a package record that is wrong, or that broke something on your phone
 labels: [documentation]
 
 body:
-  - type: checkboxes
+  - type: input
+    id: package
     attributes:
-       label: Please check before submitting an issue
-       description: Checking the items below help us determine how to set priorities
-       options:
-          - label: The bloatware in my proposal are present in the list
-            required: true
-          - label: I have investigated the bloatware to confirm my concerns
-            required: false
+        label: Package ID
+        description: The exact ID, as shown on the package page. Add more IDs in the last box if they behave the same way.
+        placeholder: com.samsung.oda.service
+    validations:
+        required: true
 
-  - type: textarea
+  - type: input
+    id: device
     attributes:
-        label: Source
-        description: Device information, or a link from where the information were obtained
-        placeholder: Samsung SM-M017F (One UI 5.0)
+        label: Device model
+        description: The name and the model number from Settings > About phone.
+        placeholder: Galaxy A35 (SM-A356B)
+    validations:
+        required: true
+
+  - type: input
+    id: version
+    attributes:
+        label: Android or ROM version
+        placeholder: Android 14, One UI 6.1
+    validations:
+        required: true
+
+  - type: dropdown
+    id: action
+    attributes:
+        label: What did you do to the package?
+        options:
+          - Disabled it
+          - Uninstalled it for my user
+          - Removed it as root
+          - Nothing, I found this in another source
     validations:
         required: true
 
   - type: textarea
+    id: result
     attributes:
-        label: Affected packages
-        description: List the bloatware packages, one line per bloatware
+        label: What happened?
+        description: Say what stopped working or what the record gets wrong. If you got it working again, say how.
         placeholder: |
-          - com.sec.readershub
-          - com.sec.smartcard.manager
-          - com.sec.usbsettings
+          Settings > Connections > SIM card manager crashes when I open it.
+          Installing the package again and rebooting fixed it.
     validations:
-      required: true
+        required: true
 
   - type: textarea
+    id: source
     attributes:
-        label: Reports
-        description: Describe your concern for each bloatware you've added above
-        placeholder: |
-          1. com.sec.readershub: This package has been discontinued and is safe to delete. 
-             Source: https://www.appbrain.com/app/samsung-books/com.sec.readershub
-          2. com.sec.smartcard.manager: A warning should be placed for this package:
-             > Do not remove the app if you use Smart Card features.
-          3. com.sec.usbsettings: This package is harmless and should be removed from the list.
-    validations:
-      required: true
-
-  - type: textarea
-    attributes:
-        label: Additional context
-        description: Add any other context about your proposal here.
+        label: Links or anything else
+        description: Links to a source, more package IDs, or what the record should say instead.

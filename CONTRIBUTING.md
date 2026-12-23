@@ -1,6 +1,6 @@
 # Contributing
 
-This is the SysAdminDoc fork of [Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list). Submit a correction here through [the issue forms](https://github.com/SysAdminDoc/android-debloat-list/issues/new/choose). To contribute to the original project, use its own issue tracker.
+This is the SysAdminDoc fork of [Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list). Use [the correction form](https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml) to report a wrong record, or pick another form from [the full list](https://github.com/SysAdminDoc/android-debloat-list/issues/new/choose). To contribute to the original project, use its own issue tracker.
 
 Read the [data format](docs/schema.md) before editing. Minor wording fixes still need to preserve the record's meaning. New packages and changed removal assessments need supporting evidence.
 
