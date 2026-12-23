@@ -684,7 +684,9 @@
     {
         "id": "cn.nubia.launcher",
         "description": "Launcher\nStock Nubia Launcher.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "cn.nubia.monitor",
@@ -2674,7 +2676,8 @@
     {
         "id": "com.android.bbk.lockscreen3",
         "description": "Lock\nNeeded for lockscreen?",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "The lock screen may need this package."
     },
     {
         "id": "com.android.bbklog",
@@ -2769,7 +2772,8 @@
     {
         "id": "com.android.carrierconfig.overlay.product",
         "description": "Better keep this for LTE network.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "LTE may need this package."
     },
     {
         "id": "com.android.cellbroadcast.overlay",
@@ -2814,7 +2818,8 @@
     {
         "id": "com.android.connectivity.resources.overlay",
         "description": "Cause bootloop?\nFound in TECNO phone, in overlay there's a notification saying 'No Internet As Dialog When High Priority'.\nCan someone test it?",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing this may cause a boot loop. Nobody has confirmed it."
     },
     {
         "id": "com.android.dlna.service",
@@ -2909,7 +2914,8 @@
     {
         "id": "com.android.imsserviceentitlement",
         "description": "It's needed for WiFi calling.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.android.incallui",
@@ -2952,7 +2958,9 @@
     {
         "id": "com.android.launcher",
         "description": "OPPO Launcher\nBreaks swipe up gestures after remove.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Even with one, the swipe up gestures break.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.android.launcher3.tv",
@@ -3461,7 +3469,8 @@
     {
         "id": "com.android.server.telecom.overlay.miui",
         "description": "Manage calls\nit's used for manage calls ui.\nit's important overlay to calling.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The calling screen needs this package."
     },
     {
         "id": "com.android.service.ims",
@@ -4125,7 +4134,8 @@
         "label": "Settings",
         "label_source": "https://android.googlesource.com/platform/packages/apps/TvSettings/+/refs/tags/android-16.0.0_r1/Settings/res/values/strings.xml",
         "description": "Needed for settings.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Settings needs this package."
     },
     {
         "id": "com.android.unisoc.telephony.server",
@@ -4145,7 +4155,8 @@
     {
         "id": "com.android.vendors.bridge.softsim",
         "description": "Needed for virtual SIM.",
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "A virtual SIM needs this package."
     },
     {
         "id": "com.android.vivo.tws.vivotws",
@@ -4190,7 +4201,8 @@
     {
         "id": "com.android.wifi.resources.overlay.kalama",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.android.wifi.resources.overlay.motCommon",
@@ -4757,7 +4769,9 @@
     {
         "id": "com.asus.launcher",
         "description": "ASUS Launcher\nContains Google Firebase Analytics.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.asus.livedemoservice",
@@ -4767,7 +4781,8 @@
     {
         "id": "com.asus.lockscreen2",
         "description": "Lockscreen\nIt should be important for lockscreen.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "The lock screen may need this package."
     },
     {
         "id": "com.asus.loguploader",
@@ -5070,7 +5085,9 @@
     {
         "id": "com.bbk.launcher2",
         "description": "Vivo launcher.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.bbk.photoframewidget",
@@ -5080,12 +5097,14 @@
     {
         "id": "com.bbk.scene.databaseprovider",
         "description": "May be needed for the launcher, not sure.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Vivo's launcher may need this package. Nobody has confirmed it."
     },
     {
         "id": "com.bbk.scene.launcher.theme",
         "description": "SceneThemeLauncher\nMay be needed for the launcher, not sure.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Vivo's launcher may need this package. Nobody has confirmed it."
     },
     {
         "id": "com.bbk.theme",
@@ -5398,7 +5417,8 @@
     {
         "id": "com.coloros.encryption",
         "description": "Private Safe\nRemoving breaks the stock launcher? Private Safe (located in Privacy Settings)",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing this may break the built-in launcher. Nobody has confirmed it."
     },
     {
         "id": "com.coloros.exserviceui",
@@ -5938,7 +5958,8 @@
     {
         "id": "com.droidlogic",
         "description": "DroidBtPair\nLooks like an important app for the TV to work properly.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The TV may not work properly without this package."
     },
     {
         "id": "com.dropbox.android",
@@ -7113,7 +7134,8 @@
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.tv.launcherx&hl=en&gl=US"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "This is the TV's home screen, and there's probably no app that can replace it."
     },
     {
         "id": "com.google.android.apps.tv.netoscope",
@@ -7440,22 +7462,26 @@
     {
         "id": "com.google.android.overlay.pixelconfig2018",
         "description": "Useless default configs? You can lose some basic functionality so it's not worth touching it.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "You can lose some basic functions without this package."
     },
     {
         "id": "com.google.android.overlay.pixelconfig2019",
         "description": "Useless default configs? You can lose some basic functionality so it's not worth touching it.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "You can lose some basic functions without this package."
     },
     {
         "id": "com.google.android.overlay.pixelconfig2019midyear",
         "description": "Useless default configs? You can lose some basic functionality so it's not worth touching it.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "You can lose some basic functions without this package."
     },
     {
         "id": "com.google.android.overlay.pixelconfigcommon",
         "description": "Useless default configs? You can lose some basic functionality so it's not worth touching it.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "You can lose some basic functions without this package."
     },
     {
         "id": "com.google.android.overlay.settingsProvider",
@@ -7512,7 +7538,8 @@
         "required_by": [
             "com.felicanetworks.mfm.main"
         ],
-        "removal": "replace"
+        "removal": "replace",
+        "warning": "Osaifu-Keitai crashes when you open it without this package."
     },
     {
         "id": "com.google.android.repairmode",
@@ -7657,7 +7684,8 @@
     {
         "id": "com.google.android.wfcactivation",
         "description": "Carrier Setup\nNeeded for IMS, WiFi calling and have emergency things.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "IMS and Wi-Fi calling need this package. It also has emergency functions."
     },
     {
         "id": "com.google.android.wifi.resources.pixel",
@@ -8369,7 +8397,8 @@
         "web": [
             "https://www.xda-developers.com/android-project-mainline-modules-explanation/"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing this could break important system modules."
     },
     {
         "id": "com.huawei.android.projectmenu",
@@ -8435,13 +8464,14 @@
     {
         "id": "com.huawei.androidx",
         "description": "It have something to MediaPlayer but by name app it looks like important.\nSomeone will need to check if it bootloop or not because this app dont have code.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Nobody has checked whether removing this causes a boot loop."
     },
     {
         "id": "com.huawei.aod",
         "description": "Always On Display\nWhen enabled in settings it shows clock and notifications when you raise the phone or touch the screen.\nThis is basically a lower-power lock-screen. It could in theory reduce power draw if you check notifications/clock often as OLED screens draw minimal power showing a mostly black screen(black = pixel off), but in practice the number of times you'll unintentionally trigger it will likely eat up any potential power savings and more. And if your device doesn't have an OLED screen this will draw way more power.\nMost of these power savings could be applied to your standard lock-screen simply by making your background image completely black.",
         "removal": "caution",
-        "warning": "One user says it's unsafe to remove but doesn't say what fails. You also lose the always-on display."
+        "warning": "One user says it's unsafe to remove but doesn't say what fails. Nobody has confirmed whether it causes a boot loop. You also lose the always-on display."
     },
     {
         "id": "com.huawei.appmarket",
@@ -9304,7 +9334,8 @@
     {
         "id": "com.huawei.omacp",
         "description": "Provisioning message\nUsed for provisioning APN settings to devices via SMS. I think you shouldnt touch it if you want sms messages.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Text messages may need this package."
     },
     {
         "id": "com.huawei.onehopsvcclient",
@@ -10469,7 +10500,8 @@
     {
         "id": "com.lge.ims.rcsprovider",
         "description": "Needed for IMS, RCS but com.lge.ims = debugging app.",
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "IMS, which carries VoLTE and Wi-Fi calls, needs this package. So does RCS messaging."
     },
     {
         "id": "com.lge.imsvt",
@@ -10690,7 +10722,8 @@
     {
         "id": "com.lge.provider.lockscreensettings",
         "description": "Needed for lock screen.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The lock screen needs this package."
     },
     {
         "id": "com.lge.provider.signboard",
@@ -11221,7 +11254,9 @@
     {
         "id": "com.meizu.flyme.launcher",
         "description": "System launcher\nNeeded for launcher.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.meizu.flyme.sdkstage",
@@ -11291,7 +11326,8 @@
     {
         "id": "com.meizu.net.nativelockscreen",
         "description": "NativeLockScreen\nI guess it's needed for lockscreen.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The lock screen may need this package."
     },
     {
         "id": "com.meizu.net.search",
@@ -11376,7 +11412,9 @@
         "web": [
             "https://play.google.com/store/apps/details?id=com.mi.android.globallauncher"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Even with one, you lose the navigation gestures and the recent apps view.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.mi.android.globalminusscreen",
@@ -13465,14 +13503,14 @@
         "label": "Moto App Launcher",
         "description": "A default home screen app, provides a layout and display for app icons and listing.\nWARNING: Do not remove this package if you did not switch to a 3rd-pary launcher.\nKeep in mind that removing this package will break the `recent apps` button (even from another launcher).",
         "removal": "caution",
-        "warning": "Uninstalling this breaks the Recents screen in across launchers"
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Even with one, the recent apps button stops working.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.motorola.launcherconfig",
         "label": "Google Launcher Config",
         "description": "It is a partner customization extension.\nHas a lot wallpapers in resources.",
-        "removal": "replace",
-        "suggestions": "launchers"
+        "removal": "replace"
     },
     {
         "id": "com.motorola.leanbacklauncher",
@@ -13812,7 +13850,8 @@
     {
         "id": "com.motorola.rcsConfigService",
         "description": "RCS Config Service\nNeeded for IMS, RCS. WiFi Calling.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "IMS, RCS messaging and Wi-Fi calling need this package."
     },
     {
         "id": "com.motorola.revoker.services",
@@ -16121,7 +16160,8 @@
     {
         "id": "com.oppo.em5g",
         "description": "EM NR5G\n5G Disable Mode, Probably needed for mobile data internet.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Mobile data may need this package."
     },
     {
         "id": "com.oppo.engineermode",
@@ -16172,7 +16212,9 @@
     {
         "id": "com.oppo.launcher",
         "description": "OPPO Home\nOppo stock launcher",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.oppo.lfeh",
@@ -16443,7 +16485,8 @@
     {
         "id": "com.qualcomm.qti.extsettings",
         "description": "Needed for hotspot, some chinese phones uses qualcomm names apps",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The hotspot needs this package."
     },
     {
         "id": "com.qualcomm.qti.gpudrivers.pineapple.api34",
@@ -16473,7 +16516,8 @@
     {
         "id": "com.qualcomm.qti.tetherservice",
         "description": "Needed for tethering, some chinese phones uses qualcomm names apps instead of normal",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Tethering needs this package."
     },
     {
         "id": "com.qualcomm.qti.tm",
@@ -16691,7 +16735,8 @@
         "web": [
             "https://en.wikipedia.org/wiki/Voice_over_LTE"
         ],
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "VoLTE needs this package. Messaging apps may also need it to verify your phone number."
     },
     {
         "id": "com.samsung.android.A10s.d01.wallpapermulti",
@@ -16712,7 +16757,8 @@
         "label": "ConnectivityOverlay",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Needed for wifi",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.ConnectivityUxOverlay",
@@ -17537,7 +17583,8 @@
     {
         "id": "com.samsung.android.communicationservice",
         "description": "Message Service.\nNeeded for SMS/MMS communication\n",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "SMS and MMS need this package."
     },
     {
         "id": "com.samsung.android.contacts",
@@ -18247,7 +18294,8 @@
         "id": "com.samsung.android.networkstack",
         "label": "NetworkStackOverlay",
         "description": "I guess it's needed for wifi and it can be important app",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi may need this package."
     },
     {
         "id": "com.samsung.android.networkstack.tethering.overlay",
@@ -19346,7 +19394,8 @@
     {
         "id": "com.samsung.android.wcs.exstention",
         "description": "Samsung Internet Extensions\nSamsung Internet for Android allows users to customize their browsing experience by installing extensions, which are additional software packages that add new features and functionality to the browser and help developers offer tailored services to users on mobile devices.\n\nNOTE: Disabling this broke the UI on my Watch5 for some reason so PROCEED WITH CAUTION.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "Disabling this broke the UI on someone's Watch5."
     },
     {
         "id": "com.samsung.android.wear.blockednumber",
@@ -19424,17 +19473,20 @@
     {
         "id": "com.samsung.android.wifi.decrease.scan.interval.resources",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.h2e.resources",
         "description": "needed for wifi, has config values for that",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.increase.scan.interval.resources",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.p2paware.resources",
@@ -19444,22 +19496,26 @@
     {
         "id": "com.samsung.android.wifi.resources",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.resources.qc",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.resources.wifilock",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.softap.resources",
         "description": "Needed for Wi-Fi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifi.softapwpathree.resources",
@@ -19469,7 +19525,8 @@
     {
         "id": "com.samsung.android.wifi.wapi.resources",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.samsung.android.wifinetworkdiagnostics",
@@ -20018,7 +20075,8 @@
         "label": "Network unlock",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
         "description": "Network Unlock\nNetwork unlock? It's needed for SIM probably.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "The SIM card may need this package."
     },
     {
         "id": "com.samsung.storyservice",
@@ -20081,7 +20139,8 @@
         "web": [
             "https://www.ucssolutions.com/blog/samsung-knox/"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The phone may not start without this package. It may check files at startup, but that's a guess."
     },
     {
         "id": "com.samsung.ucs.agent.ese",
@@ -20413,7 +20472,7 @@
             "https://play.google.com/store/apps/details?id=com.sec.android.app.launcher"
         ],
         "removal": "caution",
-        "warning": "Disabling this package breaks the multitasking navigation button on all newer versions of One UI, nothing would happen when pressing it.",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Disabling this package breaks the multitasking navigation button on all newer versions of One UI, nothing would happen when pressing it.",
         "suggestions": "launchers"
     },
     {
@@ -21332,7 +21391,8 @@
     {
         "id": "com.sec.ims.android",
         "description": "IMS Framework\nNeeded for Wifi calling",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.sec.imslogger",
@@ -21354,7 +21414,8 @@
     {
         "id": "com.sec.internal.vsim.VSimServiceApp",
         "description": "Non Sim Device Solution (NSDS) needed for VoLTE and VoWifi (Wifi Calling) if you have a virtual SIM. Enabled in devices without eSIMs for some reason. Not sure if there are non-esim virtual sims?\nSee com.sec.vsimservice. Uses IMS service.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "With a virtual SIM, VoLTE and Wi-Fi calling need this package."
     },
     {
         "id": "com.sec.kidsplat.installer",
@@ -21558,7 +21619,8 @@
         "web": [
             "https://uk.linkedin.com/in/hemant-kumar-dewnarain-2b779679"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "With a virtual SIM, VoLTE and Wi-Fi calling may need this package."
     },
     {
         "id": "com.sec.vsimservice",
@@ -21600,7 +21662,8 @@
     {
         "id": "com.shannon.qualifiednetworksservice",
         "description": "Needed for RCS, IMS.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "IMS, which carries VoLTE and Wi-Fi calls, needs this package. So does RCS messaging."
     },
     {
         "id": "com.silead.fingerprint",
@@ -23456,7 +23519,8 @@
     {
         "id": "com.sprd.ImsConnectionManager",
         "description": "Needed for IMS, WiFi Calling.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "IMS and Wi-Fi calling need this package."
     },
     {
         "id": "com.sprd.autoslt",
@@ -23557,7 +23621,8 @@
     {
         "id": "com.spreadtrum.ims",
         "description": "Needed for WiFi calling, VoLTE, VoWifi.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "VoLTE and Wi-Fi calling need this package."
     },
     {
         "id": "com.spreadtrum.proxy.nfwlocation",
@@ -23793,7 +23858,9 @@
         "id": "com.tcl.android.launcher",
         "label": "Launcher",
         "description": "Stock Launcher app.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.tcl.android.launcher.a_overlay",
@@ -25457,7 +25524,8 @@
     {
         "id": "com.tct.entitlement",
         "description": "Requires Google Play services and is probably for Wi-Fi calling for O2 Carrier.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Wi-Fi calling on O2 may need this package."
     },
     {
         "id": "com.tct.faceunlock",
@@ -25735,7 +25803,8 @@
     {
         "id": "com.telephony.service",
         "description": "Needed for WiFi Calling.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.tencent.android.location",
@@ -25842,7 +25911,9 @@
         "label": "XOS Launcher",
         "label_source": "https://play.google.com/store/apps/details?id=com.transsion.XOSLauncher",
         "description": "Launcher with ads, tracking.\nAfter remove you will lose recent apps.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Even with one, you lose the recent apps screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.transsion.aftersalecalibrationtool",
@@ -28546,17 +28617,21 @@
     {
         "id": "com.zte.mifavor.launcher",
         "description": "Stock ZTE Launcher",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.zte.mifavor.launcher.adapter",
         "description": "Needed for Stock ZTE Launcher",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "ZTE's own launcher needs this package."
     },
     {
         "id": "com.zte.mifavor.launcher.resource",
         "description": "Needed for Stock ZTE Launcher",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "ZTE's own launcher needs this package."
     },
     {
         "id": "com.zte.mifavor.theme.resource",
@@ -28771,7 +28846,9 @@
     {
         "id": "com.zui.launcher",
         "description": "Lenovo Launcher ZUI HOME.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.zui.legalinfo",
@@ -29133,7 +29210,9 @@
     {
         "id": "net.oneplus.launcher",
         "description": "Oneplus Launcher\nRuns in the background as part of the system.\nAside from obviously handling the default launcher itself, it also handles the Recents UI on Android 9, the home&recents gestures in Android 11, some submenus in the Settings app and possibly more that I'm unaware of.\nProbably not a good idea to disable.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. It also runs the recent apps screen on Android 9, the home and recents gestures on Android 11 and some menus in Settings.",
+        "suggestions": "launchers"
     },
     {
         "id": "net.oneplus.launcher.black.overlay",
@@ -30334,7 +30413,8 @@
     {
         "id": "androidzte",
         "description": "Basing on APK inspection, this is a framework package that powers all the system UI on ZTE, Nubia, Axon & Blade devices. Totally not safe to remove, it's as important as 'android'",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The whole system UI on ZTE, Nubia, Axon and Blade devices runs on this package."
     },
     {
         "id": "com.dti.blu",
@@ -30374,7 +30454,8 @@
     {
         "id": "com.miui.settings.rro.device.config.overlay",
         "description": "Presumably a MIUI/HyperOS overlay com.android.settings providing device-specific configurations for system settings.\nLikely not something you would want to remove. Will likely cause issues.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing this will probably cause problems."
     },
     {
         "id": "com.miui.permissioncontroller.overlay",
@@ -30437,7 +30518,8 @@
     {
         "id": "com.android.providers.telephony.overlay.miui",
         "description": "Required for com.android.providers.telephony on devices running HyperOS/MIUI. Not safe to delete.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "On HyperOS and MIUI, com.android.providers.telephony needs this package."
     },
     {
         "id": "com.android.phone.cust.overlay.miui",
@@ -30447,7 +30529,8 @@
     {
         "id": "com.android.networkstack.overlay.miui",
         "description": "Required for com.android.networkstack on devices running HyperOS/MIUI. Not safe to delete.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "On HyperOS and MIUI, com.android.networkstack needs this package."
     },
     {
         "id": "com.android.carrierconfig.overlay.miui",
@@ -30510,7 +30593,8 @@
     {
         "id": "com.android.phone.product.res.overlay",
         "description": "Overlays the phone app, needed if you use the device for calls/SMS/contact management. Find out more by running: adb shell cmd overlay list, to see other packages",
-        "removal": "caution"
+        "removal": "unsafe",
+        "warning": "Calls, text messages and contact management need this package."
     },
     {
         "id": "com.android.phone.product.res.overlay.no_imei_emergency_call",
@@ -30587,7 +30671,8 @@
     {
         "id": "com.sonyericsson.android.bootinfo",
         "description": "May break boot, bootloader checks. No removal tested",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The phone may not start without this package. Nobody has tested removing it."
     },
     {
         "id": "com.sonyericsson.android.camera.product.res.overlay.enable.information.entry",
@@ -31023,7 +31108,8 @@
     {
         "id": "com.samsung.android.wifi.resources.wpa2",
         "description": "Needed for WiFi.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Wi-Fi needs this package."
     },
     {
         "id": "com.sec.svoice.lang.de_DE",
@@ -31336,7 +31422,8 @@
     {
         "id": "com.inkbook.os.library",
         "description": "Default library app on Inkbook e-readers. Will break the UI if uninstalled so only do so if you plan to replace the default UI app with e.g. SimpleLauncher or somehting of the sort.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another app that can take over as the main screen first, such as SimpleLauncher. Without one, removing this breaks the e-reader's UI."
     },
     {
         "id": "com.inkbook.os.settings",
@@ -31926,7 +32013,8 @@
     {
         "id": "com.lge.gba.android",
         "description": "Needed for proper VoLTE functionality on LG devices.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "VoLTE needs this package."
     },
     {
         "id": "com.lge.hiddenmenu",
@@ -31951,7 +32039,8 @@
     {
         "id": "com.lge.ipservice",
         "description": "Needed for Wi-Fi calling on LG T-Mobile devices.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Wi-Fi calling on LG phones from T-Mobile needs this package."
     },
     {
         "id": "com.lge.shutdownmonitor",
@@ -31971,7 +32060,8 @@
     {
         "id": "com.lge.wificall",
         "description": "Needed for Wi-Fi Calling on LG devices.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.lge.update",
@@ -32219,7 +32309,8 @@
     {
         "id": "com.sec.android.voltesettings",
         "description": "Needed for VoLTE to function properly, which is a feature a lot of carriers now require.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "VoLTE needs this package."
     },
     {
         "id": "com.sec.android.wfds.printplugin",
@@ -32604,7 +32695,8 @@
     {
         "id": "com.hihonor.omacp",
         "description": "Provisioning message\nUsed for provisioning APN settings to devices via SMS. I think you shouldnt touch it if you want sms messages.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Text messages may need this package."
     },
     {
         "id": "com.hihonor.motionservice",

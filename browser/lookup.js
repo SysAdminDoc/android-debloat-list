@@ -226,15 +226,16 @@
        A line that starts with anything else is skipped whole, because a sentence can mention a package too. */
     function readList(text, known) {
         const ids = new Set(), skipped = [];
-        const isId = word => known.has(word) || (/^[a-z]\w*(\.[a-z]\w*)*$/i.test(word) && !/\.apk$/i.test(word));
-        const lines = text.replace(/\buid:[\d,]+/gi, ' ').replace(/\s(?=package:)/gi, '\n').split(/[\r\n,;]+/);
+        const lines = text.replace(/(\suid:\d+)(,\d+)+/gi, '$1').replace(/\s(?=package:)/gi, '\n').split(/[\r\n,;]+/);
         for (const line of lines.map(part => part.trim()).filter(Boolean)) {
             const listed = /^package:/i.test(line);
-            const words = line.replace(/^package:/i, '')
-                .replace(/\/.*?\.apk=/gi, ' ') // with -f, the path comes first and may contain spaces
-                .replace(/\b(installer=|versionCode:)\S*/gi, ' ')
+            const words = line.replace(/^package:\s*(\/.*?\.(apk|apex)=)?/i, '') // with -f, the path comes first and may contain spaces
+                .replace(/(^|\s)\/\S*\.(apk|apex)=/gi, '$1')
+                .replace(/\s(uid:|installer=|versionCode:)\S*/gi, ' ')
                 .split(/\s+/).map(word => word.replace(/^["'([{<*-]+|["')\]}>:.]+$/g, '')).filter(Boolean);
-            const read = words.map((word, at) => isId(word) && (word.includes('.') || known.has(word) || (listed && at === 0)));
+            // Past the first word, base.apk is a file. A single word without a dot only counts if it's listed or follows package:.
+            const read = words.map((word, at) => known.has(word) || (/^[a-z]\w*(\.[a-z]\w*)*$/i.test(word)
+                && (at ? word.includes('.') && !/\.apk$/i.test(word) : listed || word.includes('.'))));
             if (!read[0]) {
                 skipped.push(line);
                 continue;

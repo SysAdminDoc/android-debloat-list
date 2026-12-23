@@ -970,7 +970,8 @@
     {
         "id": "com.mediatek.atci.service",
         "description": "Well this code is hard to understand, it have only notification stuff and needed for ims wifi calling.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.mediatek.atmwifimeta",
@@ -1117,7 +1118,8 @@
     {
         "id": "com.mediatek.ims.rcsua.service",
         "description": "Needed to support IMS, RCS probably.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "IMS, which carries VoLTE and Wi-Fi calls, may need this package. So may RCS messaging."
     },
     {
         "id": "com.mediatek.lbs.em2.ui",
@@ -2231,7 +2233,8 @@
     {
         "id": "com.qualcomm.qti.telephonyservice",
         "description": "Sound processing during phonecalls.\nRuns in the background.\nVital package for making calls.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Calls need this package."
     },
     {
         "id": "com.qualcomm.qti.uceshimservice",
@@ -2307,7 +2310,8 @@
     {
         "id": "com.qualcomm.qtil.btdsda",
         "description": "Hidden bluetooth: answering call, hanging up call, hanging up conference call.\nIf you have dual-sim then you will lose these things? NOTE: disabling this causes audio to come from earpiece regardless of the option selected (Speaker, Earpiece, Bluetooth)",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "With this disabled, sound comes from the earpiece even if you pick the speaker or Bluetooth. On a dual-SIM phone, you may also lose answering and hanging up over Bluetooth."
     },
     {
         "id": "com.qualcomm.shutdownlistner",
@@ -3321,7 +3325,8 @@
     {
         "id": "vendor.qti.imsdatachannel",
         "description": "Needed for IMS.",
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "IMS, which carries VoLTE and Wi-Fi calls, needs this package."
     },
     {
         "id": "vendor.qti.imsrcs",
@@ -3458,12 +3463,14 @@
     {
         "id": "com.mediatek.datachannel.service",
         "description": "Mediatek's DataChannel Service, manages data channels used by IMS for VoLTE, VoWiFi and RCS.\nThe communication bridge between modem and android telephony framework. Will most likely break RCS, VoLTE and VoWiFi. Not worth deleting.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing this will probably break VoLTE, Wi-Fi calling and RCS messaging."
     },
     {
         "id": "com.qualcomm.qti.uceShimService",
         "description": "The Qualcomm telephony support service that acts as a shim layer between IMS and qualcomm modem stack.\nWill likely break RCS, VoLTE, VoWiFi and some carrier preference customizations. Not worth deleting.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing this will probably break VoLTE, Wi-Fi calling, RCS messaging and some carrier settings."
     },
     {
         "id": "com.mediatek.datatransfer",

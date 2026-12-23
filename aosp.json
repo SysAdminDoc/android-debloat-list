@@ -821,7 +821,8 @@
         "web": [
             "https://developer.android.com/guide/topics/data/testingbackup"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Backups stored on the device may need this package."
     },
     {
         "id": "com.android.location.fused",
@@ -1047,7 +1048,7 @@
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168"
         ],
         "removal": "unsafe",
-        "warning": "A Moto G Power (2020) stopped detecting its SIM card until this was restored and the phone restarted. Another user reported that emergency calls break too. Someone else's phone app stopped working completely with call routing turned on.",
+        "warning": "A Moto G Power (2020) stopped detecting its SIM card until this was restored and the phone restarted. A comment on the same report says emergency calls break too. Someone else's phone app stopped working completely with call routing turned on.",
         "device_results": [
             {
                 "device": "Moto G Power (2020)",
@@ -1221,7 +1222,8 @@
     {
         "id": "com.android.provision",
         "description": "Provisioning is the process of setting up a network connection that will allow new users. \nThis service is for example needed when the user's phone moves from one cell-tower to another.\n",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "The phone needs this when it moves from one cell tower to another."
     },
     {
         "id": "com.android.proxyhandler",
@@ -1863,7 +1865,8 @@
         "web": [
             "https://www.xda-developers.com/android-project-mainline-modules-explanation/"
         ],
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "Removing this could break important system modules."
     },
     {
         "id": "com.google.android.nearby.halfsheet",
@@ -1909,6 +1912,7 @@
         "label": "com.google.android.networkstack.tethering.overlay",
         "description": "Needed for tethering? I found: arrays.xml\narray name (config_tether_usb_regexs)\nitem rndis d\nitem usb d",
         "removal": "unsafe",
+        "warning": "Tethering may need this package.",
         "suppress": "LabelSameAsId"
     },
     {
@@ -2163,7 +2167,8 @@
     {
         "id": "com.android.providers.settings.overlay",
         "description": "Required for com.android.providers.settings. Not safe to delete.",
-        "removal": "unsafe"
+        "removal": "unsafe",
+        "warning": "com.android.providers.settings needs this package."
     },
     {
         "id": "com.android.overlay.circletosearch",

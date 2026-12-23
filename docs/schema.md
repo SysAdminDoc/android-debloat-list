@@ -69,6 +69,8 @@ A vulnerability doesn't change the `removal` value. Don't write that removing an
 | `caution` | Caution | Read the notes and investigate dependencies first. |
 | `unsafe` | Unsafe to remove | Keep it installed unless you have device-specific evidence and a recovery plan. |
 
+When you add or change a record, pick the level from what fails. If calls or starting the phone depend on the package, it's `unsafe`. Use at least `caution` when removal causes a boot loop or lockout on some phones, or takes away VoLTE, Wi-Fi calling or text messages. `replace` fits when installing another app first is enough, as with most home screens. Say what fails in `warning`, since some tools show nothing else.
+
 Many `unsafe` records have no separate `warning`. `php scripts/dataset_info.php` prints how many, along with the other counts and the data date. For those records the browser supplies a clearly labeled general warning, not invented package-specific findings. Missing dependencies don't mean that an app has none.
 
 ## Replacement suggestions

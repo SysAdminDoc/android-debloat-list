@@ -28,7 +28,7 @@ Dependencies appear when either package's record names the other. An absent list
 Every package page has an evidence line below the risk message.
 
 - **Device results** come from a named phone or ROM. Each one says what was done, what happened and where it was reported. It speaks for that phone and that version only.
-- **Reference links only** means the record cites something, such as a store page or an app analysis. Nobody's phone is on record.
+- **Reference links only** means the record cites something, such as a store page or an app analysis. Nobody's phone is on record. If the only links are security advisories, the line says that they back the published vulnerabilities and not the notes.
 - **No device result and no reference link** means the notes are all there is. That's the case for {{WITHOUT_SOURCE}} of the {{PACKAGES}} records. For {{ONLY_NAME_SOURCED}} of those, the page does say where the app's name was read, but that source doesn't back the notes.
 
 ## Undo a change

@@ -176,6 +176,13 @@ class BrowserChecks(unittest.TestCase):
             (f"package:{phone} versionCode:34 installer=null", [phone], []),
             (f"Please keep {phone}", [], [f"Please keep {phone}"]),
             ("installer=com.android.vending", [], ["installer=com.android.vending"]),
+            ("package:com.example.search.apk", ["com.example.search.apk"], []),
+            (f"package:{phone} uid:1001,1101001\npackage:{app} uid:10123", [app, phone], []),
+            ("uid:10123", [], ["uid:10123"]),
+            (f"{phone} com.example.installer=x", [phone], ["com.example.installer=x"]),
+            (f"/sdcard {app} /c/d.apk={phone}", [], [f"/sdcard {app} /c/d.apk={phone}"]),
+            (f"{app} /sdcard {unknown} /c/d.apk={phone}", [app, unknown, phone], ["/sdcard"]),
+            (f"package:/system/apex/com.example.unknown.apex={unknown} versionCode:1", [unknown], []),
             ("nothing here", [], ["nothing here"]),
         ):
             with self.subTest(text):

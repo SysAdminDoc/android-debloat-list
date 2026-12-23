@@ -799,7 +799,9 @@
     {
         "id": "com.nttdocomo.android.dhome",
         "description": "Docomo Launcher",
-        "removal": "replace"
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.nttdocomo.android.iconcier_contents",
@@ -1364,7 +1366,8 @@
         "web": [
             "https://forum.xda-developers.com/t/samsung-factory-unlocked-s9-s9-will-now-have-verizon-wi-fi-calling.3841547/"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Wi-Fi calling needs this package."
     },
     {
         "id": "com.verizon.messaging.vzmsgs",
@@ -1784,7 +1787,9 @@
         "dependencies": [
             "com.nttdocomo.android.applicationmanager"
         ],
-        "removal": "replace"
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.nttdocomo.android.idmanager",

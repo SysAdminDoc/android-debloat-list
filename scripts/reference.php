@@ -298,7 +298,7 @@ function render_evidence(array $item): string {
     $results = count($item['device_results'] ?? []);
     if ($results) $text = $results === 1 ? 'One device result is recorded below.' : "$results device results are recorded below.";
     elseif (!empty($item['web'])) $text = 'Reference links only. No device result is recorded.';
-    elseif (!empty($item['vulnerabilities'])) $text = 'Only the published vulnerabilities have a source. No device result is recorded.';
+    elseif (!empty($item['vulnerabilities'])) $text = 'No device result is recorded. The advisories below back the published vulnerabilities, not these notes.';
     elseif (isset($item['label_source'])) $text = 'No device result or link backs these notes. Only the name has a source.';
     else $text = 'No device result and no reference link is recorded.';
     return '<p class="evidence"><strong>Evidence:</strong> ' . $text . ' <a href="../reading-guide.html#what-the-evidence-line-means">What this means</a></p>' . "\n";
