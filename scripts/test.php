@@ -59,7 +59,7 @@ try {
             || array_filter($worked, fn($result) => !str_contains($result['note'] ?? '', 'restart') || !preg_match('/(Android|Google TV|Fire OS)[^0-9]* \d/', $result['os']));
     }));
     check(count($tv) >= 181 && $wrong === [], 'Android TV packages name two TVs, their Android version and the restart' . ($wrong ? ': ' . implode(', ', $wrong) : ''));
-    $input = ['fusion.android.tv.demo', 'com.cltv.fast', 'com.tcl.channelplus', 'com.mediatek.androidbox', 'com.smartdevice.leanbacklauncher.customizer', 'com.sony.dtv.tvlaunchercustomizer', 'com.tcl.partnercustomizer', 'com.tcl.dashboard', 'com.tcl.keyhelp', 'com.tcl.micmanager', 'com.tcl.interactive', 'com.smartdevice.myapp'];
+    $input = ['fusion.android.tv.demo', 'com.cltv.fast', 'com.tcl.channelplus', 'com.mediatek.androidbox', 'com.smartdevice.leanbacklauncher.customizer', 'com.sony.dtv.tvlaunchercustomizer', 'com.tcl.partnercustomizer', 'com.tcl.dashboard', 'com.tcl.keyhelp', 'com.tcl.micmanager', 'com.tcl.interactive', 'com.smartdevice.myapp', 'com.mediatek.tv.retaildemo', 'com.tcl.waterfall.overseas'];
     $soft = array_filter($tv, fn($item, $id) => $item['removal'] === 'delete' && (in_array($id, $input, true) || preg_match('/leanbacklauncher|tvlauncher|tvinput|tuner/', $id)), ARRAY_FILTER_USE_BOTH);
     check(array_diff($input, array_keys($tv)) === [] && $soft === [], 'No tuner, input, remote or home screen package on a TV is listed for removal');
 
@@ -118,6 +118,15 @@ try {
         'com.google.android.networkstack.tethering' => ['unsafe', 'USB debugging', 'uad_lists.json'],
         'miui.systemui.plugin' => ['caution', 'Redmi Note 11', 'uad_lists.json'],
         'tech.palm.id' => ['caution', 'Settings crash', 'uad_lists.json'],
+        'com.android.phone' => ['unsafe', 'SIM card', '/1168'],
+        'com.samsung.android.scpm' => ['caution', 'uninstalled or disabled', '/1334'],
+        'com.hoffnung' => ['unsafe', 'Infinix HOT 12 Play', '/486'],
+        'com.amazon.imp' => ['unsafe', 'stayed black', 'amazon-fire-tv-stick-4k-2023'],
+        'com.amazon.ftvspatial' => ['caution', 'Fire TV Stick 4K Plus', '/2950'],
+        'com.google.android.leanbacklauncher.partnercustomizer' => ['caution', 'crashes over and over', 'chiq-ai-pont'],
+        'com.tcl.xian.StartandroidService' => ['caution', 'update check fails', 'tcl-43s434'],
+        'com.mediatek.tv.retaildemo' => ['caution', 'Input button', 'wanbo-vali-1-pro'],
+        'com.tcl.waterfall.overseas' => ['caution', 'TCL 75T8C', 'tcl-65c7k-google-tv'],
     ];
     // A reader who only sees the warning box, or a tool that only reads `warning`, must not miss a known failure.
     $states = '/\bcauses? (?:a )?boot ?loop(?!\?)|\bboot ?loop (?:your|the) |\bcrash|\bbricks?\b|unbootable|lock you out|\b(?:will not|won.t) (?:work|boot|start)|\bbreaks\b/i';
@@ -141,6 +150,13 @@ try {
         $record = $data['all'][$id];
         check($record['removal'] === $level && str_contains($record['warning'] ?? '', $detail) && str_contains(implode(' ', $record['web'] ?? []), $link), "Reported failure stays recorded: $id");
     }
+
+    // A Fire TV stopped opening Settings after an update with these off, and nobody knows which one did it.
+    $update = ['ceviche', 'media.recommendations', 'shoptv.client', 'systemnotices', 'tv.acr', 'tv.easyupgrade', 'uxnotification', 'wifilocker'];
+    $silent = array_filter($update, fn($id) => !str_contains($data['all']["com.amazon.$id"]['warning'] ?? '', 'before a Fire OS update'));
+    check($silent === [], 'Amazon packages from the failed Fire OS update say so: ' . implode(', ', $silent));
+    $disabled = array_filter($data['all']['com.samsung.android.scpm']['device_results'], fn($result) => $result['action'] === 'disabled');
+    check(array_column($disabled, 'outcome') === ['broken'], 'A crash that came back after a restart counts as broken');
 
     $fixture = ['id' => 'com.example.package', 'description' => 'Example notes', 'removal' => 'delete'];
     check(count(validate_reference(['aosp' => [$fixture]], [])) === 1, 'Optional label and warning are optional');

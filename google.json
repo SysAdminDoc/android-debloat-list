@@ -1236,7 +1236,12 @@
     {
         "id": "com.google.android.leanbacklauncher.partnercustomizer",
         "description": "Lets the TV's maker add rows, channels and buttons to the Android TV home screen.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/chiq-ai-pont/debloat.txt",
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/hisense-hismart-2k-atv4-hamamatsucho/debloat.txt"
+        ],
         "removal": "caution",
+        "warning": "On some TVs with a MediaTek chip, the TV service crashes over and over after the next restart, and the Input button and other shortcut buttons on the remote stop working. Nothing looks wrong until you restart. On a Hisense TV the stock home screen lost its input, Wi-Fi and notification icons.",
         "device_results": [
             {
                 "device": "Salora SMART24TV",
@@ -1518,7 +1523,8 @@
         "id": "com.google.android.soundpicker",
         "label": "Google Sounds",
         "description": "Removable if you already have another media select service.",
-        "removal": "replace"
+        "removal": "replace",
+        "warning": "Ringtones, alarms and notification sounds go back to the defaults, and you can't change them unless another app can pick sounds."
     },
     {
         "id": "com.google.android.street",

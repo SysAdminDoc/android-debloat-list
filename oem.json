@@ -1117,7 +1117,11 @@
     {
         "id": "com.amazon.alexa.externalmediaplayer.fireos",
         "description": "Lets Alexa control music playing in other apps on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1142,7 +1146,11 @@
     {
         "id": "com.amazon.alexamediaplayer.runtime.ftv",
         "description": "Plays music and other audio you ask Alexa for on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1178,7 +1186,11 @@
         "id": "com.amazon.bueller.music",
         "label": "Amazon Music",
         "description": "Amazon Music for Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1213,7 +1225,11 @@
         "id": "com.amazon.bueller.photos",
         "label": "Amazon Photos",
         "description": "Amazon Photos for Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1247,7 +1263,11 @@
     {
         "id": "com.amazon.ceviche",
         "description": "Collects usage data on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1281,7 +1301,11 @@
     {
         "id": "com.amazon.client.metrics.api",
         "description": "Passes usage measurements from Fire TV apps to Amazon.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1341,7 +1365,11 @@
     {
         "id": "com.amazon.dp.logger",
         "description": "Uploads device logs from a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1373,10 +1401,34 @@
         ]
     },
     {
+        "id": "com.amazon.ftvspatial",
+        "description": "Senses whether someone is in the room and where the Fire TV is in the home.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
+        "removal": "caution",
+        "warning": "On a Fire TV Stick 4K Plus, nothing in the menu on the left of the home screen opened while this was off, including Settings, profiles and search. Turning it back on fixed it.",
+        "device_results": [
+            {
+                "device": "Amazon Fire TV Stick 4K Plus (AFTMA08C15)",
+                "os": "Fire OS 8.1.8.6 (Android 11)",
+                "action": "disabled",
+                "outcome": "broken",
+                "note": "Nothing in the left menu of the home screen opened. The owner tested 54 other packages in rounds and only this one mattered.",
+                "date": "2026-11-30",
+                "source": "https://github.com/Gathin23/cleanyourtv/issues/2950"
+            }
+        ]
+    },
+    {
         "id": "com.amazon.gamehub",
         "label": "Amazon Luna",
         "description": "Games page and Amazon Luna cloud gaming on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1411,7 +1463,11 @@
         "id": "com.amazon.hedwig",
         "label": "Fire TV Channels",
         "description": "Free channels with ads on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1445,7 +1501,11 @@
     {
         "id": "com.amazon.hybridadidservice",
         "description": "Provides the advertising ID on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1477,9 +1537,22 @@
         ]
     },
     {
+        "id": "com.amazon.imp",
+        "description": "Amazon sign-in for apps on Fire TV. The home screen seems to need it.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/amazon-fire-tv-stick-4k-2023/debloat.txt"
+        ],
+        "removal": "unsafe",
+        "warning": "The home screen of a Fire TV Stick 4K Max stayed black with this and seven other Amazon packages off, and came back when all eight were turned on again. CleanYourTV's list blames this one, because the other seven are off on other sticks without trouble."
+    },
+    {
         "id": "com.amazon.kso.blackbird",
         "description": "Fetches the ads and sponsored rows on the Fire TV home screen.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1513,7 +1586,11 @@
     {
         "id": "com.amazon.livedeviceservice",
         "description": "Reports device activity from a Fire TV to Amazon.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1538,7 +1615,11 @@
     {
         "id": "com.amazon.media.recommendations",
         "description": "Recommended and sponsored rows on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1573,7 +1654,11 @@
         "id": "com.amazon.minitv.android.app",
         "label": "Amazon miniTV",
         "description": "Amazon's free video app with ads, on Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1632,11 +1717,7 @@
     {
         "id": "com.amazon.neo.minerva.logcat",
         "description": "Collects system logs on a Fire TV.",
-        "web": [
-            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/amazon-fire-tv-afttiff43/debloat.txt"
-        ],
         "removal": "delete",
-        "warning": "One 75-inch Fire TV Omni turned this package back on at every start.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1661,7 +1742,11 @@
     {
         "id": "com.amazon.ods.kindleconnect",
         "description": "Shows content on a Fire TV when you ask for it from an Echo speaker or Fire tablet.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1686,7 +1771,11 @@
     {
         "id": "com.amazon.perfc",
         "description": "Collects performance measurements on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1720,7 +1809,11 @@
     {
         "id": "com.amazon.perfcollection",
         "description": "Collects performance measurements on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1754,7 +1847,11 @@
     {
         "id": "com.amazon.privacypassservice",
         "description": "Issues privacy pass tokens, which let a Fire TV prove itself to a service without naming the user.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1779,8 +1876,11 @@
     {
         "id": "com.amazon.providers.contentsupport",
         "description": "Support service that other Fire TV apps ask for content.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "caution",
-        "warning": "On a Hisense 55QD6QF, the microphone stopped working inside apps such as YouTube clients while this was disabled. Alexa on the remote still worked.",
+        "warning": "On a Hisense 55QD6QF, the microphone stopped working inside apps such as YouTube clients while this was disabled. Alexa on the remote still worked. Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "Hisense 55QD6QF",
@@ -1815,7 +1915,11 @@
         "id": "com.amazon.shoptv.client",
         "label": "Amazon Shopping",
         "description": "Amazon shopping on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1850,7 +1954,11 @@
         "id": "com.amazon.shoptv.firetv.client",
         "label": "Amazon Shopping",
         "description": "Amazon shopping on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "Amazon Fire TV Omni 75-inch (AFTTIFF43)",
@@ -1875,7 +1983,11 @@
     {
         "id": "com.amazon.sneakpeek",
         "description": "Sponsored previews that play by themselves on the Fire TV home screen.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1909,7 +2021,11 @@
     {
         "id": "com.amazon.storm.lightning.tutorial",
         "description": "Tutorial for the Fire TV remote.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1943,7 +2059,11 @@
     {
         "id": "com.amazon.systemnotices",
         "description": "Shows system notices on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "caution",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -1978,7 +2098,11 @@
         "id": "com.amazon.tahoe",
         "label": "Amazon Kids",
         "description": "Amazon Kids, formerly FreeTime, on a Fire TV. Keep it if a child's profile uses it.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2012,7 +2136,11 @@
     {
         "id": "com.amazon.tmm.tutorial",
         "description": "Tutorial for the Fire TV remote.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2046,7 +2174,11 @@
     {
         "id": "com.amazon.tv.acr",
         "description": "Automatic content recognition on a Fire TV. It identifies what is on the screen.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2080,7 +2212,11 @@
     {
         "id": "com.amazon.tv.alexaalerts",
         "description": "Alexa alarms, timers and reminders on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2114,7 +2250,11 @@
     {
         "id": "com.amazon.tv.alexanotifications",
         "description": "Alexa notifications on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "replace",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2173,7 +2313,11 @@
     {
         "id": "com.amazon.tv.developer.dataservice",
         "description": "Gives other apps on a Fire TV data for personalizing what they show.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2207,7 +2351,11 @@
     {
         "id": "com.amazon.tv.easyupgrade",
         "description": "Suggests buying a newer Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2241,7 +2389,11 @@
     {
         "id": "com.amazon.tv.ffsprovisioneeclient",
         "description": "Sets a new Fire TV up with the account and Wi-Fi details Amazon already has.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2291,7 +2443,11 @@
     {
         "id": "com.amazon.tv.releasenotes",
         "description": "Shows what changed after a Fire TV update.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2350,7 +2506,11 @@
     {
         "id": "com.amazon.uxnotification",
         "description": "Shows notification popups on a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "caution",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2384,7 +2544,11 @@
     {
         "id": "com.amazon.wifilocker",
         "description": "Saves the Fire TV's Wi-Fi passwords to your Amazon account.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -2418,7 +2582,11 @@
     {
         "id": "com.amazon.wirelessmetrics.service",
         "description": "Uploads Wi-Fi measurements from a Fire TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/issues/2950"
+        ],
         "removal": "delete",
+        "warning": "Turn this back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 Amazon packages off, this one included, and then Settings and most apps wouldn't open. Turning all 50 back on fixed it. Nobody has found out which one caused it.",
         "device_results": [
             {
                 "device": "TCL 32SF560 Fire TV",
@@ -5667,8 +5835,9 @@
     {
         "id": "com.coloros.widget.smallweather",
         "label": "Clock",
-        "description": "More info needed.",
+        "description": "Home screen widget with the time, the weather, weather warnings and a 15-day forecast.",
         "removal": "replace",
+        "warning": "You lose the clock and weather widget.",
         "suggestions": "weather_apps"
     },
     {
@@ -7919,7 +8088,18 @@
             "https://github.com/0x192/universal-android-debloater/issues/505"
         ],
         "removal": "unsafe",
-        "warning": "Uninstalling it can cause a boot loop or a flickering screen on Infinix and itel phones. Disabling it has worked for some people, but another person's lock screen stopped showing notifications."
+        "warning": "Uninstalling it caused a boot loop on an Infinix Note 10 and a blank screen on another Infinix phone. An itel phone went into a boot loop too, but that report doesn't say whether the app was disabled or uninstalled. Disabling it stopped lock screen notifications on an Infinix HOT 12 Play until it was turned back on.",
+        "device_results": [
+            {
+                "device": "Infinix HOT 12 Play",
+                "os": "version not given",
+                "action": "disabled",
+                "outcome": "broken",
+                "note": "Notifications no longer showed on the lock screen. They came back as soon as the app was enabled again.",
+                "date": "2024-05-30",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/486"
+            }
+        ]
     },
     {
         "id": "com.homwee.aipont",
@@ -10930,8 +11110,12 @@
     },
     {
         "id": "com.mediatek.tv.retaildemo",
-        "description": "Demo mode for a TV on display in a store.",
-        "removal": "delete",
+        "description": "Demo mode for a TV on display in a store. It can also receive the remote's Input button.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/wanbo-vali-1-pro/debloat.txt"
+        ],
+        "removal": "caution",
+        "warning": "CleanYourTV's list for the Wanbo Vali 1 Pro projector keeps this, because it receives the remote's Input button. If you turn it off, check that the button still works.",
         "device_results": [
             {
                 "device": "Haier MatrixTV DE (HR9676EUF)",
@@ -18269,7 +18453,7 @@
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
         ],
         "removal": "caution",
-        "warning": "The Sound quality and effects app kept crashing on a Galaxy S26 Ultra until this was reinstalled. Disabling it instead caused no problem there.",
+        "warning": "The Sound quality and effects app keeps crashing on a Galaxy S26 Ultra when this is uninstalled or disabled. Turning this back on stops it.",
         "device_results": [
             {
                 "device": "Samsung Galaxy S26 Ultra",
@@ -18284,8 +18468,9 @@
                 "device": "Samsung Galaxy S26 Ultra",
                 "os": "version not given",
                 "action": "disabled",
-                "outcome": "works",
-                "date": "2026-03-08",
+                "outcome": "broken",
+                "note": "It seemed fine at first. The crash message came back after a restart and stayed away while this package was on.",
+                "date": "2026-03-10",
                 "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
             }
         ]
@@ -22555,7 +22740,11 @@
     {
         "id": "com.sony.huey.dlna.module",
         "description": "Plays media sent to a Sony BRAVIA TV from other devices at home over DLNA.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sony-kd-55x8000c/debloat.txt"
+        ],
         "removal": "caution",
+        "warning": "On a Sony KD-55X8000C, the Video & TV SideView app and casting from a phone stopped working with Sony's DLNA packages off. Turning them back on fixed both.",
         "device_results": [
             {
                 "device": "Sony BRAVIA XBR-X805G",
@@ -22589,7 +22778,11 @@
     {
         "id": "com.sony.huey.dlna.renderersettings",
         "description": "Settings for playing media from other devices at home on a Sony BRAVIA TV.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sony-kd-55x8000c/debloat.txt"
+        ],
         "removal": "caution",
+        "warning": "On a Sony KD-55X8000C, the Video & TV SideView app and casting from a phone stopped working with Sony's DLNA packages off. Turning them back on fixed both.",
         "device_results": [
             {
                 "device": "Sony BRAVIA XBR-X805G",
@@ -22693,7 +22886,11 @@
     {
         "id": "com.sonyericsson.dlna",
         "description": "Shares and plays media between Sony devices at home over DLNA.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/sony-kd-55x8000c/debloat.txt"
+        ],
         "removal": "caution",
+        "warning": "On a Sony KD-55X8000C, the Video & TV SideView app and casting from a phone stopped working with Sony's DLNA packages off. Turning them back on fixed both.",
         "device_results": [
             {
                 "device": "Sony BRAVIA XBR-X805G",
@@ -23708,7 +23905,11 @@
     {
         "id": "com.tcl.audioplayer",
         "description": "Music player on TCL TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv4-uk/debloat.txt"
+        ],
         "removal": "replace",
+        "warning": "On TCL's BeyondTV4 firmware for the UK, this app has access to the HDMI and AV inputs. CleanYourTV keeps it on there because an input could be stuck on \"No Signal\" without it. Check your inputs after turning it off.",
         "device_results": [
             {
                 "device": "TCL 50EP660",
@@ -23742,7 +23943,12 @@
     {
         "id": "com.tcl.bi",
         "description": "Collects usage data on TCL TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv-jp/debloat.txt",
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43s434/debloat.txt"
+        ],
         "removal": "delete",
+        "warning": "If software updates stop arriving, one list says to turn this back on first. On a TCL 43S434 the update check didn't depend on it.",
         "device_results": [
             {
                 "device": "TCL 50EP660",
@@ -23822,9 +24028,21 @@
         "id": "com.tcl.channelplus",
         "label": "TCL Channel",
         "description": "Free internet channels with ads on TCL TVs. They appear next to the TV's own channels as a separate input.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
+        ],
         "removal": "caution",
-        "warning": "The channels can stay in the list but no longer play.",
+        "warning": "The channels can stay in the list but no longer play. On a TCL 75T8C, TCL's own internet channels lost their channel list without it.",
         "device_results": [
+            {
+                "device": "TCL 75T8C",
+                "os": "Android TV 14",
+                "action": "disabled",
+                "outcome": "broken",
+                "note": "TCL's own internet channels lost their channel list.",
+                "date": "2026-10-22",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
+            },
             {
                 "device": "TCL C755",
                 "os": "Google TV 14",
@@ -24057,7 +24275,11 @@
     {
         "id": "com.tcl.gallery",
         "description": "Photo gallery and screensaver on TCL TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv4-uk/debloat.txt"
+        ],
         "removal": "replace",
+        "warning": "On TCL's BeyondTV4 firmware for the UK, this app has access to the HDMI and AV inputs. CleanYourTV keeps it on there because an input could be stuck on \"No Signal\" without it. Check your inputs after turning it off.",
         "device_results": [
             {
                 "device": "TCL C755",
@@ -24198,7 +24420,11 @@
     {
         "id": "com.tcl.imageplayer",
         "description": "Picture viewer on TCL TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv4-uk/debloat.txt"
+        ],
         "removal": "replace",
+        "warning": "On TCL's BeyondTV4 firmware for the UK, this app has access to the HDMI and AV inputs. CleanYourTV keeps it on there because an input could be stuck on \"No Signal\" without it. Check your inputs after turning it off.",
         "device_results": [
             {
                 "device": "TCL 50EP660",
@@ -24381,7 +24607,11 @@
     {
         "id": "com.tcl.messagebox",
         "description": "Shows messages and promotions that TCL sends to its TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-32s6200/debloat.txt"
+        ],
         "removal": "delete",
+        "warning": "CleanYourTV's list for the TCL 32S6200 says to keep this on. Most of its other TCL lists turn it off.",
         "device_results": [
             {
                 "device": "TCL 50EP660",
@@ -24750,7 +24980,11 @@
         "id": "com.tcl.t_solo",
         "label": "T-Solo",
         "description": "Plays a TCL TV's sound on Bluetooth headphones while the speakers stay off.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv4-uk/debloat.txt"
+        ],
         "removal": "caution",
+        "warning": "On TCL's BeyondTV4 firmware for the UK, this app has access to the HDMI and AV inputs. CleanYourTV keeps it on there because an input could be stuck on \"No Signal\" without it. Check your inputs after turning it off.",
         "device_results": [
             {
                 "device": "TCL 75A300 Pro",
@@ -24873,7 +25107,11 @@
     {
         "id": "com.tcl.ui_mediaCenter",
         "description": "Plays videos, music and photos from a USB drive on TCL TVs.",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv4-uk/debloat.txt"
+        ],
         "removal": "replace",
+        "warning": "On TCL's BeyondTV4 firmware for the UK, this app has access to the HDMI and AV inputs. CleanYourTV keeps it on there because an input could be stuck on \"No Signal\" without it. Check your inputs after turning it off.",
         "device_results": [
             {
                 "device": "TCL 50EP660",
@@ -24998,8 +25236,21 @@
     {
         "id": "com.tcl.waterfall.overseas",
         "description": "TCL's page of web videos and promotions.",
-        "removal": "delete",
+        "web": [
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
+        ],
+        "removal": "caution",
+        "warning": "On a TCL 75T8C, TCL's own internet channels lost their channel list without it.",
         "device_results": [
+            {
+                "device": "TCL 75T8C",
+                "os": "Android TV 14",
+                "action": "disabled",
+                "outcome": "broken",
+                "note": "TCL's own internet channels lost their channel list.",
+                "date": "2026-10-22",
+                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
+            },
             {
                 "device": "TCL 75A300 Pro",
                 "os": "Google TV 12",
@@ -25033,10 +25284,12 @@
         "id": "com.tcl.xian.StartandroidService",
         "description": "Startup service on TCL TVs. One list describes it as device authentication and another as background reporting.",
         "web": [
-            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv-pl/debloat.txt"
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-beyondtv-pl/debloat.txt",
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-43s434/debloat.txt",
+            "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-g03-google-tv/debloat.txt"
         ],
         "removal": "caution",
-        "warning": "One list for TCL's BeyondTV says never to turn this off.",
+        "warning": "TCL's software update check fails while this is off, with a message about the network. Turn it back on and restart the TV before you check for an update. One list for TCL's BeyondTV says never to turn it off.",
         "device_results": [
             {
                 "device": "TCL 50DP660",
@@ -27384,23 +27637,13 @@
     {
         "id": "com.xiaomi.aiservice",
         "label": "AI Service",
-        "description": "Runs AI models on the phone for features such as text recognition, translation, subtitles and the XiaoAI assistant. UAD-NG found that it sends usage data and device identifiers to Xiaomi.",
+        "description": "Runs AI models on the phone for features such as text recognition, translation, subtitles and the XiaoAI assistant. UAD-NG found that it sends usage data and device identifiers to Xiaomi. The owner of a POCO X7 called it safe to delete, without saying what they checked afterward.",
         "web": [
             "https://github.com/MuntashirAkon/android-debloat-list/issues/87",
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "caution",
-        "warning": "AI features on HyperOS probably stop working, including the call assistant and subtitles.",
-        "device_results": [
-            {
-                "device": "POCO X7",
-                "os": "HyperOS 3.0.301.0.WOORUXM",
-                "action": "uninstalled",
-                "outcome": "works",
-                "date": "2026-06-03",
-                "source": "https://github.com/MuntashirAkon/android-debloat-list/issues/87"
-            }
-        ]
+        "warning": "AI features on HyperOS probably stop working, including the call assistant and subtitles."
     },
     {
         "id": "com.xiaomi.android.tvsetup.partnercustomizer",
@@ -27743,15 +27986,6 @@
         "description": "On-screen user manual on Xiaomi TVs.",
         "removal": "delete",
         "device_results": [
-            {
-                "device": "Xiaomi Mi TV (MiTV-MOOQ0)",
-                "os": "Android TV 10",
-                "action": "disabled",
-                "outcome": "works",
-                "note": "Checked after a restart, with the whole list disabled.",
-                "date": "2026-11-19",
-                "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/xiaomi-mitv-mooq0/debloat.txt"
-            },
             {
                 "device": "Redmi TV 43 (MiTV-MOOQ3)",
                 "os": "Android TV 11",
@@ -29306,7 +29540,7 @@
         "web": [
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete",
+        "removal": "replace",
         "warning": "Pick a different wallpaper first."
     },
     {
@@ -32026,7 +32260,7 @@
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1401"
         ],
         "removal": "unsafe",
-        "warning": "On some Xiaomi phones, removal crashes System UI and the MIUI launcher and can leave the phone in a lock screen loop. A Redmi K20 Pro on MIUI 14 restarted when Wi-Fi tethering was turned on, and its Settings app kept crashing. Reinstalling the package and rebooting fixed it.",
+        "warning": "On some Xiaomi phones, removal crashes System UI and the MIUI launcher and can leave the phone in a lock screen loop. A Redmi K20 Pro on MIUI 14 restarted when Wi-Fi tethering was turned on, and its Settings app kept crashing. Reinstalling the package and rebooting fixed it. Another owner who disabled it found that Developer options froze and the home screen crashed every minute.",
         "device_results": [
             {
                 "device": "Xiaomi 23090RA98C",

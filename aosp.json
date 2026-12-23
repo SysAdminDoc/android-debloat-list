@@ -1042,8 +1042,23 @@
         "id": "com.android.phone",
         "label": "Phone Services",
         "label_source": "https://android.googlesource.com/platform/packages/services/Telephony/+/refs/tags/android-16.0.0_r1/res/values/strings.xml",
-        "description": "AOSP Dialer\nRemoving this package breaks the software update/download and install screen on Samsung. WARNING: for me, it breaks the phone app completely with call routing enabled. Not sure about other cases.",
-        "removal": "caution"
+        "description": "Runs calls, the SIM card and mobile data. The dialer is a separate app. Samsung's screen for downloading and installing software updates also breaks without this package.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168"
+        ],
+        "removal": "unsafe",
+        "warning": "A Moto G Power (2020) stopped detecting its SIM card until this was restored and the phone restarted. UAD-NG's maintainer says emergency calls break too. Someone else's phone app stopped working completely with call routing turned on.",
+        "device_results": [
+            {
+                "device": "Moto G Power (2020)",
+                "os": "Matrixx ROM, unofficial build",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "The phone no longer detected its SIM card. Restoring the package and restarting fixed it.",
+                "date": "2025-11-19",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168"
+            }
+        ]
     },
     {
         "id": "com.android.phone.a_overlay",
@@ -1398,6 +1413,7 @@
         "label": "Sound Recorder",
         "description": "AOSP Sound recorder. OEMs often use their own solution.\nSome phones (Huawei and Xiaomi) also use this package name for their own recorder app.",
         "removal": "replace",
+        "warning": "You lose the phone's own voice recorder, so install another one first.",
         "suggestions": "audio_recorders"
     },
     {
@@ -1667,7 +1683,7 @@
         "id": "com.android.wifi.dialog",
         "description": "Needed for wifi dialogs.",
         "removal": "unsafe",
-        "warning": "Android shows its Wi-Fi prompts through this app, so basic Wi-Fi functions can stop working without it."
+        "warning": "Android shows its Wi-Fi prompts through this app. UAD-NG warns that basic functions of the phone can stop working without it."
     },
     {
         "id": "com.android.wifi.mainline.resources.overlay",

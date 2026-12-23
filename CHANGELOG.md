@@ -6,6 +6,7 @@
 - Raised six packages to `unsafe` after owners reported boot loops or phones they could no longer unlock. Each one now says what failed, on which device, and links to the report.
 - Moved eleven packages from `delete` to `caution`. Removing them broke Quick Settings, the SIM card manager, battery protection, Mobile networks or other parts of Settings on the phones named in each warning.
 - Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
+- Raised `com.android.phone` to `unsafe`. It runs calls and the SIM card, and a Moto G Power stopped seeing its SIM without it. The old notes called it the dialer.
 - Fixed the package pages in the Light, Rust, Coal and Navy themes. In Rust, the "Keep this package installed." note was almost the same color as its background.
 - Turned on GitHub Issues and rewrote the correction form so it asks for the package ID, phone model, Android or ROM version and what happened. Every package page has a link that opens it with the ID filled in.
 - Added device results to package records. Each one names a phone, its version, what was done and what happened, with a link to the report. Every package page now says whether it has a device result, only links, or neither.
@@ -28,7 +29,9 @@
 - The offline download unpacks to less and searches faster. The search data went from 23 MB to under 1 MB, and the contents list isn't repeated on every page anymore.
 - Removed the old Highlight.js program from the reference. The pages never needed it.
 - Added 181 Android TV, Google TV and Fire TV packages from CleanYourTV's lists. Each one names at least two TVs it was turned off on and says whether the TV was restarted afterward. Packages that handle the tuner, inputs, remote or home screen are never listed for removal.
-- Added warnings for TV packages that cost someone a function. A TCL 43C641 restarted every time it woke from standby without `com.tcl.usercenter`, and a Sony BRAVIA lost its USB network adapter without `com.sony.dtv.sonybugreportsys` or `com.sonyericsson.idd.agent`.
+- Added warnings for TV packages that cost someone a function. A TCL 43C641 restarted every time it woke from standby without `com.tcl.usercenter`, and a Sony BRAVIA lost its USB network adapter without `com.sony.dtv.sonybugreportsys` or `com.sonyericsson.idd.agent`. On some MediaTek TVs, the remote's Input button stops working after a restart without `com.google.android.leanbacklauncher.partnercustomizer`.
+- Added a warning to 36 Amazon packages to turn them back on before a Fire OS update. A Fire TV Stick 4K updated itself with 50 packages off, and then Settings and most apps wouldn't open until all of them were back on.
+- Added two Fire TV packages to keep. The home screen stayed black on one stick with `com.amazon.imp` off, and its left menu stopped working on another without `com.amazon.ftvspatial`.
 - Added 29 phone packages that owners asked for in the parent project, from Nothing, Motorola, Samsung, TECNO and Google phones. Nine existing records got their device, a clearer description or a stricter level.
 - Each release now includes the whole dataset in one file, `android-debloat-list.json`, for other tools to use. A small companion file gives its version, data date, format version, sources, size and SHA-256. The five separate files haven't changed shape.
 - Published releases are locked by GitHub from the next one on. Nobody can swap a file after you've checked its hash, and `gh release verify` confirms where it came from.
