@@ -3,13 +3,15 @@
         "id": "com.streetwriters.notesnook",
         "label": "Notesnook",
         "reason": "Privacy friendy, encrypted note taking app.\nRoadmap: https://notesnook.com/roadmap/\n",
-        "source": "g",
-        "repo": "https://github.com/streetwriters/notesnook"
+        "source": "fg",
+        "repo": "https://github.com/streetwriters/notesnook",
+        "checked": "2026-12-23"
     },
     {
         "id": "io.github.quillpad",
         "label": "Quillpad",
         "source": "fg",
-        "repo": "https://github.com/quillpad/quillpad"
+        "repo": "https://github.com/quillpad/quillpad",
+        "checked": "2026-12-23"
     }
 ]

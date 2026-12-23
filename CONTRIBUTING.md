@@ -28,7 +28,8 @@ The upstream criteria remain:
 
 - Prefer an existing suggestion if it already offers comparable or better functions. Keep the number of alternatives small.
 - The source and software must be free/libre and open source under an OSI-approved license. Non-free assets need an explanation in `reason`.
-- Check whether the interface and required functions can replace the original app. Explain important gaps.
+- Check whether the interface and required functions can replace the original app. Explain important gaps in `reason`.
+- Make sure the project is active and the app is really in the stores you name, then put that day in `checked`.
 - Crucial apps, including messaging and password tools, require review evidence. If an unaudited alternative is listed, its `reason` needs an appropriate warning.
 - Suggested apps shouldn't include trackers. Any justified exception needs a warning, and optional crash reporting should be off by default.
 - Inclusion isn't an endorsement or certification. Suggested apps must not advertise their inclusion in this list; those entries will be removed.

@@ -3,6 +3,7 @@
         "id": "org.videolan.vlc",
         "label": "VLC",
         "source": "fg",
-        "repo": "https://code.videolan.org/videolan/vlc-android"
+        "repo": "https://code.videolan.org/videolan/vlc-android",
+        "checked": "2026-12-23"
     }
 ]

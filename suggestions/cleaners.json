@@ -2,7 +2,9 @@
     {
         "id": "eu.darken.sdmse",
         "label": "SD Maid SE",
-        "source": "g",
-        "repo": "https://github.com/d4rken-org/sdmaid-se"
+        "reason": "The app is open source, but its icons, logos and artwork aren't.",
+        "source": "fg",
+        "repo": "https://github.com/d4rken-org/sdmaid-se",
+        "checked": "2026-12-23"
     }
 ]

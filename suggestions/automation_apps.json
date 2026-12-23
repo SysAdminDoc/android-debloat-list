@@ -2,7 +2,8 @@
     {
         "id": "com.jens.automation2",
         "label": "Automation",
-        "source": "f",
-        "repo": "https://git.server47.de/jens/Automation"
+        "source": "fg",
+        "repo": "https://git.server47.de/jens/Automation",
+        "checked": "2026-12-23"
     }
 ]

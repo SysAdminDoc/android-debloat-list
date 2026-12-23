@@ -3,12 +3,14 @@
         "id": "org.fossify.gallery",
         "label": "Fossify Gallery",
         "source": "fg",
-        "repo": "https://github.com/FossifyOrg/Gallery"
+        "repo": "https://github.com/FossifyOrg/Gallery",
+        "checked": "2026-12-23"
     },
     {
         "id": "deckers.thibault.aves.libre",
         "label": "Aves Libre",
         "source": "f",
-        "repo": "https://github.com/deckerst/aves"
+        "repo": "https://github.com/deckerst/aves",
+        "checked": "2026-12-23"
     }
 ]

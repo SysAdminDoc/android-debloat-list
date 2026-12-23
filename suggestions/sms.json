@@ -1,8 +1,10 @@
 [
     {
-        "id": "dev.octoshrimpy.quik",
+        "id": "dev.octoshrimpy.quik.fdroid",
         "label": "QUIK SMS",
+        "reason": "It handles SMS and MMS, not RCS chats. The version from GitHub has a different ID, dev.octoshrimpy.quik.",
         "source": "f",
-        "repo": "https://github.com/octoshrimpy/quik"
+        "repo": "https://github.com/quik-sms/quik",
+        "checked": "2026-12-23"
     }
 ]

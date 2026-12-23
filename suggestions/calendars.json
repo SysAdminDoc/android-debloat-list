@@ -3,6 +3,7 @@
         "id": "ws.xsoh.etar",
         "label": "Etar",
         "source": "fg",
-        "repo": "https://github.com/Etar-Group/Etar-Calendar"
+        "repo": "https://github.com/Etar-Group/Etar-Calendar",
+        "checked": "2026-12-23"
     }
 ]

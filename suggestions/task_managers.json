@@ -3,6 +3,7 @@
         "id": "org.tasks",
         "label": "Tasks",
         "source": "fg",
-        "repo": "https://github.com/tasks/tasks"
+        "repo": "https://github.com/tasks/tasks",
+        "checked": "2026-12-23"
     }
 ]

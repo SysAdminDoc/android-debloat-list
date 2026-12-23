@@ -2,7 +2,9 @@
     {
         "id": "app.organicmaps",
         "label": "Organic Maps",
+        "reason": "The app is open source, but its map files aren't.",
         "source": "fg",
-        "repo": "https://github.com/organicmaps/organicmaps"
+        "repo": "https://github.com/organicmaps/organicmaps",
+        "checked": "2026-12-23"
     }
 ]

@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "org.fossify.contacts",
+        "label": "Fossify Contacts",
+        "reason": "One open report says exporting or syncing can lose some date fields, such as anniversaries. Export your contacts from the old app first.\nhttps://github.com/FossifyOrg/Contacts/issues/544",
+        "source": "fg",
+        "repo": "https://github.com/FossifyOrg/Contacts",
+        "checked": "2026-12-23"
+    }
+]

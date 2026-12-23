@@ -1,15 +1,10 @@
 [
     {
-        "id": "com.iven.musicplayergo",
-        "label": "Music Player GO",
+        "id": "org.fossify.musicplayer",
+        "label": "Fossify Music Player",
+        "reason": "It plays music files stored on the phone. It doesn't replace a streaming service.",
         "source": "fg",
-        "repo": "https://github.com/enricocid/Music-Player-GO"
-    },
-    {
-        "id": "com.shadow.blackhole",
-        "label": "BlackHole",
-        "reason": "Stream & download high quality 320kbps songs, also supports offline local music.\nNo subscription or account login required.\n",
-        "source": "f",
-        "repo": "https://github.com/Sangwan5688/BlackHole"
+        "repo": "https://github.com/FossifyOrg/Music-Player",
+        "checked": "2026-12-23"
     }
 ]

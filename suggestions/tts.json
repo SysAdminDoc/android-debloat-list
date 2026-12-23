@@ -2,15 +2,17 @@
     {
         "id": "com.github.olga_yakovleva.rhvoice.android",
         "label": "RHVoice",
-        "source": "f",
+        "reason": "Good voice quality. Most voices forbid commercial use, and the app downloads them from the project.",
+        "source": "fg",
         "repo": "https://github.com/RHVoice/RHVoice",
-        "reason": "Good voice quality, but most voices are non-free as they prohibit commercial use."
+        "checked": "2026-12-23"
     },
     {
         "id": "com.reecedunn.espeak",
         "label": "eSpeak",
-        "source": "fg",
+        "reason": "Speech quality is not very good and sounds more robotic.",
+        "source": "f",
         "repo": "https://github.com/espeak-ng/espeak-ng",
-        "reason": "Speech quality is not very good and sounds more robotic."
+        "checked": "2026-12-23"
     }
 ]

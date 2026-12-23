@@ -2,7 +2,8 @@
     {
         "id": "com.nononsenseapps.feeder",
         "label": "Feeder",
-        "source": "fg",
-        "repo": "https://gitlab.com/spacecowboy/Feeder"
+        "source": "f",
+        "repo": "https://github.com/spacecowboy/Feeder",
+        "checked": "2026-12-23"
     }
 ]

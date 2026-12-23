@@ -2,8 +2,9 @@
     {
         "id": "org.localsend.localsend_app",
         "label": "Local Send",
+        "reason": "Supports every major operating systems",
         "source": "fg",
         "repo": "https://github.com/localsend/localsend",
-        "reason": "Supports every major operating systems"
+        "checked": "2026-12-23"
     }
 ]

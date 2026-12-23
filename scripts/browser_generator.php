@@ -53,7 +53,7 @@ function generate_reference(string $root): void {
         $write("categories/$type.md", $index);
     }
     $summary .= "\n# Replacement notes\n\n- [Replacement categories](suggestions/index.md)\n";
-    $suggestionIndex = "# Replacement categories\n\nHistorical alternatives from {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
+    $suggestionIndex = "# Replacement categories\n\nOpen-source alternatives in {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
     foreach ($data['suggestions'] as $name => $items) {
         $title = suggestion_title($name);
         $summary .= "  - [$title](suggestions/$name.md)\n";

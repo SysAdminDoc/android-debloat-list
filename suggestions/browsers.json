@@ -2,13 +2,15 @@
     {
         "id": "org.chromium.chrome",
         "label": "Vanadium",
+        "reason": "Vanadium comes with GrapheneOS and is built for it. On other phones, use Cromite.",
         "repo": "https://github.com/GrapheneOS/Vanadium",
-        "reason": "GrapheneOS only"
+        "checked": "2026-12-23"
     },
     {
         "id": "org.cromite.cromite",
         "label": "Cromite",
-        "source": "f",
-        "repo": "https://github.com/uazo/cromite"
+        "reason": "Not in a store. Get it from the project's GitHub releases, or add the F-Droid repository its page links to.",
+        "repo": "https://github.com/uazo/cromite",
+        "checked": "2026-12-23"
     }
 ]

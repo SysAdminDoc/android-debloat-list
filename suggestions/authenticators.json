@@ -3,6 +3,7 @@
         "id": "com.beemdevelopment.aegis",
         "label": "Aegis",
         "source": "fg",
-        "repo": "https://github.com/beemdevelopment/Aegis"
+        "repo": "https://github.com/beemdevelopment/Aegis",
+        "checked": "2026-12-23"
     }
 ]

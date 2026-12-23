@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "org.fossify.home",
+        "label": "Fossify Launcher",
+        "reason": "It has no icon packs, no folders in the app list and no work profile support. Make it the default home app before you change the old one.",
+        "source": "fg",
+        "repo": "https://github.com/FossifyOrg/Launcher",
+        "checked": "2026-12-23"
+    }
+]

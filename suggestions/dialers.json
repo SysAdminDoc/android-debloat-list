@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "org.fossify.phone",
+        "label": "Fossify Phone",
+        "reason": "It has no visual voicemail and doesn't record calls. Make it the default phone app and place a test call before you change the old one.",
+        "source": "fg",
+        "repo": "https://github.com/FossifyOrg/Phone",
+        "checked": "2026-12-23"
+    }
+]

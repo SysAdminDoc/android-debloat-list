@@ -245,6 +245,16 @@ try {
     $page = render_package('aosp', $pair['b.two'], $pair);
     check(str_contains($page, 'Required by') && str_contains($page, 'href="a.one.html"'), 'Dependent is listed even when only the other record names it');
     check(str_contains(render_suggestions('clocks', []), 'No replacement is listed'), 'Empty replacement category is explicit');
+    $clock = ['id' => 'org.example.clock', 'label' => 'Clock', 'repo' => 'https://example.org/clock', 'source' => 'fg', 'reason' => 'No <b>timer</b>.'];
+    check(str_contains(render_suggestions('clocks', [$clock]), 'Nobody has recorded an availability check.'), 'A suggestion nobody checked says so');
+    $page = render_suggestions('clocks', [$clock + ['checked' => '2026-01-31']]);
+    check(str_contains($page, 'Availability last checked on 2026-01-31.') && str_contains($page, 'Stores: F-Droid, Google Play.') && str_contains($page, 'No &lt;b&gt;timer'), 'A suggestion shows its check date, stores and limits');
+    rejects(fn() => validate_reference([], ['clocks' => [$clock + ['checked' => '31 January']]]), 'A check date in another format is rejected');
+    rejects(fn() => validate_reference([], ['clocks' => [$clock + ['checked' => '2026-02-30']]]), 'An impossible check date is rejected');
+    $suggested = array_merge(...array_values($data['suggestions']));
+    check(array_intersect(array_column($suggested, 'id'), ['com.iven.musicplayergo', 'com.shadow.blackhole', 'com.bnyro.recorder', 'dev.octoshrimpy.quik']) === [], 'Discontinued apps and the ID F-Droid never had are not suggested');
+    check(array_filter($suggested, fn($app) => !isset($app['checked'])) === [], 'Every suggestion has an availability check');
+    foreach (['clocks', 'contacts', 'dialers', 'launchers', 'music_apps'] as $name) check(count($data['suggestions'][$name]) > 0 && isset($data['suggestions'][$name][0]['reason']), "Records that need a replacement can name one, with its limits: $name");
     check(str_contains(render_package('aosp', array_replace($fixture, ['description' => '']), []), 'No description is recorded'), 'Empty description is explicit');
 
     $schema = json_decode(file_get_contents("$root/schema/bloatware_list.json"), true, 512, JSON_THROW_ON_ERROR);

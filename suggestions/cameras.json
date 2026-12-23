@@ -2,13 +2,16 @@
     {
         "id": "app.grapheneos.camera",
         "label": "Camera",
-        "repo": "https://github.com/GrapheneOS/Camera"
+        "reason": "Not in F-Droid or Google Play. Get it from the project's GitHub releases.",
+        "repo": "https://github.com/GrapheneOS/Camera",
+        "checked": "2026-12-23"
     },
     {
         "id": "net.sourceforge.opencamera",
         "label": "Open Camera",
-        "source": "fg",
         "reason": "A more advanced camera app",
-        "repo": "https://sourceforge.net/projects/opencamera/"
+        "source": "fg",
+        "repo": "https://sourceforge.net/projects/opencamera/",
+        "checked": "2026-12-23"
     }
 ]

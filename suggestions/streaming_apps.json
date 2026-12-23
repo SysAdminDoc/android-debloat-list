@@ -2,19 +2,25 @@
     {
         "id": "com.github.libretube",
         "label": "LibreTube",
+        "reason": "Plays YouTube videos, so it depends on YouTube and on servers run by volunteers.",
         "source": "f",
-        "repo": "https://github.com/libre-tube/LibreTube"
+        "repo": "https://github.com/libre-tube/LibreTube",
+        "checked": "2026-12-23"
     },
     {
         "id": "com.odysee.floss",
         "label": "Odysee",
+        "reason": "The Odysee service it needs collects data about you, partly for marketing. The project last changed in May 2026.",
         "source": "f",
-        "repo": "https://github.com/OdyseeTeam/odysee-android-floss"
+        "repo": "https://github.com/OdyseeTeam/odysee-android-floss",
+        "checked": "2026-12-23"
     },
     {
         "id": "org.schabi.newpipe",
         "label": "NewPipe",
+        "reason": "Plays videos from YouTube and a few other sites, so it stops working when they change something.",
         "source": "f",
-        "repo": "https://github.com/TeamNewPipe/NewPipe"
+        "repo": "https://github.com/TeamNewPipe/NewPipe",
+        "checked": "2026-12-23"
     }
 ]

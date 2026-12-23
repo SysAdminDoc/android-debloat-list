@@ -2,14 +2,16 @@
     {
         "id": "com.aurora.store",
         "label": "Aurora Store",
-        "reason": "Alternative Google Play Store client with privacy in mind.\nhttps://aurora-oss.vercel.app/faq/#aurora-store",
+        "reason": "Downloads apps from Google Play without a Google account of your own. By default it sends your app list and system details to Google's servers.\nhttps://aurora-oss.vercel.app/",
         "source": "f",
-        "repo": "https://gitlab.com/AuroraOSS/AuroraStore"
+        "repo": "https://gitlab.com/AuroraOSS/AuroraStore",
+        "checked": "2026-12-23"
     },
     {
         "id": "com.looker.droidify",
         "label": "Droid-ify",
         "source": "f",
-        "repo": "https://github.com/Iamlooker/Droid-ify"
+        "repo": "https://github.com/Droid-ify/client",
+        "checked": "2026-12-23"
     }
 ]

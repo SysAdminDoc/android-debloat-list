@@ -113,6 +113,7 @@ function reference_errors(array $categories, array $suggestions): array {
             $label = "suggestions/$name.json " . (is_array($item) && is_string($item['id'] ?? null) ? $item['id'] : "entry $index");
             if ($found = schema_errors($item, record_schema('suggestion_list'), $label)) { array_push($errors, ...$found); continue; }
             if (isset($seen[$item['id']])) $errors[] = "$label is listed twice";
+            if (isset($item['checked']) && !checkdate((int) substr($item['checked'], 5, 2), (int) substr($item['checked'], 8, 2), (int) substr($item['checked'], 0, 4))) $errors[] = "$label has an impossible date: {$item['checked']}";
             $seen[$item['id']] = true;
             $removal = $all[$item['id']]['removal'] ?? '';
             if (in_array($removal, ['delete', 'replace'], true)) $errors[] = "{$item['id']} is suggested in suggestions/$name.json but also listed as `$removal`";
@@ -358,7 +359,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     }
     if (isset($item['suggestions'])) {
         $label = suggestion_title($item['suggestions']);
-        $content .= '<h2>Replacement notes</h2><p><a href="../suggestions/' . html($item['suggestions']) . '.html">' . html($label) . "</a>. Availability and suitability have not been rechecked for this release.</p>\n";
+        $content .= '<h2>Replacement notes</h2><p><a href="../suggestions/' . html($item['suggestions']) . '.html">' . html($label) . "</a>. It shows each app's known limits and the day its availability was last checked. The list may be empty, and nothing on it was tested on your phone.</p>\n";
     }
     if (!empty($item['web'])) {
         $content .= "<h2>Recorded references</h2>\n<ul>\n";
@@ -407,7 +408,7 @@ function lookup_data(array $data, array $paths, string $guide = ''): array {
 
 function render_suggestions(string $name, array $items): string {
     $title = html(suggestion_title($name));
-    $content = "<h1>$title</h1>\n<p>Historical replacement notes from the dataset. Check current availability, source and maintenance before installing anything.</p>\n";
+    $content = "<h1>$title</h1>\n<p>Open-source apps that can take over from a built-in one. Being listed isn't an endorsement. Read the limits, install the new app and try it before you change the old one.</p>\n";
     if (!$items) return $content . '<p class="risk-note">No replacement is listed for this category. An empty list is not a recommendation.</p>';
     foreach ($items as $item) {
         $content .= '<h2>' . html($item['label']) . '</h2><p><code>' . html($item['id']) . "</code></p>\n";
@@ -417,7 +418,8 @@ function render_suggestions(string $name, array $items): string {
         foreach (['f' => 'F-Droid', 'g' => 'Google Play', 'a' => 'Amazon Appstore', 's' => 'Samsung Galaxy Store'] as $code => $label) {
             if (str_contains($item['source'] ?? '', $code)) $stores[] = $label;
         }
-        if ($stores) $content .= '<p>Recorded store hints: ' . implode(', ', $stores) . '. Not an availability check.</p>';
+        if ($stores) $content .= '<p>Stores: ' . implode(', ', $stores) . '.</p>';
+        $content .= '<p>' . (isset($item['checked']) ? "Availability last checked on {$item['checked']}." : 'Nobody has recorded an availability check.') . "</p>\n";
     }
     return $content;
 }

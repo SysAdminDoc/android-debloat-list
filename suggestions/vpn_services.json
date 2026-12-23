@@ -2,8 +2,9 @@
     {
         "id": "net.mullvad.mullvadvpn",
         "label": "Mullvad VPN",
-        "reason": "https://mullvad.net/en/why-mullvad-vpn",
+        "reason": "A paid service. The app is open source, but it only works with an account and the company's servers.\nhttps://mullvad.net/en/why-mullvad-vpn",
         "source": "fg",
-        "repo": "https://github.com/mullvad/mullvadvpn-app"
+        "repo": "https://github.com/mullvad/mullvadvpn-app",
+        "checked": "2026-12-23"
     }
 ]

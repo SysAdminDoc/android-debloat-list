@@ -56,7 +56,7 @@ A system update can bring a package back or turn it on again, so check your chan
 
 ## Replacement notes
 
-A replacement list may be empty. Listed alternatives and store codes are historical notes. Check current availability and the project's maintenance before installing an alternative. Inclusion is not an endorsement.
+A replacement list may be empty. Each listed app shows its known limits and the day its availability was last checked. An app can disappear after that date, so look at the project before you install it. Being listed isn't an endorsement.
 
 ## External links
 

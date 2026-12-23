@@ -3,6 +3,7 @@
         "id": "com.atharok.barcodescanner",
         "label": "Barcode Scanner",
         "source": "fga",
-        "repo": "https://gitlab.com/Atharok/BarcodeScanner"
+        "repo": "https://gitlab.com/Atharok/BarcodeScanner",
+        "checked": "2026-12-23"
     }
 ]

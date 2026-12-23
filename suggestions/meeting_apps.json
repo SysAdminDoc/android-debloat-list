@@ -3,6 +3,7 @@
         "id": "org.jitsi.meet",
         "label": "Jitsi Meet",
         "source": "fg",
-        "repo": "https://github.com/jitsi/jitsi-meet"
+        "repo": "https://github.com/jitsi/jitsi-meet",
+        "checked": "2026-12-23"
     }
 ]

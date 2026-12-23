@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "org.fossify.clock",
+        "label": "Fossify Clock",
+        "reason": "An alarm can repeat on weekdays, but it can't be set for one calendar date.",
+        "source": "fg",
+        "repo": "https://github.com/FossifyOrg/Clock",
+        "checked": "2026-12-23"
+    }
+]

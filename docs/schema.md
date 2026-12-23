@@ -82,8 +82,9 @@ Each file in `suggestions/` is an array. The filename is its suggestion ID.
 | `repo` | string, required | Source repository link. |
 | `reason` | string, optional | Limitations or reasons for an exception. |
 | `source` | string, optional | Store codes: `f` F-Droid, `g` Google Play, `a` Amazon Appstore, `s` Samsung Galaxy Store. |
+| `checked` | string, optional | Day someone last confirmed that the project is active and the store codes are right, as YYYY-MM-DD. |
 
-Store codes are historical hints, not proof that an app is still available. A suggestion is not an endorsement. Review its current source and maintenance status before installing it.
+An app can disappear after its `checked` date. A suggestion isn't an endorsement, and nobody has tried these apps on every phone, so look at the project before installing one.
 
 The inherited suggestion criteria are retained in [CONTRIBUTING.md](../CONTRIBUTING.md).
 

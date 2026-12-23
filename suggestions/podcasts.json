@@ -3,6 +3,7 @@
         "id": "de.danoeh.antennapod",
         "label": "AntennaPod",
         "source": "fg",
-        "repo": "https://github.com/AntennaPod/AntennaPod"
+        "repo": "https://github.com/AntennaPod/AntennaPod",
+        "checked": "2026-12-23"
     }
 ]

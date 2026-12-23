@@ -3,6 +3,7 @@
         "id": "me.zhanghai.android.files",
         "label": "Material Files",
         "source": "fg",
-        "repo": "https://github.com/zhanghai/MaterialFiles"
+        "repo": "https://github.com/zhanghai/MaterialFiles",
+        "checked": "2026-12-23"
     }
 ]

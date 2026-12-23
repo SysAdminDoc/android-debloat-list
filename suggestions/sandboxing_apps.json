@@ -3,6 +3,7 @@
         "id": "com.oasisfeng.island.fdroid",
         "label": "Insular",
         "source": "f",
-        "repo": "https://gitlab.com/secure-system/Insular"
+        "repo": "https://gitlab.com/secure-system/Insular",
+        "checked": "2026-12-23"
     }
 ]
