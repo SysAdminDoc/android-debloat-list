@@ -9,16 +9,17 @@ const ADL_DATA_PATHS = ['aosp.json', 'carrier.json', 'google.json', 'misc.json',
 const ADL_TRANSLATED = ['label', 'warning', 'description'];
 const ADL_REPORT_FORM = 'https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml';
 
+/** Recorded text on one line. A blank line would end the HTML block it sits in, and mdBook runs `{{#include ...}}` wherever it finds one. */
 function html(string $value): string {
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    return str_replace(["\r\n", "\r", "\n", '{'], [' ', ' ', ' ', '&#123;'], htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
 }
 
 function html_lines(string $value): string {
-    return str_replace(["\r\n", "\r", "\n"], '<br>', preg_replace('/`([^`\r\n]+)`/', '<code>$1</code>', html($value)));
+    return implode('<br>', array_map(fn(string $line): string => preg_replace('/`([^`]+)`/', '<code>$1</code>', html($line)), preg_split('/\r\n|\r|\n/', $value)));
 }
 
 function markdown_label(string $value): string {
-    return str_replace(['\\', '[', ']', "\n", "\r"], ['\\\\', '\[', '\]', ' ', ' '], html($value));
+    return str_replace(['\\', '[', ']'], ['\\\\', '\[', '\]'], html($value));
 }
 
 function read_records(string $file): array {
@@ -67,6 +68,11 @@ function text_links(string $text): array {
     }, $found[0]);
 }
 
+/** Whether a text names this exact package, and not only a longer ID that contains it. */
+function names_package(string $text, string $id): bool {
+    return preg_match('/(?<![\w.])' . preg_quote($id, '/') . '(?!\w|\.\w)/u', $text) === 1;
+}
+
 function record_schema(string $name): array {
     static $schemas = [];
     if (!isset($schemas[$name])) {
@@ -101,7 +107,7 @@ function reference_errors(array $categories, array $suggestions): array {
         foreach (array_diff(text_links($notes), $item['web'] ?? []) as $url) $errors[] = "$id mentions a link that isn't in `web`: $url";
         foreach (['dependencies', 'required_by'] as $field) {
             foreach ($item[$field] ?? [] as $other) {
-                if (!isset($all[$other]) && !str_contains($notes, $other)) $errors[] = "$id names $other in `$field`, but that package isn't listed. List it, or explain it in the description or warning.";
+                if (!isset($all[$other]) && !names_package($notes, $other)) $errors[] = "$id names $other in `$field`, but that package isn't listed. List it, or explain it in the description or warning.";
             }
         }
     }
@@ -227,7 +233,17 @@ function dataset_info(array $data, string $date): array {
         'with_device_result' => $count(fn($i) => !empty($i['device_results'])),
         'with_link_only' => $count(fn($i) => empty($i['device_results']) && !empty($i['web'])),
         'without_source' => $count(fn($i) => empty($i['device_results']) && empty($i['web'])),
+        'only_name_sourced' => $count(fn($i) => empty($i['device_results']) && empty($i['web']) && isset($i['label_source'])),
     ];
+}
+
+/** Put the version, the counts and the data date into one of the hand-written pages. */
+function fill_page(string $content, array $info, string $version): string {
+    $values = ['{{VERSION}}' => $version, '{{DATA_DATE}}' => $info['date']];
+    foreach ($info as $name => $value) if (is_int($value)) $values['{{' . strtoupper($name) . '}}'] = number_format($value);
+    $content = strtr($content, $values);
+    if (preg_match('/\{\{\w+\}\}/', $content, $unknown)) throw new RuntimeException("Unknown value $unknown[0]");
+    return $content;
 }
 
 /** Read each relation from both sides, because most records only state it on one. */
@@ -271,6 +287,7 @@ function render_evidence(array $item): string {
     $results = count($item['device_results'] ?? []);
     if ($results) $text = $results === 1 ? 'One device result is recorded below.' : "$results device results are recorded below.";
     elseif (!empty($item['web'])) $text = 'Reference links only. No device result is recorded.';
+    elseif (isset($item['label_source'])) $text = 'No device result or link backs these notes. Only the name has a source.';
     else $text = 'No device result and no reference link is recorded.';
     return '<p class="evidence"><strong>Evidence:</strong> ' . $text . ' <a href="../reading-guide.html#what-the-evidence-line-means">What this means</a></p>' . "\n";
 }
@@ -366,7 +383,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
         foreach ($item['web'] as $url) $content .= '<li>' . external_link($url, $url) . "</li>\n";
         $content .= "</ul>\n";
     }
-    $content .= '<div class="record-footer"><p>Source: <a href="https://github.com/SysAdminDoc/android-debloat-list/blob/master/' . $type . '.json">' . $type . '.json</a>.' . ($date === null ? '' : " Data last changed: $date.") . '</p>';
+    $content .= '<div class="record-footer"><p>Source: <a href="https://github.com/SysAdminDoc/android-debloat-list/blob/master/' . $type . '.json">' . $type . '.json</a>.' . ($date === null ? '' : " Data last changed: $date. " . number_format(count($all)) . ' packages are recorded.') . '</p>';
     $content .= '<p><a href="' . html(ADL_REPORT_FORM . '&package=' . rawurlencode($item['id'])) . '">Report a problem with this record</a>. The form opens on GitHub with this package ID filled in.</p>';
     $content .= '<p><a href="app-manager://details?id=' . rawurlencode($item['id']) . '">Open in App Manager</a> requires a compatible app on your device. This reference cannot remove packages.</p>';
     return $content . '<p><a href="../index.html">Reference overview</a> · <a href="../reading-guide.html">How to read an entry</a></p></div>' . "\n";
@@ -404,6 +421,12 @@ function lookup_data(array $data, array $paths, string $guide = ''): array {
         $pages[] = [$heading, "reading-guide.html#$anchor", $plain([$body])];
     }
     return ['levels' => ADL_REMOVALS, 'categories' => ADL_CATEGORIES, 'packages' => $packages, 'pages' => $pages];
+}
+
+function render_suggestion_index(array $suggestions, array $info): string {
+    $content = "# Replacement categories\n\nOpen-source alternatives in {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
+    foreach ($suggestions as $name => $items) $content .= '- [' . suggestion_title($name) . "]($name.md): " . count($items) . " recorded alternatives\n";
+    return $content . "\nThis snapshot has " . number_format($info['packages']) . " package records, and its data last changed on {$info['date']}.\n";
 }
 
 function render_suggestions(string $name, array $items): string {

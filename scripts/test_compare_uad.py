@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
+import contextlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
 import unittest
+from unittest import mock
+import compare_uad
 from compare_uad import compare, render, summarize
 
 
@@ -27,6 +35,23 @@ class CompareChecks(unittest.TestCase):
         rows = compare(old, {"a.fine": entry("Expert"), "z.soft": entry("Unsafe")}, {"a.fine": "caution", "z.soft": "delete"})
         self.assertEqual([row[0] for row in rows["levels"]], ["z.soft", "a.fine"])
         self.assertIn("`z.soft`: delete to unsafe (delete here, softer than UAD-NG)", render(rows))
+
+    def test_only_the_baseline_is_ever_written(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in compare_uad.CATEGORIES:
+                (root / f"{name}.json").write_text('[{"id": "a.same", "removal": "delete"}]' if name == "oem" else "[]", encoding="utf-8")
+            (root / "uad_lists.json").write_text(json.dumps(self.uad), encoding="utf-8")
+            before = {file.name: file.read_bytes() for file in root.iterdir()}
+            baseline = root / "baselines/uad-ng.json"
+            for extra, written in (([], False), (["0" * 40, "--accept"], True)):
+                output = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+                with mock.patch.multiple(compare_uad, ROOT=root, BASELINE=baseline), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()), \
+                        mock.patch.object(sys, "argv", ["compare_uad.py", "--file", str(root / "uad_lists.json"), *extra]):
+                    compare_uad.main()
+                self.assertEqual({file.name: file.read_bytes() for file in root.iterdir() if file.is_file()}, before)
+                self.assertEqual(baseline.exists(), written)
+            self.assertEqual(json.loads(baseline.read_text(encoding="utf-8")), {"source": "UAD-NG uad_lists.json", "commit": "0" * 40, "packages": summarize(self.uad)})
 
     def test_unknown_level_is_an_error(self):
         with self.assertRaisesRegex(ValueError, "a.same"):

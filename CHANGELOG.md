@@ -7,12 +7,13 @@
 - Moved eleven packages from `delete` to `caution`. Removing them broke Quick Settings, the SIM card manager, battery protection, Mobile networks or other parts of Settings on the phones named in each warning.
 - Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
 - Raised `com.android.phone` to `unsafe`. It runs calls and the SIM card, and a Moto G Power stopped seeing its SIM without it. The old notes called it the dialer.
+- Text in a record can't break its page anymore, or pull another file into it when the reference is built.
 - Fixed the package pages in the Light, Rust, Coal and Navy themes. In Rust, the "Keep this package installed." note was almost the same color as its background.
 - Turned on GitHub Issues and rewrote the correction form so it asks for the package ID, phone model, Android or ROM version and what happened. Every package page has a link that opens it with the ID filled in.
-- Added device results to package records. Each one names a phone, its version, what was done and what happened, with a link to the report. Every package page now says whether it has a device result, only links, or neither.
+- Added device results to package records. Each one names a phone, its version, what was done and what happened, with a link to the report. Every package page now says whether it has a device result, only links, or neither. If only the name has a source, it says that too.
 - Added instructions for undoing a change, and an explanation of why Android 17 refuses to uninstall built-in apps. Every package page links to them.
 - A package page now lists the apps that depend on it even when only the other record says so.
-- Record counts and the data date come from the data itself. The old pages said 2026-05-14 long after the data had changed.
+- Record counts and the data date come from the data itself, on every page and in the download's `manifest.json`. The old pages said 2026-05-14 long after the data had changed.
 - Copied 787 links that only appeared in descriptions into `web`, where other tools can read them. Repaired four malformed links and replaced or removed 18 dead ones.
 - The linter now applies both JSON schemas and names the record for every error. It rejects unknown fields, bad links, repeated IDs and unexplained dependencies on packages that aren't listed.
 - Reviewed every package that UAD-NG has moved to a stricter level since July 2025, 127 in all. No record here is softer than UAD-NG's on those anymore, and each one says what breaks. Many were settings overlays, which gain you almost nothing when removed and have crashed Settings on several phones.
@@ -23,7 +24,7 @@
 - Added published vulnerabilities to 18 packages. You get the CVE number, what an attacker can do, the affected versions, the fix if there is one, and a link to the advisory. On some Infinix phones, `com.transsion.agingfunction` lets any app factory-reset the phone.
 - Added 45 packages that only UAD-NG listed, with its list as their source. `com.android.permissioncontroller` and two Omnipod insulin pump apps are `unsafe`.
 - Removed 41 apps that people install themselves, such as Magisk, AdAway, NewPipe and Bitwarden. No phone maker or carrier is known to ship them, and a tool that removes everything marked `delete` would have taken them out. Brave and X stay because HTC and Huawei shipped them.
-- Search finds a package by any part of its ID, label, warning, phone name or CVE number. The old search only matched the start of a word, so `honeyboard` found nothing. Results show the removal level and can be narrowed by level or category.
+- Search finds a package by any part of its ID or label, and by the words in its notes, warning, phone names and CVE numbers. The old search only matched the start of a word, so `honeyboard` found nothing. Results show the removal level and can be narrowed by level or category.
 - Added an offline page that checks a pasted package list. Paste the output of `adb shell pm list packages` and it groups the packages by level, with a link to each record.
 - Made the reference easier to use with a keyboard or screen reader. Links in text are underlined, the contents button works with both, and single letters no longer trigger shortcuts while you read.
 - The offline download unpacks to less and searches faster. The search data went from 23 MB to under 1 MB, and the contents list isn't repeated on every page anymore.

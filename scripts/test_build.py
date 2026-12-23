@@ -6,7 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from build import CATEGORIES, DATA_FILE, DATA_INFO_FILE, ROOT, load_json, release_data, safe_clean, validate_links, write_archive
+from build import CATEGORIES, DATA_FILE, DATA_INFO_FILE, ROOT, load_json, release_data, safe_clean, validate_links, write_archive, write_checksums
+
+INFO = {"date": "2026-01-31", "packages": 5000, "suggestion_lists": 40}
 
 
 class BuildChecks(unittest.TestCase):
@@ -20,19 +22,21 @@ class BuildChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             a, b = Path(temp) / "a.zip", Path(temp) / "b.zip"
             files = {"reference/index.html": b"<h1>Example</h1>", "LICENSE": b"Example license"}
-            write_archive(a, files, "0.1.0", "2026-01-31")
-            write_archive(b, files, "0.1.0", "2026-01-31")
+            write_archive(a, files, "0.1.0", INFO)
+            write_archive(b, files, "0.1.0", INFO)
             self.assertEqual(a.read_bytes(), b.read_bytes())
 
     def test_manifest_and_crc_match_every_file(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "result.zip"
             files = {"reference/index.html": b"<h1>Example</h1>", "LICENSE": b"Example license"}
-            write_archive(output, files, "0.1.0", "2026-01-31")
+            write_archive(output, files, "0.1.0", INFO)
             with zipfile.ZipFile(output) as archive:
                 self.assertIsNone(archive.testzip())
-                self.assertEqual(json.loads(archive.read("manifest.json"))["dataset_snapshot"], "2026-01-31")
-                for item in json.loads(archive.read("manifest.json"))["files"]:
+                manifest = json.loads(archive.read("manifest.json"))
+                self.assertEqual((manifest["dataset_snapshot"], manifest["packages"], manifest["suggestion_lists"]), ("2026-01-31", 5000, 40))
+                self.assertEqual([item["path"] for item in manifest["files"]], sorted(files))
+                for item in manifest["files"]:
                     content = archive.read(item["path"])
                     self.assertEqual(item["bytes"], len(content))
                     self.assertEqual(item["sha256"], hashlib.sha256(content).hexdigest())
@@ -42,20 +46,50 @@ class BuildChecks(unittest.TestCase):
             output = Path(temp) / "result.zip"
             output.write_bytes(b"Keep this file")
             with self.assertRaises(FileExistsError):
-                write_archive(output, {}, "0.1.0", "2026-01-31")
+                write_archive(output, {}, "0.1.0", INFO)
             self.assertEqual(output.read_bytes(), b"Keep this file")
 
     def test_archive_traversal_rejected(self):
         for name in ("../escape", "/absolute", "a/../../escape", "a\\escape"):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
                 with self.assertRaises(ValueError):
-                    write_archive(Path(temp) / "result.zip", {name: b"example"}, "0.1.0", "2026-01-31")
+                    write_archive(Path(temp) / "result.zip", {name: b"example"}, "0.1.0", INFO)
 
     def test_local_links_include_license_and_anchor_targets(self):
         files = {"reference/index.html": b'<a href="record.html#notes">Read</a><a href="../LICENSE">License</a>',
-                 "reference/record.html": b'<a href="https://example.org">External</a>',
+                 "reference/record.html": b'<h2 id="notes">Notes</h2><a href="https://example.org">External</a>',
                  "LICENSE": b"Example"}
         self.assertEqual(validate_links(files), 2)
+
+    def test_link_to_a_missing_section_fails(self):
+        page = b'<h2 id="here">Here</h2><a href="#here">Here</a>'
+        self.assertEqual(validate_links({"reference/index.html": page, "reference/other.html": b'<a href="index.html#here">Here</a>'}), 2)
+        for files in ({"reference/index.html": page + b'<a href="#gone">Gone</a>'},
+                      {"reference/index.html": page, "reference/other.html": b'<a href="index.html#gone">Gone</a>'}):
+            with self.assertRaisesRegex(ValueError, "Broken local link in .*#gone"):
+                validate_links(files)
+
+    def test_search_data_opens_pages_that_exist(self):
+        def files(packages, pages):
+            data = json.dumps({"packages": packages, "pages": pages})
+            return {"reference/packages.js": f"window.adl_packages = {data};\n".encode(), "reference/guide.html": b'<h2 id="undo">Undo</h2>',
+                    "reference/bloatware/a.b.html": b"", "reference/bloatware/a.B--1.html": b""}
+        rows = [["a.b", "", "caution", "oem", "Notes"], ["a.B", "", "caution", "oem", "Notes", "a.B--1"]]
+        self.assertEqual(validate_links(files(rows, [["Undo", "guide.html#undo", ""]])), 3)
+        for packages, pages in (([["a.c", "", "caution", "oem", ""]], []), ([["a.B", "", "caution", "oem", ""]], []), ([], [["Gone", "guide.html#gone", ""]])):
+            with self.assertRaisesRegex(ValueError, "Broken local link in reference/packages.js"):
+                validate_links(files(packages, pages))
+        with self.assertRaisesRegex(ValueError, "can't be read"):
+            validate_links({"reference/packages.js": b"window.adl_packages = "})
+
+    def test_checksums_cover_every_release_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            contents = {"offline.zip": b"zip", **release_data(ROOT, "0.1.0", "2026-01-31")}
+            for name, content in contents.items():
+                (Path(temp) / name).write_bytes(content)
+            write_checksums(Path(temp))
+            lines = (Path(temp) / "SHA256SUMS.txt").read_bytes().decode().splitlines()
+            self.assertEqual(sorted(lines), sorted(f"{hashlib.sha256(content).hexdigest()}  {name}" for name, content in contents.items()))
 
     def test_broken_local_link_fails(self):
         with self.assertRaisesRegex(ValueError, "Broken local link"):

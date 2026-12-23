@@ -15,12 +15,13 @@
             "label": {
                 "description": "Bloatware package label",
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "pattern": "^[^\\r\\n]+$"
             },
             "label_source": {
                 "description": "Where the label was read: a link, or the device and version that showed it",
                 "type": "string",
-                "pattern": "^(https?://[^\\s/$.?#]\\S*|(?!.*://)\\S.*)$"
+                "pattern": "^(https?://(?=[A-Za-z0-9])(?:(?![^/=&]https?://)[^\\s<>])+|(?!.*://)\\S[^\\r\\n]*)$"
             },
             "dependencies": {
                 "description": "Packages that this bloatware depends on",
@@ -61,7 +62,7 @@
                 "type": "array",
                 "items": {
                     "type": "string",
-                    "pattern": "^https?://[^\\s/$.?#]\\S*$"
+                    "pattern": "^https?://(?=[A-Za-z0-9])(?:(?![^/=&]https?://)[^\\s<>])+$"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -90,12 +91,14 @@
                         "device": {
                             "description": "Device name with its model number when known, or the ROM name",
                             "type": "string",
-                            "minLength": 2
+                            "minLength": 2,
+                            "pattern": "^[^\\r\\n]+$"
                         },
                         "os": {
                             "description": "Android or ROM version",
                             "type": "string",
-                            "minLength": 2
+                            "minLength": 2,
+                            "pattern": "^[^\\r\\n]+$"
                         },
                         "action": {
                             "description": "What was done to the package",
@@ -127,7 +130,7 @@
                         "source": {
                             "description": "Link to the report",
                             "type": "string",
-                            "pattern": "^https?://[^\\s/$.?#]\\S*$"
+                            "pattern": "^https?://(?=[A-Za-z0-9])(?:(?![^/=&]https?://)[^\\s<>])+$"
                         }
                     },
                     "required": [
@@ -172,7 +175,7 @@
                         "source": {
                             "description": "Link to the advisory",
                             "type": "string",
-                            "pattern": "^https?://[^\\s/$.?#]\\S*$"
+                            "pattern": "^https?://(?=[A-Za-z0-9])(?:(?![^/=&]https?://)[^\\s<>])+$"
                         }
                     },
                     "required": [

@@ -2,7 +2,7 @@
 
 Use the full package ID to identify an app. Its display name may vary by language or device. This reference falls back to the ID when a label hasn't been recorded.
 
-Three pairs of recorded IDs differ only by capitalization. They're kept as separate entries. Their page filenames include a short suffix so that Windows can store both; the displayed package IDs are unchanged.
+Some recorded IDs differ only by capitalization. They're kept as separate entries. Their page filenames include a short suffix so that Windows can store both, and the package IDs you see are unchanged.
 
 ## Classifications
 
@@ -29,7 +29,7 @@ Every package page has an evidence line below the risk message.
 
 - **Device results** come from a named phone or ROM. Each one says what was done, what happened and where it was reported. It speaks for that phone and that version only.
 - **Reference links only** means the record cites something, such as a store page or an app analysis. Nobody's phone is on record.
-- **No device result and no reference link** means the notes are all there is. That's the case for {{WITHOUT_SOURCE}} of the {{PACKAGES}} records.
+- **No device result and no reference link** means the notes are all there is. That's the case for {{WITHOUT_SOURCE}} of the {{PACKAGES}} records. For {{ONLY_NAME_SOURCED}} of those, the page does say where the app's name was read, but that source doesn't back the notes.
 
 ## Undo a change
 

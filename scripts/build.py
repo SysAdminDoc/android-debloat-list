@@ -47,41 +47,72 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
             if key in ("href", "src") and value:
                 self.links.append(value)
+            elif key == "id" and value:
+                self.ids.add(value)
 
 
 def validate_links(files):
+    """Check every local link in the pages, and the section it points to when it names one."""
     checks = 0
     broken = []
+    pages = {}
     for name, content in files.items():
-        if not name.startswith("reference/") or not name.endswith(".html"):
+        if name.startswith("reference/") and name.endswith(".html"):
+            pages[name] = Links()
+            pages[name].feed(content.decode("utf-8"))
+    links = [(name, link) for name, page in pages.items() for link in page.links]
+    # lookup.js loads the search data, so no page links to it.
+    if "reference/packages.js" in files:
+        links += [("reference/packages.js", link) for link in search_links(files["reference/packages.js"])]
+    for name, link in links:
+        parsed = urlsplit(link)
+        if parsed.scheme or parsed.netloc or not (parsed.path or parsed.fragment):
             continue
-        parser = Links()
-        parser.feed(content.decode("utf-8"))
-        for link in parser.links:
-            parsed = urlsplit(link)
-            if parsed.scheme or parsed.netloc or not parsed.path:
-                continue
-            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(parsed.path)))
-            if parsed.path.endswith("/"):
-                target += "/index.html"
-            if target not in files:
-                broken.append(f"Broken local link in {name}: {link}")
-            checks += 1
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(parsed.path))) if parsed.path else name
+        if parsed.path.endswith("/"):
+            target += "/index.html"
+        if target not in files or (parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids):
+            broken.append(f"Broken local link in {name}: {link}")
+        checks += 1
     if broken:
         raise ValueError("\n".join(broken[:20]) + f"\n{len(broken)} broken local links.")
     return checks
 
 
-def write_archive(target, files, version, data_date):
+def search_data(content):
+    match = re.fullmatch(r"window\.adl_packages = (\{.*\});\n", content.decode("utf-8"))
+    if not match:
+        raise ValueError("The search data in packages.js can't be read")
+    return json.loads(match[1])
+
+
+def search_links(content):
+    """Every page the search can open, built the way lookup.js builds it."""
+    data = search_data(content)
+    return [f"bloatware/{row[5] if len(row) > 5 else row[0]}.html" for row in data["packages"]] + [page[1] for page in data["pages"]]
+
+
+def write_checksums(directory):
+    """List every file in the release folder, so one can't be left out."""
+    sums = {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in sorted(directory.iterdir())}
+    (directory / "SHA256SUMS.txt").write_text("".join(f"{value}  {name}\n" for name, value in sums.items()), encoding="utf-8", newline="\n")
+    return sums
+
+
+def write_archive(target, files, version, info):
+    data_date = info["date"]
     manifest = {
         "project": "Android Debloat List",
         "version": version,
         "dataset_snapshot": data_date,
+        "packages": info["packages"],
+        "suggestion_lists": info["suggestion_lists"],
         "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                   for name, data in sorted(files.items())],
     }
@@ -203,17 +234,18 @@ def main():
     actual = sum(name.startswith("reference/bloatware/") and name.endswith(".html") for name in files)
     if actual != expected:
         raise ValueError(f"Expected {expected} package pages, found {actual}")
+    searchable = len(search_data(files.get("reference/packages.js", b""))["packages"])
+    if searchable != expected:
+        raise ValueError(f"Expected {expected} packages in the search data, found {searchable}")
     (ROOT / "dist").mkdir()
     target = ROOT / f"dist/android-debloat-list-v{version}-offline.zip"
-    manifest = write_archive(target, files, version, info["date"])
+    manifest = write_archive(target, files, version, info)
     merged = release_data(ROOT, version, info["date"])
     if json.loads(merged[DATA_INFO_FILE])["packages"] != expected:
         raise ValueError("The merged data file is missing package records")
     for name, content in merged.items():
         (ROOT / "dist" / name).write_bytes(content)
-    sums = {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in (target, *(ROOT / "dist" / name for name in merged))}
-    digest = sums[target.name]
-    (ROOT / "dist/SHA256SUMS.txt").write_text("".join(f"{value}  {name}\n" for name, value in sums.items()), encoding="utf-8", newline="\n")
+    digest = write_checksums(ROOT / "dist")[target.name]
     print(json.dumps({"version": version, "package_pages": actual, "local_links_checked": checks,
                       "files": len(manifest["files"]), "bytes": target.stat().st_size, "sha256": digest}))
 

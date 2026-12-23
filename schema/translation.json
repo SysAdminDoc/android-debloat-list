@@ -8,7 +8,8 @@
         "name": {
             "description": "The language's own name for itself",
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]+$"
         },
         "direction": {
             "description": "Writing direction, ltr when left out",
@@ -38,7 +39,8 @@
                             "text": {
                                 "description": "The translation",
                                 "type": "string",
-                                "minLength": 1
+                                "minLength": 1,
+                                "pattern": "^[^\\r\\n]+$"
                             }
                         },
                         "required": ["english", "text"],

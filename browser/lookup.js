@@ -220,14 +220,17 @@
         readAddress();
     }
 
-    /* Reads what `pm list packages` prints with any of its options, or one package ID per line. */
+    /* Reads what `pm list packages` prints with any of its options, or plain package IDs. Line breaks can get lost on
+       the way here, so one line may hold several. With -U, the numbers after uid: are separated by commas too. */
     function readList(text, known) {
         const ids = new Set(), skipped = [];
-        for (const line of text.split(/[\r\n,;]+/).map(part => part.trim()).filter(Boolean)) {
+        const isId = word => /^[a-z]\w*(\.\w+)*$/i.test(word);
+        const lines = text.replace(/\buid:[\d,]+/gi, '').replace(/\s(?=package:)/gi, '\n').split(/[\r\n,;]+/);
+        for (const line of lines.map(part => part.trim()).filter(Boolean)) {
             const listed = /^package:/i.test(line);
-            const first = line.replace(/^package:/i, '').split(/\s+/)[0].replace(/^["']|["']$/g, '');
+            const [first, ...rest] = line.replace(/^package:\s*/i, '').split(/\s+/).map(word => word.replace(/^["']|["']$/g, ''));
             const id = first.slice(first.lastIndexOf('=') + 1);
-            if (/^[a-z]\w*(\.\w+)*$/i.test(id) && (listed || id.includes('.') || known.has(id))) ids.add(id);
+            if (isId(id) && (listed || id.includes('.') || known.has(id))) [id, ...rest.filter(word => word.includes('.') && isId(word))].forEach(found => ids.add(found));
             else skipped.push(line);
         }
         return {ids: [...ids], skipped};

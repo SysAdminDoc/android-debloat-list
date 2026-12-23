@@ -9,6 +9,13 @@ function check(bool $condition, string $name): void {
     ++$passed;
     echo "PASS: $name\n";
 }
+function delete_tree(string $path): void {
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $item) {
+        @chmod($item->getPathname(), 0777); // Git marks its objects read-only, and Windows won't delete those.
+        $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+    rmdir($path);
+}
 function rejects(callable $operation, string $name): void {
     try { $operation(); } catch (Throwable $error) { check(true, $name); return; }
     check(false, $name);
@@ -30,6 +37,48 @@ try {
     $small['all'] = validate_reference($small['categories'], $small['suggestions']);
     $smallInfo = dataset_info($small, '2026-01-31');
     check([$smallInfo['packages'], $smallInfo['missing_labels'], $smallInfo['unsafe_without_warning'], $smallInfo['empty_descriptions'], $smallInfo['empty_suggestion_lists'], $smallInfo['date']] === [1, 1, 1, 1, 1, '2026-01-31'], 'Counts follow the data');
+
+    // The date follows the data: not another file's commit, and today while an edit isn't committed.
+    $temporary = sys_get_temp_dir() . '/adl-date-' . bin2hex(random_bytes(6));
+    mkdir($temporary);
+    try {
+        if (git_output($temporary, ['--version']) === null) {
+            echo "SKIP: Data date from Git (Git isn't installed)\n";
+        } else {
+            rejects(fn() => dataset_date($temporary), 'No data date without a Git history or a DATASET_DATE file');
+            $commit = function (string $file, string $text, string $day) use ($temporary): void {
+                file_put_contents("$temporary/$file", $text);
+                putenv("GIT_AUTHOR_DATE={$day}T12:00:00Z");
+                putenv("GIT_COMMITTER_DATE={$day}T12:00:00Z");
+                foreach ([['add', $file], ['-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', '-c', "core.hooksPath=$temporary/none", 'commit', '-qm', $file]] as $arguments) {
+                    if (git_output($temporary, $arguments) === null) throw new RuntimeException("git $arguments[0] failed in $temporary");
+                }
+            };
+            git_output($temporary, ['init', '-q']);
+            $commit('oem.json', '[]', '2020-01-02');
+            $commit('README.md', 'Later', '2021-03-04');
+            check(dataset_date($temporary) === '2020-01-02', 'Data date is the day of the last data commit');
+            file_put_contents("$temporary/oem.json", '[ ]');
+            check(abs(strtotime(dataset_date($temporary)) - time()) < 2 * 86400, 'Data date is today while a data edit is uncommitted');
+        }
+        file_put_contents("$temporary/DATASET_DATE", "2019-05-06\n");
+        check(dataset_date($temporary) === '2019-05-06', 'Source archive uses its recorded data date');
+        file_put_contents("$temporary/DATASET_DATE", "soon\n");
+        rejects(fn() => dataset_date($temporary), 'Unreadable data date rejected');
+    } finally {
+        putenv('GIT_AUTHOR_DATE');
+        putenv('GIT_COMMITTER_DATE');
+        delete_tree($temporary);
+    }
+
+    // The counts and the date on the hand-written pages and the replacement index have to follow the data.
+    foreach ([[$info, number_format($info['packages'])], [$smallInfo, '1']] as [$values, $packages]) {
+        $overview = fill_page((string)file_get_contents("$root/browser/README.md"), $values, '0.1.0');
+        check(str_contains($overview, "<strong>$packages</strong><span>package records") && str_contains($overview, "last changed on **2026-01-31**. Of its $packages records, " . number_format($values['with_device_result']) . ' have'), "Overview shows the data date and $packages records");
+        check(str_contains(render_suggestion_index(['clocks' => []], $values), "has $packages package records, and its data last changed on 2026-01-31."), "Replacement index shows the data date and $packages records");
+    }
+    check(str_contains(fill_page((string)file_get_contents("$root/browser/reading-guide.md"), $info, '0.1.0'), number_format($info['without_source']) . ' of the ' . number_format($info['packages']) . ' records'), 'Reading guide counts the records without a source');
+    rejects(fn() => fill_page('{{PACKAGE_COUNT}}', $info, '0.1.0'), 'Misspelled value on a page rejected');
 
     // Packages owners asked for, with the phone each report names. None has a report of a clean removal and restart.
     $requested = [
@@ -181,10 +230,15 @@ try {
         check(count(array_filter($errors, fn($e) => str_contains($e, 'com.example.package') && str_contains($e, $expected))) > 0, $name);
     };
     $fails(['lable' => 'Typo'], 'unknown field `lable`', 'Misspelled field rejected');
-    foreach (['nhttps://example.org', "https://example.org\nhttps://example.com", 'ftp://example.org', 'example.org', ''] as $url) $fails(['web' => [$url]], '`web` 0', 'Malformed reference rejected: ' . json_encode($url));
+    foreach (['nhttps://example.org', "https://example.org\nhttps://example.com", 'ftp://example.org', 'example.org', '', 'https://example.orghttps://example.com', 'https://example.org,https://example.com', 'https://example.org/<b>', 'https://-'] as $url) $fails(['web' => [$url]], '`web` 0', 'Malformed reference rejected: ' . json_encode($url));
+    foreach (['https://web.archive.org/web/2024/https://example.org/a?b=1', 'https://example.org/?to=https://example.com&from=http://example.net'] as $url) check(reference_errors(['aosp' => [$fixture + ['web' => [$url]]]], []) === [], "Link that contains another address accepted: $url");
+    preg_match_all('~"pattern": "\^\(?(https\?://.*?)(?:\$|\|)~', file_get_contents("$root/schema/bloatware_list.json") . file_get_contents("$root/schema/suggestion_list.json"), $patterns);
+    check(count($patterns[1]) === 5 && count(array_unique($patterns[1])) === 1, 'Every link field follows the same rule');
     $fails(['web' => ['https://example.org', 'https://example.org']], 'repeated', 'Repeated reference rejected');
     $fails(['dependencies' => ['not.listed']], 'not.listed', 'Dependency on an unlisted package without a note rejected');
     check(reference_errors(['aosp' => [array_replace($fixture, ['dependencies' => ['not.listed'], 'warning' => 'Needs not.listed, which ships in the same APEX.'])]], []) === [], 'Explained unlisted dependency accepted');
+    foreach (['Needs not.listed.extra.', 'Needs also.not.listed.', 'Needs not.listed_2.'] as $note) $fails(['dependencies' => ['not.listed'], 'warning' => $note], 'not.listed in `dependencies`', "A longer ID doesn't explain a dependency: $note");
+    foreach ([['label' => "Two\nlines"], ['label' => 'Radio', 'label_source' => "Phone\r\nAndroid 16"], ['device_results' => [array_replace($result, ['device' => "Phone\n\n<b>"])]], ['device_results' => [array_replace($result, ['os' => "Android\n16"])]]] as $change) $fails($change, 'invalid value', 'Line break in a one-line field rejected: ' . json_encode($change));
     $fails(['description' => 'See https://example.org/page.'], 'https://example.org/page', 'Link that only a description has is rejected');
     check(reference_errors(['aosp' => [array_replace($fixture, ['description' => 'See https://example.org/a_(b).', 'web' => ['https://example.org/a_(b)']])]], []) === [], 'Link in both places accepted without its punctuation');
     foreach (array_keys($result) as $field) $fails(['device_results' => [array_diff_key($result, [$field => 1])]], $field === 'note' ? "doesn't say what happened" : "missing `$field`", "Device result without $field rejected");
@@ -205,9 +259,12 @@ try {
     check(!str_contains($page, 'Recorded warning'), 'Missing package warning is not fabricated');
     check(str_contains($page, '<h1>com.example.package</h1>'), 'Missing label falls back to exact ID');
     check(str_contains($page, 'Data last changed: 2026-01-31.'), 'Page footer shows the data date');
+    check(str_contains(render_package('aosp', $unsafe, $data['all'], $paths, [], '2026-01-31'), ' ' . number_format($info['packages']) . ' packages are recorded.'), 'Page footer shows the number of packages');
     check(str_contains($page, 'href="../reading-guide.html#undo-a-change"'), 'Package page links to the undo instructions');
     check(str_contains($page, 'No device result and no reference link is recorded.'), 'Page says when a record has no source');
     check(str_contains(render_package('aosp', $unsafe + ['web' => ['https://example.org']], []), 'Reference links only.'), 'Page says when a record only has links');
+    $page = render_package('aosp', $unsafe + ['label' => 'Example', 'label_source' => 'https://example.org/'], []);
+    check(str_contains($page, 'Only the name has a source.') && !str_contains($page, 'no reference link is recorded'), "Page with a source for the name doesn't say that it has no link");
     $page = render_package('aosp', $unsafe + ['device_results' => [$result]], []);
     check(str_contains($page, 'One device result is recorded below.') && str_contains($page, '<strong>Example Phone (EX-1)</strong>, Android 16. Disabled: something stopped working. The camera stopped opening.') && str_contains($page, 'Report from 2026-01-31'), 'Device result is listed with its source');
     $page = render_package('aosp', $unsafe + ['vulnerabilities' => [$flaw, $flaw + ['fixed' => 'Version 14.']]], []);
@@ -217,6 +274,12 @@ try {
     check(!str_contains($html, '<script>') && !str_contains($html, '<img ') && !str_contains($html, '<iframe>'), 'Record text cannot inject active HTML or remote images');
     check(str_contains($html, '&lt;script&gt;'), 'Escaped source text remains readable');
     check(html_lines("First\n\nSecond") === 'First<br><br>Second', 'Blank lines cannot split an HTML block during Markdown rendering');
+    // Markdown ends an HTML block at a blank line, and mdBook includes a file wherever it reads this.
+    $trap = "One\n\n<b>{{#include ../../LICENSE}}";
+    $html = render_package('aosp', array_replace($fixture, ['label' => $trap, 'label_source' => $trap, 'description' => $trap, 'warning' => $trap, 'device_results' => [array_replace($result, ['device' => $trap, 'os' => $trap, 'note' => $trap])]]), [], null, null, null,
+        array_fill_keys(ADL_TRANSLATED, ['es' => ['name' => $trap, 'direction' => 'ltr', 'text' => $trap, 'outdated' => false]]));
+    $html .= render_suggestions('clocks', [['id' => 'org.example.clock', 'label' => $trap, 'repo' => 'https://example.org/', 'reason' => $trap]]) . markdown_label($trap);
+    check(!str_contains($html, "\n\n") && !str_contains($html, '{{') && !str_contains($html, '<b>') && substr_count($html, '&#123;&#123;#include') >= 14, 'Recorded text cannot end its block or include a file');
     check(!str_contains(render_package('aosp', $fixture, []), 'Safe to delete'), 'Removal label does not promise safety');
     check(!str_contains(external_link('javascript:alert(1)', 'Reference'), 'href='), 'Executable reference URL is not linked');
     check(str_contains(external_link('https://example.org/?a=1&b=2', 'Reference'), '&amp;'), 'Reference attributes are escaped');
@@ -243,6 +306,7 @@ try {
         check(str_contains(implode("\n", translation_report($file, $all)['errors']), $message), "Translation rejected: $case");
     }
     check(!str_contains($page($arabic(['warning' => $entry('It breaks calls.', '<script>alert(1)</script>')])), '<script>'), 'Translated text cannot inject active HTML');
+    check(count($report($arabic(['label' => $entry('Radio', "Ra\ndio")], ['name' => "Two\nlines"]))['errors']) === 2, 'Line break in a translated name or language name rejected');
     $row = lookup_data(['all' => ['com.example.package' => $english], 'suggestions' => [], 'translations' => $translated], ['com.example.package' => 'com.example.package'])['packages'][0];
     check(str_contains($row[4], 'راديو'), 'Search finds a package by its translated name');
 

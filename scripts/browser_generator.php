@@ -24,12 +24,9 @@ function generate_reference(string $root): void {
     };
     $version = trim(file_get_contents("$root/VERSION"));
     if (!preg_match('/^\d+\.\d+\.\d+$/D', $version)) throw new RuntimeException('Invalid VERSION');
-    $values = ['{{VERSION}}' => $version, '{{DATA_DATE}}' => $info['date']];
-    foreach ($info as $name => $value) if (is_int($value)) $values['{{' . strtoupper($name) . '}}'] = number_format($value);
     $guide = '';
     foreach (['README.md', 'reading-guide.md', 'check-list.md'] as $page) {
-        $content = strtr(file_get_contents("$root/browser/$page"), $values);
-        if (preg_match('/\{\{\w+\}\}/', $content, $unknown)) throw new RuntimeException("Unknown value $unknown[0] in browser/$page");
+        $content = fill_page(file_get_contents("$root/browser/$page"), $info, $version);
         $write($page, $content);
         if ($page === 'reading-guide.md') $guide = $content;
     }
@@ -53,14 +50,11 @@ function generate_reference(string $root): void {
         $write("categories/$type.md", $index);
     }
     $summary .= "\n# Replacement notes\n\n- [Replacement categories](suggestions/index.md)\n";
-    $suggestionIndex = "# Replacement categories\n\nOpen-source alternatives in {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
     foreach ($data['suggestions'] as $name => $items) {
-        $title = suggestion_title($name);
-        $summary .= "  - [$title](suggestions/$name.md)\n";
-        $suggestionIndex .= "- [$title]($name.md): " . count($items) . " recorded alternatives\n";
+        $summary .= '  - [' . suggestion_title($name) . "](suggestions/$name.md)\n";
         $write("suggestions/$name.md", render_suggestions($name, $items));
     }
-    $write('suggestions/index.md', $suggestionIndex);
+    $write('suggestions/index.md', render_suggestion_index($data['suggestions'], $info));
     $summary .= "\n# About\n\n- [License and origins](license.md)\n";
     $write('license.md', "# License and origins\n\nThis is the SysAdminDoc fork of [Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list) by Muntashir Al-Islam and contributors. It incorporates UAD-NG-derived records. The fork is not automatically synchronized with upstream.\n\nCopyright (C) 2022 Muntashir Al-Islam. Licensed under AGPL-3.0-or-later. The complete license and corresponding source are included in the download.\n\n[Read the full license](../LICENSE)\n\nThe reference renderer is [mdBook](https://github.com/rust-lang/mdBook). Its bundled notices are included in THIRD-PARTY-NOTICES.txt at the download root.\n");
     $write('SUMMARY.md', $summary);

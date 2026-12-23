@@ -149,6 +149,21 @@ class BrowserChecks(unittest.TestCase):
         self.assertEqual((self.outside, self.problems), ([], []))
         self.assertEqual(page.evaluate("Object.keys(localStorage).filter(key => !key.startsWith('mdbook-'))"), [])
 
+    def test_pasted_list_with_several_packages_on_a_line(self):
+        page = self.open("check-list.html", offline=True)
+        page.fill("#adl-check-input", "\n".join([
+            "package:com.android.phone package:com.android.systemui",
+            "com.facebook.appmanager com.example.unknown",
+            "package:com.miui.securitycenter uid:1000,1001000",
+            "error: com.example.other isn't connected",
+        ]))
+        page.click("#adl-check button[type=submit]")
+        page.wait_for_selector("#adl-check-results h2")
+        self.assertEqual(page.inner_text("#adl-check-status"), "5 packages read: 4 in this list and 1 not in this list. 1 line wasn't a package ID.")
+        shown = page.eval_on_selector_all("#adl-check-results li code", "codes => codes.map(code => code.textContent)")
+        self.assertEqual(sorted(shown), ["com.android.phone", "com.android.systemui", "com.example.unknown", "com.facebook.appmanager", "com.miui.securitycenter", "error: com.example.other isn't connected"])
+        self.assertEqual((self.outside, self.problems), ([], []))
+
     def test_single_keys_do_nothing_outside_the_search_box(self):
         page = self.open("bloatware/com.android.systemui.html")
         for key in ("s", "/", "?", "S"):

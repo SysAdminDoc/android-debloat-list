@@ -14,8 +14,8 @@ Look up an Android package before you change it. This reference brings together 
 
 | Your task | Start here |
 | --- | --- |
-| Look up a package by any part of its name | Extract the [offline ZIP](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip), open `reference/index.html` and use its search button. |
-| Check every package on your phone at once | Open Check a package list in the reference and paste the output of `adb shell pm list packages`. The page works offline and sends nothing. |
+| Look up a package | Extract the [offline ZIP](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip), open `reference/index.html` and use its search button. In v0.1.0, type the start of an ID or of a word in the name. Later releases find any part of either one. |
+| Check every package on your phone at once | Releases after v0.1.0 have a page called Check a package list. Paste the output of `adb shell pm list packages` there. It works offline and sends nothing. To use it today, [build the reference yourself](docs/development.md). |
 | Use the records in another tool | Read [the JSON format](docs/schema.md). This is the ADL format, not the UAD-NG schema. Releases after v0.1.0 also have [everything in one file](docs/schema.md#one-file-for-other-tools) with a version and a checksum. |
 | Check a recorded alternative | Open the matching file in [suggestions/](suggestions) or follow Replacement notes in the browser. Some categories are empty. |
 | Correct an entry | [Report a wrong record](https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml) with your phone model and Android version. To edit the data yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). |

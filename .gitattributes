@@ -3,6 +3,8 @@
 *.php text eol=lf
 *.py text eol=lf
 *.css text eol=lf
+*.js text eol=lf
+*.hbs text eol=lf
 *.toml text eol=lf
 *.json text eol=lf
 *.sh text eol=lf
