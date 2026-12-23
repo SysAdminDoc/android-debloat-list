@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Removed an automation app record whose Play Store link never existed and whose project is no longer public. The dataset now has 5,480 package records.
+- Removed an automation app record whose Play Store link never existed and whose project is no longer public.
 - Raised six packages to `unsafe` after owners reported boot loops or phones they could no longer unlock. Each one now says what failed, on which device, and links to the report.
 - Moved eleven packages from `delete` to `caution`. Removing them broke Quick Settings, the SIM card manager, battery protection, Mobile networks or other parts of Settings on the phones named in each warning.
 - Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
@@ -19,6 +19,9 @@
 - Added warnings from UAD-NG's newer notes. The most serious: removing `com.google.android.networkstack.tethering` on HyperOS 2.0 can lock you out of Developer options and USB debugging, and removing `miui.systemui.plugin` broke the status bar on a Redmi Note 11.
 - Corrected the descriptions of the Mobile FeliCa apps, Pico TTS, ANGLE and the key provisioning service, which called them unknown or useless.
 - Added `scripts/compare_uad.py`, which lists what UAD-NG changed since the last review and never edits package files. It replaces the old import script, which skipped every package already listed here.
+- Added published vulnerabilities to 18 packages: the CVE number, what an attacker can do, the affected versions, the fix if there is one, and the advisory. On some Infinix phones, `com.transsion.agingfunction` lets any app factory-reset the phone.
+- Added 45 packages that only UAD-NG listed, with its list as their source. `com.android.permissioncontroller` and two Omnipod insulin pump apps are `unsafe`.
+- Removed 41 apps that people install themselves, such as Magisk, AdAway, NewPipe and Bitwarden. No phone maker or carrier is known to ship them, and a tool that removes everything marked `delete` would have taken them out. Brave and X stay because HTC and Huawei shipped them. The dataset now has 5,484 package records.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

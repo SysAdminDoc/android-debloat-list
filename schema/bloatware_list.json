@@ -138,6 +138,49 @@
                 "minItems": 1,
                 "uniqueItems": true
             },
+            "vulnerabilities": {
+                "description": "Published vulnerabilities that name this package. Take every value from the advisory",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "description": "CVE number",
+                            "type": "string",
+                            "pattern": "^CVE-\\d{4}-\\d{4,}$"
+                        },
+                        "effect": {
+                            "description": "What an attacker can do",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "affected": {
+                            "description": "Affected versions or phones",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "fixed": {
+                            "description": "Version or patch level with the fix. Leave it out if none is named",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "source": {
+                            "description": "Link to the advisory",
+                            "type": "string",
+                            "pattern": "^https?://[^\\s/$.?#]\\S*$"
+                        }
+                    },
+                    "required": [
+                        "id",
+                        "effect",
+                        "affected",
+                        "source"
+                    ],
+                    "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+            },
             "suggestions": {
                 "description": "Suggestion ID for listing alternatives to this bloatware",
                 "type": "string",

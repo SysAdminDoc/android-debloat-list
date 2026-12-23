@@ -30,27 +30,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Acceptance: WHEN a reader searches each of those five terms offline, the system SHALL show the matching package in the first five results, and an exact ID SHALL still rank first.
   Complexity: S
 
-- [ ] P1 — Record published vulnerabilities on 17 listed packages
-  Why: A reader deciding about `com.transsion.agingfunction` should know that any app can use it to factory-reset the phone.
-  Evidence: https://cert.pl/en/posts/2024/12/CVE-2024-10576/, https://cert.pl/en/posts/2024/12/CVE-2024-12993/ and https://github.com/CVEProject/cvelistV5 (CVE-2023-38290, 38294, 38295, 38297; CVE-2024-3701, 4988, 5163, 7697, 10018, 11206, 12603; CVE-2025-0590, 1298, 1532, 3698, 4737, 67264; CVE-2026-5804, 89226); issues 19 to 25 and 35.
-  Touches: misc.json, oem.json, schema/bloatware_list.json if a field is added
-  Acceptance: WHEN one of these packages is read, the system SHALL show the CVE number, the affected versions, the fix if one was published, and the advisory link. It SHALL NOT say that removal fixes the flaw unless the advisory does.
-  Complexity: M
-
-- [ ] P1 — Stop listing apps that people install on purpose
-  Why: Magisk, AdAway and NewPipe are `delete`, so a tool that removes every `delete` match can take out a root manager. Four of the 43 are also this list's own suggestions.
-  Evidence: 43 records left from commit c10f024 in `misc.json`, 22 of them `delete`; none is among the 4,902 preinstalled packages at https://sysapps.bayton.org/
-  Touches: misc.json, scripts/test.php, CONTRIBUTING.md
-  Acceptance: WHEN the review ends, each of the 43 records SHALL either cite a device or carrier that ships it preinstalled or be removed, and CONTRIBUTING.md states that rule for new entries.
-  Complexity: S
-
-- [ ] P1 — Add the 45 packages that only UAD-NG lists
-  Why: They include `com.android.permissioncontroller` and two insulin pump apps, and a missing record tells a reader nothing.
-  Evidence: UAD-NG `uad_lists.json` as of 2026-11-05; issue 87 asks for one of them (`com.xiaomi.aiservice`).
-  Touches: aosp.json, carrier.json, google.json, misc.json, oem.json, scripts/test.php
-  Acceptance: WHEN any of the 45 IDs is searched, the system SHALL show a record with its source. `com.android.permissioncontroller`, `com.insulet.myblue.pdm` and `com.insulet.myblue.pdmsystem` SHALL be `unsafe`.
-  Complexity: M
-
 ### P2
 
 - [ ] P2 — Show the removal level in search results and let readers filter by it

@@ -6,6 +6,8 @@ Read the [data format](docs/schema.md) before editing. Minor wording fixes still
 
 ## Add or correct a package
 
+List only packages that a phone maker, carrier or ROM installs. An app that people choose and install themselves doesn't belong here, because tools can remove everything marked `delete`. If a popular app is preinstalled somewhere, name that phone, maker or carrier and link the source.
+
 Use the exact package ID. Include the device model and ROM version, the package's observed purpose, and sources that support the proposed change. Keep personal identifiers and private account data out of reports.
 
 Choose the existing category that fits: `aosp.json`, `carrier.json`, `google.json`, `misc.json` or `oem.json`. Keep new entries in ID order and don't duplicate an ID across files. Some older imports aren't sorted; don't reorder unrelated records.

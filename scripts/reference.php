@@ -108,6 +108,8 @@ function reference_errors(array $categories, array $suggestions): array {
             if ($found = schema_errors($item, record_schema('suggestion_list'), $label)) { array_push($errors, ...$found); continue; }
             if (isset($seen[$item['id']])) $errors[] = "$label is listed twice";
             $seen[$item['id']] = true;
+            $removal = $all[$item['id']]['removal'] ?? '';
+            if (in_array($removal, ['delete', 'replace'], true)) $errors[] = "{$item['id']} is suggested in suggestions/$name.json but also listed as `$removal`";
         }
     }
     return $errors;
@@ -226,6 +228,15 @@ function render_device_results(array $results): string {
     return $content . "</ul>\n";
 }
 
+function render_vulnerabilities(array $vulnerabilities): string {
+    $content = "<h2>Published vulnerabilities</h2>\n<ul>\n";
+    foreach ($vulnerabilities as $entry) {
+        $content .= '<li>' . external_link('https://www.cve.org/CVERecord?id=' . $entry['id'], $entry['id']) . ': ' . html_lines($entry['effect']) . '<br>Affected: ' . html_lines($entry['affected']);
+        $content .= '<br>Fixed: ' . (isset($entry['fixed']) ? html_lines($entry['fixed']) : 'no fixed version is named.') . ' ' . external_link($entry['source'], 'Advisory') . "</li>\n";
+    }
+    return $content . "</ul>\n<p>Install system and app updates first. Removing the app isn't a fix unless the advisory says so.</p>\n";
+}
+
 function render_package(string $type, array $item, array $all, ?array $paths = null, ?array $relations = null, ?string $date = null): string {
     $paths ??= package_paths($all);
     $relations ??= package_relations($all + [$item['id'] => $item]);
@@ -250,6 +261,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     $content .= render_evidence($item);
     if (trim($item['warning'] ?? '') !== '') $content .= '<h2>Recorded warning</h2><div class="package-description">' . html_lines($item['warning']) . "</div>\n";
     if (!empty($item['device_results'])) $content .= render_device_results($item['device_results']);
+    if (!empty($item['vulnerabilities'])) $content .= render_vulnerabilities($item['vulnerabilities']);
     $content .= '<h2>Recorded notes</h2><div class="package-description">' . html_lines($description) . "</div>\n";
     foreach (['dependencies' => 'Depends on', 'required_by' => 'Required by'] as $field => $heading) {
         if (empty($relations[$field][$item['id']])) continue;

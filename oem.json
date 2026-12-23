@@ -753,6 +753,14 @@
         "removal": "delete"
     },
     {
+        "id": "cn.wps.moffice.lite.abroad.transsion",
+        "description": "Document viewer by WPS Office for TECNO, Infinix and itel phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "cn.wps.moffice.lite.meizu",
         "description": "WPS Office\nChinese WPS Office",
         "removal": "delete"
@@ -3264,6 +3272,37 @@
         "removal": "delete"
     },
     {
+        "id": "com.blackview.apkupgrade",
+        "label": "System Message",
+        "description": "Sends promotional notifications on Blackview phones.",
+        "web": [
+            "https://www.reddit.com/r/blackview/comments/1mo441x/get_rid_of_system_notification_that_contains_ads/",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Disable it instead of uninstalling it. UAD-NG warns that uninstalling may break the App info page in Settings."
+    },
+    {
+        "id": "com.blackview.helper",
+        "label": "DKHelper",
+        "description": "Helper app on Blackview phones. UAD-NG does not say what it does.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Disable it instead of uninstalling it. UAD-NG warns that uninstalling may break the App info page in Settings."
+    },
+    {
+        "id": "com.blackview.systemmanager",
+        "label": "System Manager",
+        "description": "Stops background apps on Blackview phones. UAD-NG says disabling it reduces scroll stuttering, and that it may use the internet and install apps by default.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Disable it instead of uninstalling it. UAD-NG warns that uninstalling may break the App info page in Settings."
+    },
+    {
         "id": "com.bluetooth.aptxmode",
         "description": "Hidden aptX ALS Audio Bluetooth sample improvement from Qualcomm. Useless 96kHz sample.",
         "removal": "delete"
@@ -4387,7 +4426,18 @@
     {
         "id": "com.evenwell.fqc",
         "description": "FQC is a secret test menu. It lets you test the hardware (touch screen, speakers, SD card, SIM card, camera...)\nYou need to type *#*#372733#*#* in the Nokia dialer\n",
-        "removal": "delete"
+        "web": [
+            "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2023-38290",
+                "effect": "Any installed app can run commands with system rights. That lets it grant itself permissions, install apps, record the screen or wipe the phone.",
+                "affected": "Versions 9.0208.01, 9.0209.13 and 9.0212.03, on some BLU View 2 and Sharp Rouvo V builds.",
+                "source": "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+            }
+        ]
     },
     {
         "id": "com.evenwell.hdrservice",
@@ -4711,7 +4761,18 @@
     {
         "id": "com.factory.mmigroup",
         "description": "Hidden super-menu accessible by dialing *#*#64633#*#*\nThis menu lists all the others hidden test/debug apps.\n",
-        "removal": "delete"
+        "web": [
+            "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2023-38297",
+                "effect": "Any installed app can use its hidden test functions. Depending on the phone, these include a factory reset, reading the IMEI, turning the phone off and switching radios.",
+                "affected": "Version 2.1, on some builds of the Samsung Galaxy A03s, Realme C25Y, Lenovo Tab M8 HD, T-Mobile Revvl 6 Pro 5G, T-Mobile Revvl V+ 5G and Boost Mobile Celero 5G.",
+                "source": "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+            }
+        ]
     },
     {
         "id": "com.fairphone.activator",
@@ -4881,6 +4942,24 @@
     {
         "id": "com.gameloft.android.ANMP.GloftA9HM",
         "description": "Asphalt 9: Legends",
+        "removal": "delete"
+    },
+    {
+        "id": "com.gameloft.android.GloftLCEF",
+        "label": "Little Big City",
+        "description": "Game by Gameloft, installed by some phone makers.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "com.gameloft.android.GloftWZMR",
+        "label": "Wonder Zoo",
+        "description": "Game by Gameloft, installed by some phone makers.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "delete"
     },
     {
@@ -5938,6 +6017,15 @@
         "removal": "replace"
     },
     {
+        "id": "com.huawei.aml",
+        "label": "Huawei AML",
+        "description": "Hidden Huawei app with phone, location and SMS permissions.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.huawei.android.FMRadio",
         "description": "FM-Radio\nHuawei's stock radio player. Remove if FM isn't relevant for you.",
         "removal": "replace"
@@ -6808,6 +6896,16 @@
         "removal": "delete"
     },
     {
+        "id": "com.huawei.localBackup",
+        "label": "Backup",
+        "description": "Hidden Huawei backup app that can read storage, location, contacts, SMS, call logs and the calendar. It can also be uninstalled from Settings.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "You can no longer make or restore backups with it."
+    },
+    {
         "id": "com.huawei.localbackup",
         "description": "Huawei Backup\nhas a lot permissions and can backup your data",
         "removal": "delete"
@@ -7379,6 +7477,28 @@
         "id": "com.infinix.xshare",
         "description": "XShare\nIts app for Transfer & Share files, also has ads.",
         "removal": "delete"
+    },
+    {
+        "id": "com.insulet.myblue.pdm",
+        "label": "Omnipod",
+        "description": "Controls Omnipod insulin pumps. It comes installed on the Omnipod DASH and Omnipod 5 controllers.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "unsafe",
+        "warning": "Never remove this if you use an Omnipod. Without it you cannot control your insulin pump."
+    },
+    {
+        "id": "com.insulet.myblue.pdmsystem",
+        "description": "Works with `com.insulet.myblue.pdm` to control pods on the Omnipod DASH controller. It does not seem to be present on Omnipod 5.",
+        "required_by": [
+            "com.insulet.myblue.pdm"
+        ],
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "unsafe",
+        "warning": "Never remove this if you use an Omnipod. Without it you cannot control your insulin pump."
     },
     {
         "id": "com.iqoo.aftersale.engineermode",
@@ -10914,7 +11034,19 @@
     {
         "id": "com.motorola.motocit",
         "description": "CQATest\nCQA = Custom Quality Assurance\nHidden menu (accessible by typing *#*#2486#*#* in the Moto Dialer) which lets you run hardware tests.\n",
-        "removal": "delete"
+        "web": [
+            "https://en-us.support.motorola.com/app/answers/detail/a_id/192534"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2026-5804",
+                "effect": "An installed app can get past permission checks and reach protected settings.",
+                "affected": "Motorola phones with a security patch level before April 5, 2026.",
+                "fixed": "Security patch level April 5, 2026 or later.",
+                "source": "https://en-us.support.motorola.com/app/answers/detail/a_id/192534"
+            }
+        ]
     },
     {
         "id": "com.motorola.motodisplay",
@@ -11266,6 +11398,14 @@
         "description": "Entertainment hub and life-services application.\nLets you access videos, music and gaming and gives quick access to services such as cabs, movies, recharge, bill payment, food ordering, travel, hyper local deals and Samsung Care, among others.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.mygalaxy"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "com.nbbsw.compatiblemark",
+        "description": "Purpose unknown. It tries to reach a server that no longer exists. UAD-NG reports no problems after removing it.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "delete"
     },
@@ -12894,6 +13034,15 @@
         "removal": "delete"
     },
     {
+        "id": "com.oplus.phonemanager",
+        "label": "Phone Manager",
+        "description": "Scans installed apps for malware and offers cleanup tools on OnePlus, Oppo and Realme phones. Runs in the background.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.oplus.phonenoareainquire",
         "description": "Number Origin\nNot yet uninstalled but is related to phone calling function, need to check deeply...",
         "removal": "caution"
@@ -13618,6 +13767,15 @@
         "id": "com.samsung.android.A10s.d01.wallpapermulti",
         "description": "App with wallpapers to Samsung A10s.",
         "removal": "replace"
+    },
+    {
+        "id": "com.samsung.android.A21.d01.wallpapermulti",
+        "description": "Dynamic lock screen wallpaper for the Samsung Galaxy A21.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "The dynamic lock screen wallpaper stops working."
     },
     {
         "id": "com.samsung.android.ConnectivityOverlay",
@@ -14889,6 +15047,15 @@
         "removal": "delete"
     },
     {
+        "id": "com.samsung.android.mcf.autohotspot",
+        "description": "Appears to manage automatic connections for Samsung's Auto Hotspot.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Auto Hotspot between your Samsung devices may stop working."
+    },
+    {
         "id": "com.samsung.android.mcfds",
         "label": "Continuity Service",
         "description": "Chat with other peoples. This app is available on Galaxy Store.",
@@ -14954,6 +15121,15 @@
         "id": "com.samsung.android.mediacontroller",
         "description": "Ability to controls phone's audio from your watch.",
         "removal": "replace"
+    },
+    {
+        "id": "com.samsung.android.messageguardsync",
+        "description": "Updates the policies of Samsung Message Guard, which checks incoming images for hidden attacks.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Message Guard no longer gets updated policies."
     },
     {
         "id": "com.samsung.android.messaging",
@@ -16959,6 +17135,15 @@
         "removal": "replace"
     },
     {
+        "id": "com.sec.android.app.camera.sticker",
+        "label": "DECO PIC",
+        "description": "Adds stickers, masks, frames and GIFs to photos and videos in the Samsung camera.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.sec.android.app.camerasaver",
         "description": "Weird app that has BootCameraService. Probably you can't uninstall it.\nIn the code found things: createCameraPreviewSession, generateTextureIds, openCamera, setUpCameraOutputs.",
         "removal": "caution"
@@ -18183,6 +18368,15 @@
         "removal": "delete"
     },
     {
+        "id": "com.softwinner.dragonatt",
+        "label": "DragonAtt",
+        "description": "App on devices with Allwinner chips. UAD-NG does not say what it does.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.softwinner.explore",
         "description": "File Manager of SoftWinner\nCan be disabled via system settings.",
         "removal": "delete"
@@ -18884,7 +19078,18 @@
     {
         "id": "com.sprd.engineermode",
         "description": "Testing Hardware Components",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Skorpion96/unisoc-su/blob/main/CVE-2025-67264.md"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2025-67264",
+                "effect": "Someone with access to the phone through ADB can run commands with higher rights. An earlier fix for CVE-2025-31710 was incomplete.",
+                "affected": "Doogee Note59, Note59 Pro and Note59 Pro+.",
+                "source": "https://github.com/Skorpion96/unisoc-su/blob/main/CVE-2025-67264.md"
+            }
+        ]
     },
     {
         "id": "com.sprd.firewall",
@@ -19248,7 +19453,18 @@
     {
         "id": "com.tcl.screenrecorder",
         "description": "",
-        "removal": "caution"
+        "web": [
+            "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+        ],
+        "removal": "caution",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2023-38295",
+                "effect": "Any installed app can read and write files with system rights, because the permission meant to stop it was never defined.",
+                "affected": "Versions v5.2120.02.12008.1.T and v5.2120.02.12008.2.T, on the TCL 30Z.",
+                "source": "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+            }
+        ]
     },
     {
         "id": "com.tcl.screenrecorder.a_overlay",
@@ -19263,7 +19479,18 @@
     {
         "id": "com.tcl.sos",
         "description": "",
-        "removal": "caution"
+        "web": [
+            "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+        ],
+        "removal": "caution",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2023-38295",
+                "effect": "Any installed app can read and write files with system rights, because the permission meant to stop it was never defined.",
+                "affected": "Version v3.2014.12.1012.B, on the TCL 10L.",
+                "source": "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+            }
+        ]
     },
     {
         "id": "com.tcl.tclswitch.a_overlay",
@@ -19778,9 +20005,18 @@
         "label": "AgingFunction",
         "description": "Another test mode, aging setting. secret code 2828, 2829, 2830.",
         "web": [
-            "https://beta.pithus.org/report/02b71ec4be036fe87b5504b4f752a7c7cb45848b5d666c4307e59df754e164c9"
+            "https://beta.pithus.org/report/02b71ec4be036fe87b5504b4f752a7c7cb45848b5d666c4307e59df754e164c9",
+            "https://cert.pl/en/posts/2024/12/CVE-2024-10576/"
         ],
-        "removal": "delete"
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-10576",
+                "effect": "Any installed app can reset the phone to factory settings without asking for a permission.",
+                "affected": "Version 13. CERT Polska expects every Infinix phone to be affected. The maker never answered.",
+                "source": "https://cert.pl/en/posts/2024/12/CVE-2024-10576/"
+            }
+        ]
     },
     {
         "id": "com.transsion.aisettings",
@@ -19790,7 +20026,26 @@
     {
         "id": "com.transsion.aivoiceassistant",
         "description": "Very shady voice assistant called 'Folax' that comes preinstalled in Infinix phones, and is also packed with ads in the main ui. It needs every permission, and access to everything on your phone to run. It uses OpenAI as its backend.\nIt constantly runs in the background after boot, and periodically phones home.\nYou don't want this on your phone.\nThis can be safely removed without issues.",
-        "removal": "delete"
+        "web": [
+            "https://security.tecno.com/SRC/blogdetail/323?lang=en_US",
+            "https://security.tecno.com/SRC/blogdetail/422?lang=en_US"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-10018",
+                "effect": "Another app can open parts of this app that are meant to be private.",
+                "affected": "Versions from 3.3 up to, but not including, 3.6.",
+                "fixed": "Version 3.6, going by the affected range.",
+                "source": "https://security.tecno.com/SRC/blogdetail/323?lang=en_US"
+            },
+            {
+                "id": "CVE-2025-4737",
+                "effect": "Weak encryption can expose sensitive information.",
+                "affected": "Versions 4.1.1.014 through 4.3.0.x.",
+                "source": "https://security.tecno.com/SRC/blogdetail/422?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.aiwallpaper",
@@ -19806,8 +20061,20 @@
         "id": "com.transsion.applock",
         "label": "AppLock",
         "description": "Provides the only way to hide files and lock apps when using Transsion launchers (which the Transsion devices require for certain functionality like multiapps not working with other launchers). These are the only apps that hide files and lock apps with them.",
+        "web": [
+            "https://security.tecno.com/SRC/blogdetail/356?lang=en_US"
+        ],
         "removal": "caution",
-        "warning": "Removal breaks the Recents feature."
+        "warning": "Removal breaks the Recents feature.",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-12603",
+                "effect": "The app lock password can be bypassed.",
+                "affected": "Versions from 1.1.2.269 up to, but not including, 1.1.2.292.",
+                "fixed": "Version 1.1.2.292, going by the affected range.",
+                "source": "https://security.tecno.com/SRC/blogdetail/356?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.audioshare",
@@ -19818,6 +20085,24 @@
         "removal": "delete"
     },
     {
+        "id": "com.transsion.audiosmartconnect",
+        "description": "AudioLink component on TECNO, Infinix and itel phones. It does not seem to be tied to earbuds.",
+        "web": [
+            "https://security.tecno.com/SRC/securityUpdates",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "Tested disabled only, according to UAD-NG. Disable it rather than uninstalling it.",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2025-9056",
+                "effect": "An installed app can overwrite system files.",
+                "affected": "Version 1.3.0.87.",
+                "source": "https://security.tecno.com/SRC/securityUpdates"
+            }
+        ]
+    },
+    {
         "id": "com.transsion.auto",
         "description": "Driving Mode\nDriving Mode app.",
         "removal": "delete"
@@ -19825,7 +20110,18 @@
     {
         "id": "com.transsion.autotest.factory",
         "description": "Factory. Testing Hardware Things.",
-        "removal": "delete"
+        "web": [
+            "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2023-38294",
+                "effect": "Any installed app can run commands with system rights. That lets it grant itself permissions, install apps, record the screen or wipe the phone.",
+                "affected": "Version 1.8.0(220310_1027), on Itel Vision 3 Turbo builds from June 2022 to January 2023.",
+                "source": "https://media.defcon.org/DEF%20CON%2031/DEF%20CON%2031%20presentations/Ryan%20Johnson%20Mohamed%20Elsabagh%20Angelos%20Stavrou%20-%20Still%20Vulnerable%20Out%20of%20the%20Box%20Revisiting%20the%20Security%20of%20Prepaid%20Android%20Carrier%20Devices.pdf"
+            }
+        ]
     },
     {
         "id": "com.transsion.avatar",
@@ -19877,9 +20173,46 @@
         "description": "Carlcare (https://play.google.com/store/apps/details?id=com.transsion.carlcare)\nAfter-sales Service app. Lets you check spare parts price,warranty,repair status and nearest service center. Full of trackers. Talks with Facebook (https://reports.exodus-privacy.eu.org/fr/reports/com.transsion.carlcare/latest/)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.transsion.carlcare",
-            "https://reports.exodus-privacy.eu.org/fr/reports/com.transsion.carlcare/latest/"
+            "https://reports.exodus-privacy.eu.org/fr/reports/com.transsion.carlcare/latest/",
+            "https://security.tecno.com/SRC/blogdetail/267?lang=en_US",
+            "https://security.tecno.com/SRC/blogdetail/294?lang=en_US",
+            "https://security.tecno.com/SRC/blogdetail/381?lang=en_US",
+            "https://security.tecno.com/SRC/blogdetail/383?lang=en_US",
+            "https://security.tecno.com/SRC/blogdetail/410?lang=en_US"
         ],
-        "removal": "delete"
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-5163",
+                "effect": "User passwords and accounts are at risk.",
+                "affected": "Version 5.8.1.4.",
+                "source": "https://security.tecno.com/SRC/blogdetail/267?lang=en_US"
+            },
+            {
+                "id": "CVE-2024-7697",
+                "effect": "User information can be exposed.",
+                "affected": "Version 5.9.5.",
+                "source": "https://security.tecno.com/SRC/blogdetail/294?lang=en_US"
+            },
+            {
+                "id": "CVE-2025-0590",
+                "effect": "Information can be exposed.",
+                "affected": "Version 6.2.8.1.",
+                "source": "https://security.tecno.com/SRC/blogdetail/381?lang=en_US"
+            },
+            {
+                "id": "CVE-2025-1298",
+                "effect": "An attacker may be able to take over an account.",
+                "affected": "Version 6.2.8.1.",
+                "source": "https://security.tecno.com/SRC/blogdetail/383?lang=en_US"
+            },
+            {
+                "id": "CVE-2025-3698",
+                "effect": "Information can be exposed.",
+                "affected": "Version 6.2.7.",
+                "source": "https://security.tecno.com/SRC/blogdetail/410?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.childmode",
@@ -19938,6 +20271,16 @@
         "id": "com.transsion.dualapp",
         "description": "Dual App\nNeeded for Dual Apps.",
         "removal": "delete"
+    },
+    {
+        "id": "com.transsion.dynamicbar",
+        "label": "Dynamic Bar",
+        "description": "Shows ongoing activity around the front camera on TECNO, Infinix and itel phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "The Dynamic Bar stops working."
     },
     {
         "id": "com.transsion.faceid",
@@ -20005,6 +20348,15 @@
         "removal": "delete"
     },
     {
+        "id": "com.transsion.inearmonitor",
+        "description": "In-ear monitoring, which lets you hear your own voice in your headphones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "In-ear monitoring stops working."
+    },
+    {
         "id": "com.transsion.infinix.xclub",
         "description": "Pre-installed social network app:\nhttps://www.infinix.club/",
         "web": [
@@ -20013,9 +20365,28 @@
         "removal": "delete"
     },
     {
+        "id": "com.transsion.iotcard",
+        "description": "Finds smart home devices and controls them from the phone.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Tested disabled only, according to UAD-NG. The smart device option disappears from Quick Settings."
+    },
+    {
         "id": "com.transsion.iotservice",
         "description": "WelinkService\nPC Connect unneccessary things",
         "removal": "delete"
+    },
+    {
+        "id": "com.transsion.irremote",
+        "label": "IR Remote",
+        "description": "Infrared remote control app based on Welife.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "You need another remote app to use the infrared blaster."
     },
     {
         "id": "com.transsion.itel.manual",
@@ -20025,7 +20396,18 @@
     {
         "id": "com.transsion.kolun.aiservice",
         "description": "it's for testing things and debugging.",
-        "removal": "delete"
+        "web": [
+            "https://security.tecno.com/SRC/blogdetail/236?lang=en_US"
+        ],
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-3701",
+                "effect": "It does not check who is calling it, so an attacker can affect system services.",
+                "affected": "Version 13.0.0.",
+                "source": "https://security.tecno.com/SRC/blogdetail/236?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.kolun.assistant",
@@ -20039,6 +20421,15 @@
         "id": "com.transsion.letswitch",
         "description": "Mobile Cloner\nit's probably useful when you switch to other phone to move your apps.",
         "removal": "delete"
+    },
+    {
+        "id": "com.transsion.livewallpaper.custompictorial",
+        "description": "Service behind custom wallpapers on TECNO, Infinix and itel phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "You can no longer edit the lock screen and home screen."
     },
     {
         "id": "com.transsion.livewallpaper.volcano",
@@ -20156,9 +20547,19 @@
         "id": "com.transsion.phoenix",
         "description": "Phoenix Browser",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.transsion.phoenix&hl=en"
+            "https://play.google.com/store/apps/details?id=com.transsion.phoenix&hl=en",
+            "https://security.tecno.com/SRC/blogdetail/340?lang=en_US"
         ],
-        "removal": "delete"
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-11206",
+                "effect": "Unauthorized access can expose user information.",
+                "affected": "Versions from 14.1.2.4700 up to, but not including, 15.6.0.5020.",
+                "fixed": "Version 15.6.0.5020, going by the affected range.",
+                "source": "https://security.tecno.com/SRC/blogdetail/340?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.phonemanager",
@@ -20195,6 +20596,15 @@
         "id": "com.transsion.repaircard",
         "description": "E-warranty Card\nFor Chinese users-only.",
         "removal": "delete"
+    },
+    {
+        "id": "com.transsion.resolver",
+        "description": "Replaces Android's share window (com.android.intentresolver) and can remove hidden data from images you share.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Tested disabled only, according to UAD-NG. Sharing may lose the image privacy options."
     },
     {
         "id": "com.transsion.scanningrecharger",
@@ -20301,6 +20711,16 @@
         "removal": "delete"
     },
     {
+        "id": "com.transsion.tranradionet",
+        "label": "Synergy Nexus",
+        "description": "Default caller ID and spam filter on TECNO, Infinix and itel phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Caller ID and spam filtering stop working."
+    },
+    {
         "id": "com.transsion.uxdetector",
         "description": "AI things to trancare",
         "removal": "delete"
@@ -20309,9 +20729,18 @@
         "id": "com.transsion.videocallenhancer",
         "description": "Applies beauty effect in WhatsApp video calls. Lots of permissions. Talks to Google ads service.\nPithus analysis: https://beta.pithus.org/report/47bebb911e9b5b9202030ce599805ebe3e47eb45054264f49cf85971e232bbce",
         "web": [
-            "https://beta.pithus.org/report/47bebb911e9b5b9202030ce599805ebe3e47eb45054264f49cf85971e232bbce"
+            "https://beta.pithus.org/report/47bebb911e9b5b9202030ce599805ebe3e47eb45054264f49cf85971e232bbce",
+            "https://security.tecno.com/SRC/blogdetail/250?lang=en_US"
         ],
-        "removal": "delete"
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2024-4988",
+                "effect": "Private files can be exposed.",
+                "affected": "Version 1.1.9.973.",
+                "source": "https://security.tecno.com/SRC/blogdetail/250?lang=en_US"
+            }
+        ]
     },
     {
         "id": "com.transsion.vishaplayerhd",
@@ -20726,9 +21155,19 @@
         "description": "Quick App\nProvides Quick App support. Quick Apps are Javascript+CSS apps that don't need any installation. This technology has its uses but I'm personally not a huge fan on having to rely on a JS engine to run an application\nThis system app has a lot of permissions (including SEND_SMS, CAMERA, READ_EXTERNAL_STORAGE, RECORD_AUDIO... why?)\nMore information: https://www.xda-developers.com/huawei-quick-apps-alternative-google-instant-apps/\n OW2 Quick App whitepaper: https://quick-app-initiative.ow2.io/docs/Quick_App_White_Paper.pdf",
         "web": [
             "https://www.xda-developers.com/huawei-quick-apps-alternative-google-instant-apps/",
-            "https://quick-app-initiative.ow2.io/docs/Quick_App_White_Paper.pdf"
+            "https://quick-app-initiative.ow2.io/docs/Quick_App_White_Paper.pdf",
+            "https://www.vivo.com/en/support/security-advisory-detail?id=33"
         ],
-        "removal": "replace"
+        "removal": "replace",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2026-89226",
+                "effect": "A malicious app can carry out actions it is not allowed to.",
+                "affected": "Versions below 1.20.6.750.",
+                "fixed": "Version 1.20.6.750, through an update of the Quick App service.",
+                "source": "https://www.vivo.com/en/support/security-advisory-detail?id=33"
+            }
+        ]
     },
     {
         "id": "com.vivo.imanager",
@@ -21265,6 +21704,27 @@
         "id": "com.xiaomi.aireco",
         "description": "XiaoaiRecommendation\nThis app does nothing, totally random frameworks unused.",
         "removal": "delete"
+    },
+    {
+        "id": "com.xiaomi.aiservice",
+        "label": "AI Service",
+        "description": "Runs AI models on the phone for features such as text recognition, translation, subtitles and the XiaoAI assistant. UAD-NG found that it sends usage data and device identifiers to Xiaomi.",
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/87",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "AI features on HyperOS probably stop working, including the call assistant and subtitles.",
+        "device_results": [
+            {
+                "device": "POCO X7",
+                "os": "HyperOS 3.0.301.0.WOORUXM",
+                "action": "uninstalled",
+                "outcome": "works",
+                "date": "2026-06-03",
+                "source": "https://github.com/MuntashirAkon/android-debloat-list/issues/87"
+            }
+        ]
     },
     {
         "id": "com.xiaomi.android.tvsetup.partnercustomizer",
@@ -22432,6 +22892,16 @@
         "label": "IfaaManagerService",
         "description": "IFAA = (China’s) Internet Finance Authentication Alliance\nProvides biometric authentication for Alipay. Probably safe to disable if you don't use it.",
         "removal": "delete"
+    },
+    {
+        "id": "org.lineageos.backgrounds",
+        "label": "LineageOS backgrounds",
+        "description": "Wallpapers that come with LineageOS.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "Pick a different wallpaper first."
     },
     {
         "id": "org.mipay.android.manager",
@@ -25029,9 +25499,19 @@
         "id": "com.hihonor.phoneservice",
         "description": "My Honor.",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.hihonor.phoneservice&hl=fr"
+            "https://play.google.com/store/apps/details?id=com.hihonor.phoneservice&hl=fr",
+            "https://www.honor.com/global/security/cve-2025-1532/"
         ],
-        "removal": "delete"
+        "removal": "delete",
+        "vulnerabilities": [
+            {
+                "id": "CVE-2025-1532",
+                "effect": "Injected code can affect the confidentiality and integrity of the service.",
+                "affected": "Versions from 11.0.0.271 up to, but not including, 11.0.0.276.",
+                "fixed": "Version 11.0.0.276.",
+                "source": "https://www.honor.com/global/security/cve-2025-1532/"
+            }
+        ]
     },
     {
         "id": "com.hihonor.notepad",

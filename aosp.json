@@ -914,6 +914,16 @@
         "removal": "delete"
     },
     {
+        "id": "com.android.onetimeinitializer",
+        "label": "One Time Init",
+        "description": "Runs once after first setup or a system update and does nothing afterwards.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "Disable it instead of uninstalling it, as UAD-NG advises."
+    },
+    {
         "id": "com.android.ons",
         "label": "com.android.ons",
         "description": "ons = Opportunistic Network Service\nFrom what I can glean in the source code it seems like this provides a list of available networks and assigns each network a priority.\nI've never seen it run on its own, so this might be part of some automatic network switching setting that I have turned off.",
@@ -949,6 +959,16 @@
             "https://en.wikipedia.org/wiki/Proxy_auto-config"
         ],
         "removal": "caution"
+    },
+    {
+        "id": "com.android.permissioncontroller",
+        "label": "Permission controller",
+        "description": "Asks for and manages app permissions.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "unsafe",
+        "warning": "App settings no longer open without it, and the phone goes into a boot loop at the next restart."
     },
     {
         "id": "com.android.phasebeam",
@@ -1999,5 +2019,15 @@
         "id": "com.android.phasebeamorange",
         "description": "\"Sun Beam\" live wallpaper. Just Phase Beam but orange.",
         "removal": "delete"
+    },
+    {
+        "id": "org.simalliance.openmobileapi.eseterminal",
+        "label": "Secure element terminal",
+        "description": "Gives apps access to the phone's secure element, the chip that holds payment cards.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Contactless payments can stop working on older Android versions."
     }
 ]

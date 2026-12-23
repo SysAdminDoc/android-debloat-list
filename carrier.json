@@ -341,6 +341,24 @@
         "removal": "delete"
     },
     {
+        "id": "com.bell.ptt",
+        "label": "Bell Push-to-talk",
+        "description": "Push-to-talk app from the Canadian carrier Bell.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "com.bitdefender.security.orange",
+        "label": "Orange Antivirus",
+        "description": "Antivirus app by Bitdefender under the Orange brand. Installed on phones sold by Orange.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.claroColombia.contenedor",
         "description": "Claro\nIt's something to install apps, but it's an advertising company.",
         "removal": "delete"
@@ -356,6 +374,15 @@
         "description": "Requires a lot of permissions and downloads a remote configuration file from an AWS-hosted domain over plain-text HTTP.\nThis leaves the overall device and configuration vulnerable.",
         "web": [
             "https://thehackernews.com/2024/08/google-pixel-devices-shipped-with.html"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "com.dailymotion.dailymotion",
+        "label": "Dailymotion",
+        "description": "Video sharing service. Some carriers install it on their phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "delete"
     },
@@ -407,6 +434,15 @@
         "id": "com.dti.tracfone",
         "label": "Mobile Services",
         "description": "Installs sponsored apps automatically on Tracfone and affiliated carriers (Straight Talk, Total Wireless, etc)",
+        "removal": "delete"
+    },
+    {
+        "id": "com.eamobile.sims3_carrier",
+        "label": "The Sims 3",
+        "description": "Game that some carriers install on their phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "delete"
     },
     {
@@ -783,6 +819,25 @@
         "removal": "delete"
     },
     {
+        "id": "com.orange.cloud.android",
+        "label": "Orange Cloud",
+        "description": "Online storage from Orange. Installed on phones sold by Orange.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "Make sure your files are stored somewhere else first if you use it."
+    },
+    {
+        "id": "com.orange.contultauorange",
+        "label": "Contul meu Orange",
+        "description": "Account app for Orange customers in Romania. Installed on phones sold by Orange Romania.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.orange.mail.fr",
         "label": "Mail Orange",
         "description": "Managing your emails from the Mail Orange application. All your personal data is hosted in France and governed by French law.",
@@ -847,6 +902,15 @@
         "removal": "delete"
     },
     {
+        "id": "com.orange.travel.orange",
+        "label": "Orange Travel",
+        "description": "Travel app from Orange. Installed on phones sold by Orange.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "com.orange.update",
         "label": "App Center",
         "description": "Handles Orange apps updates.",
@@ -871,6 +935,24 @@
         "id": "com.orange.wifiorange",
         "label": "Mon Réseau",
         "description": "Lets you measure your speed connection and find better Orange wifi hotspots.\nInforms you also about near network incidents.",
+        "removal": "delete"
+    },
+    {
+        "id": "com.orange.world",
+        "label": "Orange World",
+        "description": "Shortcut to the Orange World website. Installed on phones sold by Orange.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "com.popcap.pvz_carrier",
+        "label": "Plants vs. Zombies",
+        "description": "Game that some carriers install on their phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "delete"
     },
     {
@@ -1426,6 +1508,15 @@
         "removal": "delete"
     },
     {
+        "id": "deezer.android.app",
+        "label": "Deezer",
+        "description": "Music streaming service. Some carriers install it on their phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
         "id": "fr.bouyguestelecom.ecm.android",
         "label": "Bouygues Telecom",
         "description": "Lets you manage your Bouygues account.",
@@ -1521,6 +1612,33 @@
     {
         "id": "ro.cosmote.aps.wnwlite",
         "description": "TopApps(discontinued)\nit's non english app. Installs recommended apps?\nI can't launch the app because it displays an error that it can't connect to the Internet, even when Wi-Fi is on.",
+        "removal": "delete"
+    },
+    {
+        "id": "ro.orange.fotbal",
+        "label": "Orange Fotbal",
+        "description": "Football app. Installed on phones sold by Orange Romania.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "ro.orange.orangefilm",
+        "label": "Orange Film",
+        "description": "Film app. Installed on phones sold by Orange Romania.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete"
+    },
+    {
+        "id": "ro.orange.tvlive",
+        "label": "Orange TV Go",
+        "description": "Live TV app. Installed on phones sold by Orange Romania.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "delete"
     },
     {

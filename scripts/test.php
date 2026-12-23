@@ -57,6 +57,19 @@ try {
         'miui.systemui.plugin' => ['caution', 'Redmi Note 11', 'uad_lists.json'],
         'tech.palm.id' => ['caution', 'Settings crash', 'uad_lists.json'],
     ];
+    // Every published flaw stays on its package.
+    $flaws = [
+        'com.transsion.agingfunction' => ['CVE-2024-10576'], 'com.rlk.weathers' => ['CVE-2024-12993'], 'com.evenwell.fqc' => ['CVE-2023-38290'],
+        'com.transsion.autotest.factory' => ['CVE-2023-38294'], 'com.tcl.screenrecorder' => ['CVE-2023-38295'], 'com.tcl.sos' => ['CVE-2023-38295'],
+        'com.factory.mmigroup' => ['CVE-2023-38297'], 'com.sprd.engineermode' => ['CVE-2025-67264'], 'com.motorola.motocit' => ['CVE-2026-5804'],
+        'com.transsion.kolun.aiservice' => ['CVE-2024-3701'], 'com.transsion.aivoiceassistant' => ['CVE-2024-10018', 'CVE-2025-4737'],
+        'com.transsion.phoenix' => ['CVE-2024-11206'], 'com.transsion.applock' => ['CVE-2024-12603'], 'com.transsion.videocallenhancer' => ['CVE-2024-4988'],
+        'com.transsion.carlcare' => ['CVE-2024-5163', 'CVE-2024-7697', 'CVE-2025-0590', 'CVE-2025-1298', 'CVE-2025-3698'],
+        'com.hihonor.phoneservice' => ['CVE-2025-1532'], 'com.vivo.hybrid' => ['CVE-2026-89226'], 'com.transsion.audiosmartconnect' => ['CVE-2025-9056'],
+    ];
+    foreach ($flaws as $id => $numbers) check(array_column($data['all'][$id]['vulnerabilities'] ?? [], 'id') === $numbers, "Published vulnerabilities stay recorded: $id");
+    foreach (['com.android.permissioncontroller', 'com.insulet.myblue.pdm', 'com.insulet.myblue.pdmsystem'] as $id) check($data['all'][$id]['removal'] === 'unsafe' && isset($data['all'][$id]['warning']), "Critical package stays unsafe: $id");
+
     foreach ($reported as $id => [$level, $detail, $link]) {
         $record = $data['all'][$id];
         check($record['removal'] === $level && str_contains($record['warning'] ?? '', $detail) && str_contains(implode(' ', $record['web'] ?? []), $link), "Reported failure stays recorded: $id");
@@ -94,6 +107,13 @@ try {
     foreach (array_keys($result) as $field) $fails(['device_results' => [array_diff_key($result, [$field => 1])]], $field === 'note' ? "doesn't say what happened" : "missing `$field`", "Device result without $field rejected");
     $fails(['device_results' => [array_replace($result, ['date' => '2026-02-30'])]], 'impossible date', 'Impossible device result date rejected');
     $fails(['device_results' => [array_replace($result, ['action' => 'frozen'])]], 'must be one of', 'Unknown device result action rejected');
+    $flaw = ['id' => 'CVE-2024-10576', 'effect' => 'Any app can reset the phone.', 'affected' => 'Version 13.', 'source' => 'https://example.org/advisory'];
+    foreach (array_keys($flaw) as $field) $fails(['vulnerabilities' => [array_diff_key($flaw, [$field => 1])]], "missing `$field`", "Vulnerability without $field rejected");
+    $fails(['vulnerabilities' => [array_replace($flaw, ['id' => 'CVE-24-1'])]], '`id`', 'Malformed CVE number rejected');
+    $suggested = [['id' => 'com.example.package', 'label' => 'Example', 'repo' => 'https://example.org']];
+    $conflict = fn(string $removal): int => count(array_filter(reference_errors(['aosp' => [array_replace($fixture, ['removal' => $removal])]], ['clocks' => $suggested]), fn($e) => str_contains($e, 'also listed as')));
+    check($conflict('delete') === 1 && $conflict('replace') === 1 && $conflict('caution') === 0, 'A suggested app cannot be listed for removal');
+    foreach (['com.topjohnwu.magisk', 'org.adaway', 'org.schabi.newpipe', 'com.x8bit.bitwarden', 'org.fdroid.fdroid', 'com.aurora.store'] as $id) check(!isset($data['all'][$id]), "App that people install on purpose isn't listed: $id");
     check(count(reference_errors(['notes' => []], [])) === 1, 'Unexpected data file in the repository root rejected');
 
     $unsafe = array_replace($fixture, ['removal' => 'unsafe']);
@@ -107,6 +127,9 @@ try {
     check(str_contains(render_package('aosp', $unsafe + ['web' => ['https://example.org']], []), 'Reference links only.'), 'Page says when a record only has links');
     $page = render_package('aosp', $unsafe + ['device_results' => [$result]], []);
     check(str_contains($page, 'One device result is recorded below.') && str_contains($page, '<strong>Example Phone (EX-1)</strong>, Android 16. Disabled: something stopped working. The camera stopped opening.') && str_contains($page, 'Report from 2026-01-31'), 'Device result is listed with its source');
+    $page = render_package('aosp', $unsafe + ['vulnerabilities' => [$flaw, $flaw + ['fixed' => 'Version 14.']]], []);
+    check(str_contains($page, 'CVERecord?id=CVE-2024-10576">CVE-2024-10576</a>: Any app can reset the phone.<br>Affected: Version 13.<br>Fixed: no fixed version is named. <a href="https://example.org/advisory">'), 'Vulnerability is listed with its affected versions and advisory');
+    check(str_contains($page, 'Fixed: Version 14.'), 'Published fix is listed');
     $html = render_package('aosp', array_replace($fixture, ['label' => '<script>alert(1)</script>', 'description' => '<img src="https://example.invalid/pixel">', 'warning' => '<iframe></iframe>']), []);
     check(!str_contains($html, '<script>') && !str_contains($html, '<img ') && !str_contains($html, '<iframe>'), 'Record text cannot inject active HTML or remote images');
     check(str_contains($html, '&lt;script&gt;'), 'Escaped source text remains readable');

@@ -178,6 +178,17 @@
         "suggestions": "ebook_readers"
     },
     {
+        "id": "com.google.android.apps.cameralite",
+        "label": "Camera Go",
+        "description": "Google's camera app for Android Go phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "replace",
+        "warning": "Install another camera app first.",
+        "suggestions": "cameras"
+    },
+    {
         "id": "com.google.android.apps.chromecast.app",
         "label": "Google Home",
         "description": "Lets you set up, manage, and control your Google Nest, Google Wifi, Google Home and Chromecast devices. Let Google harvest your data with your money.",
@@ -1388,6 +1399,16 @@
             "https://play.google.com/store/apps/details?id=com.google.android.wearable.app"
         ],
         "removal": "delete"
+    },
+    {
+        "id": "com.google.android.wearable.pixel.aspen",
+        "label": "Connected Fitness",
+        "description": "Shows Fitbit workouts from a Pixel Watch on the phone.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "The connected workout feature of the Pixel Watch stops working."
     },
     {
         "id": "com.google.android.webview",

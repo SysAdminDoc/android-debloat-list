@@ -12,6 +12,7 @@ Package records live in five UTF-8 JSON arrays. An ID must be unique across all 
 | `required_by` | string array, optional | Packages this record says depend on the app. |
 | `warning` | string, optional | Additional consequences or qualifications. |
 | `device_results` | object array, optional | What happened on specific phones. See below. |
+| `vulnerabilities` | object array, optional | Published vulnerabilities that name this package. See below. |
 | `web` | string array, optional | References and investigation links, one http or https URL each. A link in the description or warning is repeated here. |
 | `suggestions` | string, optional | Filename without `.json` in `suggestions/`. |
 | `tags` | string array, optional | Reserved categories. No tags are currently defined. |
@@ -34,6 +35,12 @@ The same package can be harmless on one phone and lock another. Each entry in `d
 | `source` | Link to the report. |
 
 Leave a report out if one of the required parts is unknown, and describe it in `warning` instead. A tool that doesn't know this field can ignore it. The record's `removal` value already takes the results into account.
+
+## Vulnerabilities
+
+An entry in `vulnerabilities` has the CVE number in `id`, what an attacker can do in `effect`, the `affected` versions or phones, and a link to the advisory in `source`. `fixed` holds the version or patch level with the fix. Leave it out when the advisory doesn't name one, and the page will say so.
+
+A vulnerability doesn't change the `removal` value. Don't write that removing an app fixes a flaw unless the advisory says it does.
 
 ## Read classifications as research, not instructions
 
