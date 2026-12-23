@@ -7077,9 +7077,11 @@
         "label": "UserExperience",
         "description": "User Experience Program\nAnalytics stuff. Displays an annoying notification after every reboot prompting you to join this user experience program.",
         "web": [
-            "https://beta.pithus.org/report/54cc80e774c0106e2b74b7b8d50981ad2108dad2f8d4b2c6a5115e14256807f6"
+            "https://beta.pithus.org/report/54cc80e774c0106e2b74b7b8d50981ad2108dad2f8d4b2c6a5115e14256807f6",
+            "https://github.com/0x192/universal-android-debloater/issues/713"
         ],
-        "removal": "delete"
+        "removal": "unsafe",
+        "warning": "Removing or disabling this app made a Lenovo Tab P11 (TB-J606) reset 5 to 10 seconds after starting. A Tab M10 Plus 3rd Gen (TB128FU) crashed right after the user logged in. Restoring the app fixed the Tab P11, but that needs USB debugging to be on already. Without it, a factory reset may be the only way back."
     },
     {
         "id": "com.lenovo.wallpaper",
@@ -8699,8 +8701,12 @@
     {
         "id": "com.miui.miservice",
         "label": "Services & feedback",
-        "description": "Used to send feedbacks (and data) to Xiaomi. Integration in Wechat\nSeems to be able to launch 'Baidu location service'\nHas too many permissions, runs in the background all the time and can be removed without issue.",
-        "removal": "delete"
+        "description": "Used to send feedbacks (and data) to Xiaomi. Integration in Wechat\nSeems to be able to launch 'Baidu location service'\nHas too many permissions, runs in the background all the time.",
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/91"
+        ],
+        "removal": "caution",
+        "warning": "Removing this app disabled Quick Settings on a Redmi Note 14 5G (24094RAG) with Android 16. Only the notification center opened when swiping down. Reinstalling it and rebooting fixed it. See also `miui.systemui.plugin`."
     },
     {
         "id": "com.miui.mishare.connectivity",
@@ -9260,9 +9266,12 @@
         "description": "Allows you to perform specific gestures to perform certain tasks. Frontend to change settings provided by \"com.motorola.moto\".",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.actions",
-            "https://beta.pithus.org/report/5c26c2865ec9692efba4377598f8130c25f66706901144f49438230a11590f01"
+            "https://beta.pithus.org/report/5c26c2865ec9692efba4377598f8130c25f66706901144f49438230a11590f01",
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/84",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/main/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Removing this app made Settings > Battery > Battery protection disappear on a Moto G57 Power with Android 16, so overcharge protection could no longer be managed. Gestures such as shaking the phone for the flashlight also stop working."
     },
     {
         "id": "com.motorola.actions.overlay",
@@ -9276,9 +9285,11 @@
         "description": "Service to supply artificial intelligence models to Motorola apps. Not sure where the AI services are integrated.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.motorola.aiservices",
-            "https://beta.pithus.org/report/effeb339cfeb3d8fcbf2023b6ccdec77e012d9417ee0579cf998bcb090741362"
+            "https://beta.pithus.org/report/effeb339cfeb3d8fcbf2023b6ccdec77e012d9417ee0579cf998bcb090741362",
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/84"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Removing this app made Settings > Battery > Battery protection disappear on a Moto G57 Power with Android 16, so overcharge protection could no longer be managed."
     },
     {
         "id": "com.motorola.android.connectivity.resources.overlay",
@@ -9519,11 +9530,13 @@
     {
         "id": "com.motorola.appforecast",
         "label": "Performance",
-        "description": "Seems to be always running in background.Not sure what it does.",
+        "description": "Provides the Performance page in Settings, including memory expansion. Seems to be always running in background.",
         "web": [
-            "https://beta.pithus.org/report/54ae099575a10e12e59064e2999373332b0b6d2eb76b56964697f87700db1dbb"
+            "https://beta.pithus.org/report/54ae099575a10e12e59064e2999373332b0b6d2eb76b56964697f87700db1dbb",
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/84"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Removing this app made Settings > System > Performance disappear on a Moto G57 Power with Android 16, so memory expansion could no longer be managed."
     },
     {
         "id": "com.motorola.audiofx",
@@ -10208,8 +10221,12 @@
     {
         "id": "com.motorola.setup",
         "label": "Setup",
-        "description": "Related to Motorola Account setup (only during first boot?)\nSafe to remove according to xda users.",
-        "removal": "delete"
+        "description": "Related to Motorola Account setup (only during first boot?)",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/main/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "UAD-NG says freezing this app stops Google Play system updates on Motorola phones, so the phone no longer gets those security fixes. It names no model."
     },
     {
         "id": "com.motorola.setup.auto_generated_rro_product__",
@@ -11619,7 +11636,11 @@
         "id": "com.oplus.exsystemservice",
         "label": "System Service",
         "description": "Lots of permissions. The screenshot function will stop working when the app is disabled.",
-        "removal": "caution"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1104"
+        ],
+        "removal": "unsafe",
+        "warning": "Uninstalling this app caused a boot loop on a Realme 10 4G. Other phones have been reported to start normally without it."
     },
     {
         "id": "com.oplus.eyeprotect",
@@ -11899,10 +11920,11 @@
         "label": "Security center",
         "description": "Enhances privacy features on Oneplus/Oppo devices",
         "web": [
-            "https://forum.xda-developers.com/t/the-oneplus-10-pro-debloat-thread.4503969/page-2#post-87920315"
+            "https://forum.xda-developers.com/t/the-oneplus-10-pro-debloat-thread.4503969/page-2#post-87920315",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/main/resources/assets/uad_lists.json"
         ],
-        "removal": "caution",
-        "warning": "Breaks app lock feature when disabled, all other features work. Uninstalling on OxygenOS 15 makes the phone unusable!"
+        "removal": "unsafe",
+        "warning": "Uninstalling on OxygenOS 15 makes the phone unusable! On OnePlus phones with Android 14, UAD-NG says removal breaks the screen lock and the \"display over other apps\" permission. Disabling it breaks the app lock feature."
     },
     {
         "id": "com.oplus.sauhelper",
@@ -14143,8 +14165,12 @@
     {
         "id": "com.samsung.android.smartsuggestions",
         "label": "Smart suggestions",
-        "description": "",
-        "removal": "delete"
+        "description": "Smart suggestions. On the Galaxy A57 it's also tied to the Mobile networks page in Settings.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1394"
+        ],
+        "removal": "caution",
+        "warning": "Removing this app makes the Mobile networks page in Settings crash on the Galaxy A57 with One UI 8.5. Two owners reported it, and reinstalling the app fixed it. One of them saw no problem on a Galaxy A54 or A55."
     },
     {
         "id": "com.samsung.android.smartswitchassistant",
@@ -15116,7 +15142,11 @@
     {
         "id": "com.samsung.oda.service",
         "description": "SamsungOdaService\nRequires google play services.\nAnother spying app collects sim info and other things.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/88"
+        ],
+        "removal": "caution",
+        "warning": "Disabling this app made Settings > Connections > SIM card manager crash on a Galaxy A35 with Android 14 (One UI 6.1). The same reporter didn't find the app on a Galaxy A22 5G, S23 Ultra or S25 Ultra."
     },
     {
         "id": "com.samsung.oh",
@@ -18014,7 +18044,11 @@
     {
         "id": "com.transsion.batterylab",
         "description": "Supposed to improve battery life but logs especially lots of usage info and bind it to your unique android advertiser id...The app tries to send data to a server. The POST request URL and content is obfuscated and I don't have the time to dig deeper. According to a user, no battery impact after months of usage after uninstalling it.\n\nPithus analysis: https://beta.pithus.org/report/7ef2b186a74102828346f23b094ab2aaaad2c57806c7c18e7a23a494f3cc982c",
-        "removal": "delete"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/73"
+        ],
+        "removal": "caution",
+        "warning": "This app is the \"Battery & Power Saving\" section of Settings on a TECNO POVA 6 Neo with HiOS 15.1.1 (Android 15). Without it, battery information, power saving modes, charging speed and charging limits are gone."
     },
     {
         "id": "com.transsion.batterylab.icon",
@@ -18439,7 +18473,11 @@
     {
         "id": "com.transsion.zahooc",
         "description": "Za-Hooc\nit's for secure card and Theft Alert.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/73"
+        ],
+        "removal": "caution",
+        "warning": "This app is the \"Privacy\" section of Settings on a TECNO POVA 6 Neo with HiOS 15.1.1 (Android 15). App Lock, App Twin and the section's other features are part of it."
     },
     {
         "id": "com.transsnet.moreplus",
@@ -18490,7 +18528,11 @@
         "id": "com.unisoc.phone",
         "label": "LockAssistant",
         "description": "Runs before the user unlocks the device (direct-boot aware). Reads IMEI, SMS, call log, uses gps/wifi. Unisoc is a CPU manufacturer. Related to package `com.android.unisoc.telephony.server`.",
-        "removal": "caution"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/pull/67"
+        ],
+        "removal": "caution",
+        "warning": "Disabling this app and rebooting broke sending text messages (SMS) on a Realme RMX3834."
     },
     {
         "id": "com.vendor.frameworkresoverlay",
@@ -19626,7 +19668,11 @@
     {
         "id": "com.xiaomi.touchservice",
         "description": "No activities, uses miui analytics looks like a tracking touch.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/91"
+        ],
+        "removal": "caution",
+        "warning": "Removing this app disabled Quick Settings on a Redmi Note 14 5G (24094RAG) with Android 16. Only the notification center opened when swiping down. Reinstalling it and rebooting fixed it. See also `miui.systemui.plugin`."
     },
     {
         "id": "com.xiaomi.trustservice",
@@ -22791,8 +22837,12 @@
     },
     {
         "id": "com.android.networkstack.tethering.inprocess",
-        "description": "Completely empty package. Useless.",
-        "removal": "delete"
+        "description": "Tethering service that runs inside the network stack process. It tells the system which Wi-Fi interfaces can be used for tethering.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1401"
+        ],
+        "removal": "unsafe",
+        "warning": "On some Xiaomi phones, removal crashes System UI and the MIUI launcher and can leave the phone in a lock screen loop. A Redmi K20 Pro on MIUI 14 restarted when Wi-Fi tethering was turned on, and its Settings app kept crashing. Reinstalling the package and rebooting fixed it."
     },
     {
         "id": "com.samsung.android.a20.d01.wallpapermulti",

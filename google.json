@@ -650,7 +650,11 @@
         "id": "com.google.android.apps.wallpaper",
         "label": "Wallpapers",
         "description": "Wallpaper app from Google. Lets you set wallpaper from various sources including Google Earth collection",
-        "removal": "delete"
+        "web": [
+            "https://github.com/MuntashirAkon/android-debloat-list/issues/84"
+        ],
+        "removal": "caution",
+        "warning": "Removing this app made Settings > Personalization > Wallpaper & style stop working on a Moto G57 Power with Android 16."
     },
     {
         "id": "com.google.android.apps.weather",
@@ -1088,8 +1092,12 @@
     {
         "id": "com.google.android.overlay.gmsconfig.photos",
         "label": "com.google.android.overlay.gmsconfig.photos",
-        "description": "Overlay to Gallery (com.google.android.apps.photos). Useless.",
-        "removal": "delete",
+        "description": "Overlay to Gallery (com.google.android.apps.photos).",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "unsafe",
+        "warning": "Removing this overlay locked an owner out of their tablet. UAD-NG names the device as a Blackview Tab 60 WiFi on Android 15 and says it can't be unlocked afterwards.",
         "suppress": "LabelSameAsId"
     },
     {

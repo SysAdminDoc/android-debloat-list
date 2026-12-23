@@ -25,8 +25,34 @@ try {
     check(count($data['suggestions']) === 47, 'Documented suggestion category count');
     check(count(array_filter($data['all'], fn($i) => !isset($i['label']))) === 4074, 'Documented missing labels');
     check(count(array_filter($data['all'], fn($i) => $i['removal'] === 'unsafe' && empty($i['warning']))) === 278, 'Documented missing unsafe warnings');
-    check(count(array_filter($data['all'], fn($i) => $i['description'] === '')) === 68, 'Documented empty descriptions');
+    check(count(array_filter($data['all'], fn($i) => $i['description'] === '')) === 67, 'Documented empty descriptions');
     check(count(array_filter($data['suggestions'], fn($i) => $i === [])) === 12, 'Empty suggestion lists remain valid');
+
+    // These records were listed for removal until owners reported a locked phone, a boot loop or a lost setting.
+    $reported = [
+        'jp.co.omronsoft.iwnnime.ml' => ['unsafe', 'lock screen', '/1333'],
+        'com.google.android.overlay.gmsconfig.photos' => ['unsafe', 'Blackview Tab 60 WiFi', '/1168'],
+        'com.lenovo.ue.device' => ['unsafe', 'TB-J606', '/713'],
+        'com.oplus.exsystemservice' => ['unsafe', 'Realme 10 4G', '/1104'],
+        'com.oplus.safecenter' => ['unsafe', 'OnePlus phones with Android 14', 'uad_lists.json'],
+        'com.android.networkstack.tethering.inprocess' => ['unsafe', 'lock screen loop', '/1401'],
+        'com.miui.miservice' => ['caution', '24094RAG', '/91'],
+        'com.xiaomi.touchservice' => ['caution', '24094RAG', '/91'],
+        'com.samsung.oda.service' => ['caution', 'SIM card manager', '/88'],
+        'com.motorola.appforecast' => ['caution', 'Moto G57 Power', '/84'],
+        'com.motorola.aiservices' => ['caution', 'Moto G57 Power', '/84'],
+        'com.motorola.actions' => ['caution', 'Moto G57 Power', '/84'],
+        'com.google.android.apps.wallpaper' => ['caution', 'Moto G57 Power', '/84'],
+        'com.transsion.batterylab' => ['caution', 'TECNO POVA 6 Neo', '/73'],
+        'com.transsion.zahooc' => ['caution', 'TECNO POVA 6 Neo', '/73'],
+        'com.samsung.android.smartsuggestions' => ['caution', 'Galaxy A57', '/1394'],
+        'com.motorola.setup' => ['caution', 'Google Play system updates', 'uad_lists.json'],
+        'com.unisoc.phone' => ['caution', 'RMX3834', '/67'],
+    ];
+    foreach ($reported as $id => [$level, $detail, $link]) {
+        $record = $data['all'][$id];
+        check($record['removal'] === $level && str_contains($record['warning'] ?? '', $detail) && str_contains(implode(' ', $record['web'] ?? []), $link), "Reported failure stays recorded: $id");
+    }
 
     $fixture = ['id' => 'com.example.package', 'description' => 'Example notes', 'removal' => 'delete'];
     check(count(validate_reference(['aosp' => [$fixture]], [])) === 1, 'Optional label and warning are optional');

@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Removed an automation app record whose Play Store link never existed and whose project is no longer public. The dataset now has 5,480 package records.
+- Raised six packages to `unsafe` after owners reported boot loops or phones they could no longer unlock. Each one now says what failed, on which device, and links to the report.
+- Moved eleven packages from `delete` to `caution`. Removing them broke Quick Settings, the SIM card manager, battery protection, Mobile networks or other parts of Settings on the phones named in each warning.
+- Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

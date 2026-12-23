@@ -28,20 +28,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Acceptance: WHEN a reader follows any "report a correction" link, the system SHALL open a form that requires the package ID, device model, Android or ROM version, and what happened.
   Complexity: S
 
-- [ ] P0 — Raise six records to `unsafe` where reports describe boot loops or a locked phone
-  Why: These are listed as `delete` or `caution`, and a reader who follows them can lose the phone.
-  Evidence: UAD-NG issues 1333 (`jp.co.omronsoft.iwnnime.ml`), 1168 (`com.google.android.overlay.gmsconfig.photos`), 1104 (`com.oplus.exsystemservice`) and 1401 (`com.android.networkstack.tethering.inprocess`); https://github.com/0x192/universal-android-debloater/issues/713 (`com.lenovo.ue.device`); UAD-NG's current entry and this list's own warning for `com.oplus.safecenter`.
-  Touches: carrier.json, google.json, oem.json, scripts/test.php
-  Acceptance: WHEN any of the six records is read, the system SHALL return `unsafe`, a warning that names the failure and the reported device or OS, and a link to the report in `web`.
-  Complexity: S
-
-- [ ] P0 — Correct eleven `delete` records that break Settings, SIM, Quick Settings or system updates
-  Why: The reports name a specific function lost on a specific phone, and the records say nothing about it.
-  Evidence: issues 91 (`com.miui.miservice`, `com.xiaomi.touchservice`), 88 (`com.samsung.oda.service`), 84 (`com.motorola.appforecast`, `com.motorola.aiservices`, `com.motorola.actions`, `com.google.android.apps.wallpaper`) and 73 (`com.transsion.batterylab`, `com.transsion.zahooc`); UAD-NG issue 1394 (`com.samsung.android.smartsuggestions`); UAD-NG's current entry for `com.motorola.setup`.
-  Touches: google.json, oem.json
-  Acceptance: WHEN any of the eleven records is read, the system SHALL return a level other than `delete`, a warning that names the lost function and the reported device, and a link to the report. Where another device was reported unaffected, the warning says so.
-  Complexity: S
-
 - [ ] P0 — Make removal warnings readable in all five browser themes
   Why: In the Rust theme "Keep this package installed." has a contrast of 1.01:1, so the most important sentence on the page can't be seen.
   Evidence: `browser/custom.css` styles only the Ayu and Light themes, while the page menu offers Light, Rust, Coal, Navy and Ayu; https://www.w3.org/TR/WCAG22/ success criterion 1.4.3.

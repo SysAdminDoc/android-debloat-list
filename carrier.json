@@ -1436,8 +1436,12 @@
     },
     {
         "id": "jp.co.omronsoft.iwnnime.ml",
-        "description": "iWnn IME\nJapanese keyboard pre-installed on some Huawei phone's.",
-        "removal": "delete"
+        "description": "iWnn IME\nJapanese keyboard pre-installed on some Huawei and Kyocera phones.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1333"
+        ],
+        "removal": "unsafe",
+        "warning": "Removing this keyboard made the lock screen unusable on the Kyocera A202KC, A203KC, KY-42C, 902KC and 903KC. Without it, you may not be able to unlock the phone."
     },
     {
         "id": "jp.co.omronsoft.wnnext.skin.std_dark_type2_HW",
