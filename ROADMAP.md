@@ -37,26 +37,12 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Acceptance: WHEN the review ends, each of the 115 records SHALL either carry a level at least as strict as UAD-NG's or a note that gives the reason it differs. Unused overlays may stay as they are with that note. Nine of the 115 are already covered by the P0 items.
   Complexity: L
 
-- [ ] P1 — Explain Android 17's uninstall refusal and how to undo a change
-  Why: The reference tells readers to keep a recovery plan and never says what one is, and a `delete` entry may not be possible on Android 17.
-  Evidence: https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r1/services/core/java/com/android/server/pm/PackageManagerShellCommand.java (lines 2286 to 2291); UAD-NG issue 1436; https://github.com/CHerSun/android-17-uninstall
-  Touches: browser/reading-guide.md, scripts/reference.php, docs/OFFLINE.md
-  Acceptance: WHEN a reader opens the reading guide, the system SHALL show the Android 17 error text, the difference between disabling and uninstalling, the commands that restore each, the need to enable USB debugging first, and a warning that a system update can bring packages back. Every package page links to that section.
-  Complexity: S
-
 - [ ] P1 — Find packages by any part of their name
   Why: Searching `honeyboard`, `securitycenter`, `samsungapps` or `smartsuggestions` returns nothing, and `systemui` leaves out `com.android.systemui`.
   Evidence: mdBook's tokenizer splits on spaces and hyphens only, so a dotted ID is one word that matches only from its start.
   Touches: scripts/reference.php, scripts/browser_generator.php, scripts/test.php
   Acceptance: WHEN a reader searches each of those five terms offline, the system SHALL show the matching package in the first five results, and an exact ID SHALL still rank first.
   Complexity: S
-
-- [ ] P1 — Add an optional per-device result to package records
-  Why: The same package can be harmless on one phone and break another, and free text can't be filtered or checked.
-  Evidence: UAD-NG issues 1107, 1164 and 1373; https://github.com/samolego/Canta/issues/405; PhoneFork and AppManagerNG each keep a separate override for the same Galaxy A57 report.
-  Touches: schema/bloatware_list.json, scripts/lint.php, scripts/reference.php, docs/schema.md, CONTRIBUTING.md
-  Acceptance: WHEN a record carries results, each SHALL hold the device or ROM, OS version, action (uninstalled or disabled), outcome, date and source link; the page lists them, lint rejects an incomplete one, and a consumer that ignores the field still reads the record.
-  Complexity: M
 
 - [ ] P1 — Record published vulnerabilities on 17 listed packages
   Why: A reader deciding about `com.transsion.agingfunction` should know that any app can use it to factory-reset the phone.
@@ -72,20 +58,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Acceptance: WHEN the review ends, each of the 43 records SHALL either cite a device or carrier that ships it preinstalled or be removed, and CONTRIBUTING.md states that rule for new entries.
   Complexity: S
 
-- [ ] P1 — Take counts and the snapshot date from the data
-  Why: The published date is 2026-05-14, but the data last changed on 2026-11-27, and the README gives 481 records for `misc.json` where there are 480.
-  Evidence: `scripts/build.py:77`, `scripts/reference.php:128`, `scripts/browser_generator.php:46`, README.md:41-46, browser/README.md:24, browser/reading-guide.md:22
-  Touches: scripts/build.py, scripts/reference.php, scripts/browser_generator.php, scripts/test.php, README.md, browser/README.md, browser/reading-guide.md, docs/OFFLINE.md, docs/schema.md
-  Acceptance: WHEN a package record changes, the next build SHALL show the new counts and data date in the page footer, overview, replacement index and manifest with no source edit. Hand-written pages either use the generated values or don't state them.
-  Complexity: M
-
-- [ ] P1 — Reject malformed records before they ship
-  Why: The JSON Schemas accept misspelled keys and invalid IDs, lint doesn't use them, and four broken links are already published.
-  Evidence: `schema/bloatware_list.json`; malformed `web` values in `com.amazon.avod.thirdpartyclient`, `com.trustonic.tuiservice`, `com.qualcomm.qti.lpa` and `com.qualcomm.qti.qmmi`; `$id` still points at the parent project.
-  Touches: schema/bloatware_list.json, schema/suggestion_list.json, scripts/lint.php, oem.json, carrier.json, google.json, misc.json
-  Acceptance: WHEN a record has an unknown key, an invalid package ID, a duplicate ID, a `web` value that isn't one http or https URL, or a dependency on an unlisted package without a note, lint SHALL fail and name the record. The four malformed links are repaired and the 18 dead ones replaced or removed.
-  Complexity: M
-
 - [ ] P1 — Add the 45 packages that only UAD-NG lists
   Why: They include `com.android.permissioncontroller` and two insulin pump apps, and a missing record tells a reader nothing.
   Evidence: UAD-NG `uad_lists.json` as of 2026-11-05; issue 87 asks for one of them (`com.xiaomi.aiservice`).
@@ -94,13 +66,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Complexity: M
 
 ### P2
-
-- [ ] P2 — Show on each page what evidence a record has
-  Why: 2,201 of 3,054 `delete` records have no link and name no device or OS version, and the page doesn't say so.
-  Evidence: count of the five package files on 2026-12-22; `verification` field at https://github.com/jparedesDS/cleanyourphone/blob/main/catalog/SOURCES.md
-  Touches: scripts/reference.php, browser/reading-guide.md, scripts/test.php
-  Acceptance: WHEN a package page is shown, the system SHALL state whether the record has a device result, a reference link only, or neither.
-  Complexity: S
 
 - [ ] P2 — Show the removal level in search results and let readers filter by it
   Why: Results are bare names capped at 20 with no total, so a reader must open each page to learn whether a package is unsafe.
@@ -115,20 +80,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Touches: scripts/browser_generator.php, a script in browser/, browser/README.md
   Acceptance: WHEN a reader pastes `pm list packages` output with the network off, the system SHALL list each known package with its level and page link, list unknown ones as "not in this list", and send nothing anywhere.
   Complexity: M
-
-- [ ] P2 — Move reference links out of descriptions
-  Why: 623 descriptions contain a URL that tools reading `web` never see.
-  Evidence: count of the five package files on 2026-12-22
-  Touches: aosp.json, carrier.json, google.json, misc.json, oem.json
-  Acceptance: WHEN the files are linted, no description SHALL contain a URL that is missing from `web`, and no other description text changes.
-  Complexity: M
-
-- [ ] P2 — Show dependencies in both directions
-  Why: 41 of 54 `dependencies` links have no matching `required_by`, so the page of the package being removed doesn't warn about its dependents.
-  Evidence: count of the five package files on 2026-12-22; `com.samsung.systemui.lockstar` is named as a dependency and isn't listed.
-  Touches: scripts/reference.php, scripts/test.php
-  Acceptance: WHEN package A depends on package B, the page for B SHALL list A even if B's record doesn't.
-  Complexity: S
 
 - [ ] P2 — Add phone packages requested in the parent project
   Why: Owners already supplied the names and what the packages do.

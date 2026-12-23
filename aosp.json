@@ -6,7 +6,10 @@
     },
     {
         "id": "android.aosp.overlay",
-        "description": "Refers to the Runtime Resource Overlay (RRO) framework that is built into the AOSP.\nRRO allows for the dynamic modification of an app's resources at runtime,\nEnabling the customization of the app's appearance and behavior without modifying its source code\nhttps://source.android.com/docs/core/runtime/rros",
+        "description": "Refers to the Runtime Resource Overlay (RRO) framework that is built into the AOSP.\nRRO allows for the dynamic modification of an app's resources at runtime,\nEnabling the customization of the app's appearance and behavior without modifying its source code",
+        "web": [
+            "https://source.android.com/docs/core/runtime/rros"
+        ],
         "removal": "unsafe"
     },
     {
@@ -70,18 +73,27 @@
     },
     {
         "id": "com.android.adservices.api",
-        "description": "Android AdServices. Introduced in Android 13 privacy sandbox beta components disabled on default.\nhttps://source.android.com/docs/core/ota/modular-system/adservices",
+        "description": "Android AdServices. Introduced in Android 13 privacy sandbox beta components disabled on default.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/adservices"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.android.apps.tag",
         "label": "Tags",
         "description": "Support for NFC tags interactions (5 permissions, Contacts/Phone On by default).\nNFC Tags are for instance used in buses to validate your transport card with your phone.\nOther example: https://en.wikipedia.org/wiki/TecTile\nYou will still be able to connect to a NFC device (e.g a speaker) with this disabled.",
+        "web": [
+            "https://en.wikipedia.org/wiki/TecTile"
+        ],
         "removal": "replace"
     },
     {
         "id": "com.android.avatarpicker",
         "description": "Lets you assign pictures to contacts. It has two options: take picture from the camera, or choose from the gallery.\nSource code: https://android.googlesource.com/platform/packages/apps/AvatarPicker",
+        "web": [
+            "https://android.googlesource.com/platform/packages/apps/AvatarPicker"
+        ],
         "removal": "replace"
     },
     {
@@ -95,6 +107,9 @@
     {
         "id": "com.android.basicsmsreceiver",
         "description": "Gets SMS and creates notifications:\nhttps://android.googlesource.com/platform/packages/apps/BasicSmsReceiver/+/jb-dev/src/com/android/basicsmsreceiver/BasicSmsReceiverApp.java",
+        "web": [
+            "https://android.googlesource.com/platform/packages/apps/BasicSmsReceiver/+/jb-dev/src/com/android/basicsmsreceiver/BasicSmsReceiverApp.java"
+        ],
         "removal": "caution"
     },
     {
@@ -149,6 +164,9 @@
         "id": "com.android.browser.provider",
         "label": "com.android.browser.provider",
         "description": "Old package (2014). Chrome bookmarks provider? Injects Picasa URL (https://picasaweb.google.com) in the Chrome browser's bookmarks in the browser.",
+        "web": [
+            "https://picasaweb.google.com"
+        ],
         "removal": "delete",
         "suppress": "LabelSameAsId"
     },
@@ -178,6 +196,9 @@
     {
         "id": "com.android.camera",
         "description": "The stock AOSP camera app on many phones. However, on some Xiaomi phones, it is actually the Xiaomi Camera app. Deleting this will result in no camera app.\nTry Open Camera as an open source alternative:\nhttps://play.google.com/store/apps/details?id=net.sourceforge.opencamera&hl=en&gl=US",
+        "web": [
+            "https://play.google.com/store/apps/details?id=net.sourceforge.opencamera&hl=en&gl=US"
+        ],
         "removal": "replace"
     },
     {
@@ -249,6 +270,9 @@
         "dependencies": [
             "com.android.cellbroadcastreceiver"
         ],
+        "web": [
+            "https://en.wikipedia.org/wiki/Cell_Broadcast"
+        ],
         "removal": "caution"
     },
     {
@@ -259,7 +283,11 @@
     },
     {
         "id": "com.android.cellbroadcastservice",
-        "description": "is designed to deliver messages to multiple users in an area.\nThis is notably used by ISPs to send Emergency/Government alerts.\nRuns in the background.\nhttps://en.wikipedia.org/wiki/Cell_Broadcast\nhttps://www.androidcentral.com/amber-alerts-and-android-what-you-need-know",
+        "description": "is designed to deliver messages to multiple users in an area.\nThis is notably used by ISPs to send Emergency/Government alerts.\nRuns in the background.",
+        "web": [
+            "https://en.wikipedia.org/wiki/Cell_Broadcast",
+            "https://www.androidcentral.com/amber-alerts-and-android-what-you-need-know"
+        ],
         "removal": "caution"
     },
     {
@@ -384,7 +412,10 @@
     },
     {
         "id": "com.android.dynsystem",
-        "description": "Dynamic System Updates\nRuns on boot, but doesn't seem to run in the background beyond that.\nTreble gives the ability to boot an AOSP Generic System Image (GSI) on any supported device.\nDynamic System Updates allows to boot into a Generic System Image (GSI) without interfering with the current installation.\nThat means the bootloader doesn’t need to be unlocked and the user data doesn’t need to be wiped.\nhttps://developer.android.com/topic/dsu",
+        "description": "Dynamic System Updates\nRuns on boot, but doesn't seem to run in the background beyond that.\nTreble gives the ability to boot an AOSP Generic System Image (GSI) on any supported device.\nDynamic System Updates allows to boot into a Generic System Image (GSI) without interfering with the current installation.\nThat means the bootloader doesn’t need to be unlocked and the user data doesn’t need to be wiped.",
+        "web": [
+            "https://developer.android.com/topic/dsu"
+        ],
         "removal": "caution"
     },
     {
@@ -432,7 +463,10 @@
     },
     {
         "id": "com.android.ext.adservices.api",
-        "description": "Another component of Android AdServices.\nIntroduced in Android 14.\nhttps://source.android.com/docs/core/ota/modular-system/adservices",
+        "description": "Another component of Android AdServices.\nIntroduced in Android 14.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/adservices"
+        ],
         "removal": "delete"
     },
     {
@@ -451,7 +485,10 @@
     },
     {
         "id": "com.android.federatedcompute.services",
-        "description": "FederatedCompute\nAnother component of OnDevicePersonalization. But this app learns things about users.\nIntroduced in Android 14(`com.google.android.federatedcompute` Introduced in Android 13).\nhttps://source.android.com/docs/core/ota/modular-system/ondevicepersonalization",
+        "description": "FederatedCompute\nAnother component of OnDevicePersonalization. But this app learns things about users.\nIntroduced in Android 14(`com.google.android.federatedcompute` Introduced in Android 13).",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/ondevicepersonalization"
+        ],
         "removal": "delete"
     },
     {
@@ -474,6 +511,9 @@
     {
         "id": "com.android.frameworkres.overlay",
         "description": "Runtime Resource Overlay\nThis framework provides the ability to replace application resources while the application is running. More info:\nhttps://source.android.com/docs/core/runtime/rros",
+        "web": [
+            "https://source.android.com/docs/core/runtime/rros"
+        ],
         "removal": "caution"
     },
     {
@@ -513,7 +553,7 @@
         "label": "OsuLogin",
         "description": "The sole purpose of the app is to provision credentials from the Wi-Fi network to the device and allow them to connect to Wi-Fi Hotspot 2.0.",
         "web": [
-            "https://hackanons.com/2021/07/osulogin-android-everything-you-need-to-know.html"
+            "https://web.archive.org/web/20221127012413/https://hackanons.com/2021/07/osulogin-android-everything-you-need-to-know.html"
         ],
         "removal": "caution"
     },
@@ -686,7 +726,10 @@
     },
     {
         "id": "com.android.keychain",
-        "description": "Enables apps to use system wide credential KeyChain (shared credentials between apps)\nhttps://security.stackexchange.com/questions/216716/android-keychain-what-is-a-system-wide-credential\n",
+        "description": "Enables apps to use system wide credential KeyChain (shared credentials between apps)",
+        "web": [
+            "https://security.stackexchange.com/questions/216716/android-keychain-what-is-a-system-wide-credential"
+        ],
         "removal": "unsafe"
     },
     {
@@ -699,7 +742,10 @@
     },
     {
         "id": "com.android.localtransport",
-        "description": "Backup transport for stashing stuff into a known location on disk, and later restoring from there.\nNeeded for storing backup data locally on a device?\nThis package also provides the backup confirmation UI.\nhttps://developer.android.com/guide/topics/data/testingbackup",
+        "description": "Backup transport for stashing stuff into a known location on disk, and later restoring from there.\nNeeded for storing backup data locally on a device?\nThis package also provides the backup confirmation UI.",
+        "web": [
+            "https://developer.android.com/guide/topics/data/testingbackup"
+        ],
         "removal": "unsafe"
     },
     {
@@ -777,7 +823,10 @@
     },
     {
         "id": "com.android.networkstack.inprocess.overlay",
-        "description": "Related to the Network Stack module,\nwhich is an updatable Mainline module that ensures Android can adapt to evolving network standards and allows for interoperability with new implementations\nhttps://source.android.com/docs/core/ota/modular-system/networking",
+        "description": "Related to the Network Stack module,\nwhich is an updatable Mainline module that ensures Android can adapt to evolving network standards and allows for interoperability with new implementations",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/networking"
+        ],
         "removal": "unsafe"
     },
     {
@@ -795,7 +844,10 @@
     },
     {
         "id": "com.android.networkstack.tethering.inprocess.overlay",
-        "description": "Related to the Tethering module,\nwhich allows an Android device to share its internet connection with other connected client devices.\nThis package contains classes and components that are used for in-process overlay functionality within the Tethering module.\nhttps://source.android.com/docs/core/ota/modular-system/tethering",
+        "description": "Related to the Tethering module,\nwhich allows an Android device to share its internet connection with other connected client devices.\nThis package contains classes and components that are used for in-process overlay functionality within the Tethering module.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/tethering"
+        ],
         "removal": "unsafe"
     },
     {
@@ -817,7 +869,10 @@
     },
     {
         "id": "com.android.ondevicepersonalization.services",
-        "description": "OnDevicePersonalization. Another thing to AdServices privacy sandbox.\nIntroduced in Android 13.\nhttps://source.android.com/docs/core/ota/modular-system/ondevicepersonalization",
+        "description": "OnDevicePersonalization. Another thing to AdServices privacy sandbox.\nIntroduced in Android 13.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/ondevicepersonalization"
+        ],
         "removal": "delete"
     },
     {
@@ -916,7 +971,10 @@
     },
     {
         "id": "com.android.providers.applications",
-        "description": "Provides a list of installed applications.\nContent providers encapsulate data, providing centralized management of data shared between apps.\nhttps://developer.android.com/guide/topics/providers/content-providers.html",
+        "description": "Provides a list of installed applications.\nContent providers encapsulate data, providing centralized management of data shared between apps.",
+        "web": [
+            "https://developer.android.com/guide/topics/providers/content-providers.html"
+        ],
         "removal": "unsafe"
     },
     {
@@ -950,7 +1008,10 @@
     },
     {
         "id": "com.android.providers.downloads",
-        "description": "Downloads Manager\nProvider for downloaded files.\nContent providers encapsulate data, providing centralized management of data shared between apps.\nhttps://developer.android.com/guide/topics/providers/content-providers.html",
+        "description": "Downloads Manager\nProvider for downloaded files.\nContent providers encapsulate data, providing centralized management of data shared between apps.",
+        "web": [
+            "https://developer.android.com/guide/topics/providers/content-providers.html"
+        ],
         "removal": "unsafe"
     },
     {
@@ -986,12 +1047,18 @@
     },
     {
         "id": "com.android.providers.settings",
-        "description": "Provider for settings app data.\nContent providers encapsulate data, providing centralized management of data shared between apps.\nhttps://developer.android.com/guide/topics/providers/content-providers.html",
+        "description": "Provider for settings app data.\nContent providers encapsulate data, providing centralized management of data shared between apps.",
+        "web": [
+            "https://developer.android.com/guide/topics/providers/content-providers.html"
+        ],
         "removal": "unsafe"
     },
     {
         "id": "com.android.providers.telephony",
-        "description": "Provider for telephony data.\nHandles phone-related data such as text messages, APN list, etc.\nContent providers encapsulate data, providing centralized management of data shared between apps.\nhttps://developer.android.com/guide/topics/providers/content-providers.html",
+        "description": "Provider for telephony data.\nHandles phone-related data such as text messages, APN list, etc.\nContent providers encapsulate data, providing centralized management of data shared between apps.",
+        "web": [
+            "https://developer.android.com/guide/topics/providers/content-providers.html"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1040,12 +1107,18 @@
     },
     {
         "id": "com.android.safetycenter.resources",
-        "description": "Google Safety Center.\nProbably affects malware detection in new app installs, Gmail, and Chrome. This will also revert back the \"Security & privacy\" look to the old style.\nYou can use a libre spam-blocking and DNS-blocking solution instead of this.\nhttps://safety.google",
+        "description": "Google Safety Center.\nProbably affects malware detection in new app installs, Gmail, and Chrome. This will also revert back the \"Security & privacy\" look to the old style.\nYou can use a libre spam-blocking and DNS-blocking solution instead of this.",
+        "web": [
+            "https://safety.google"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.android.sdksandbox",
-        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nhttps://source.android.com/docs/core/ota/modular-system/adservices\nCause BOOTLOOP.",
+        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nCause BOOTLOOP.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/adservices"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1170,6 +1243,13 @@
     {
         "id": "com.android.statementservice",
         "description": "Intent Filter Verification Service\nA Statement protocol allows websites to certify that some assets represent them. Android package can to subscribe to handling chosen URIs. This package will then be called to query the website and verify that it allows this. Android package can subscribe to handling chosen URIs. This package will then be called to query the website and verify that it allows this. Sources:\n- https://developer.android.com/reference/android/content/Intent\n- https://developer.android.com/guide/components/intents-filters\n - https://android.stackexchange.com/questions/191163/what-does-the-intent-filter-verification-service-app-from-google-do\n - https://github.com/google/digitalassetlinks/blob/master/well-known/details.md\n - https://android.googlesource.com/platform/frameworks/base/+/6a34bb2",
+        "web": [
+            "https://developer.android.com/reference/android/content/Intent",
+            "https://developer.android.com/guide/components/intents-filters",
+            "https://android.stackexchange.com/questions/191163/what-does-the-intent-filter-verification-service-app-from-google-do",
+            "https://github.com/google/digitalassetlinks/blob/master/well-known/details.md",
+            "https://android.googlesource.com/platform/frameworks/base/+/6a34bb2"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1316,7 +1396,11 @@
     },
     {
         "id": "com.android.uwb.resources",
-        "description": "Ultra-wideband (UWB) communication feature.\nUWB is a radio technology that enables precise ranging between devices,\nAllowing for accurate location measurements with an accuracy of 10 cm.\nhttps://developer.android.com/develop/connectivity/uwb\nhttps://source.android.com/docs/core/connect/uwb",
+        "description": "Ultra-wideband (UWB) communication feature.\nUWB is a radio technology that enables precise ranging between devices,\nAllowing for accurate location measurements with an accuracy of 10 cm.",
+        "web": [
+            "https://developer.android.com/develop/connectivity/uwb",
+            "https://source.android.com/docs/core/connect/uwb"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1395,7 +1479,11 @@
     },
     {
         "id": "com.android.wifi.mainline.resources.overlay",
-        "description": "Related to the Wi-Fi module in the AOSP. The Wi-Fi module is a part of Project Mainline,\nWhich allows for updates to specific system components outside of the normal Android release cycle.\nThe package contains resources and overlays that are used to customize the Wi-Fi module.\nThese overlays can be used to override default configurations and customize the behavior of the Wi-Fi module\nhttps://source.android.com/docs/core/ota/modular-system/wifi\nhttps://www.xda-developers.com/android-project-mainline-modules-explanation",
+        "description": "Related to the Wi-Fi module in the AOSP. The Wi-Fi module is a part of Project Mainline,\nWhich allows for updates to specific system components outside of the normal Android release cycle.\nThe package contains resources and overlays that are used to customize the Wi-Fi module.\nThese overlays can be used to override default configurations and customize the behavior of the Wi-Fi module",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi",
+            "https://www.xda-developers.com/android-project-mainline-modules-explanation"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1407,7 +1495,10 @@
     {
         "id": "com.android.wifi.resources.overlay",
         "label": "com.android.wifi.resources.overlay",
-        "description": "Contains resources that can be overlaid or customized to modify the behavior of the Wi-Fi module.\nhttps://source.android.com/docs/core/ota/modular-system/wifi",
+        "description": "Contains resources that can be overlaid or customized to modify the behavior of the Wi-Fi module.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi"
+        ],
         "removal": "unsafe",
         "suppress": "LabelSameAsId"
     },
@@ -1420,12 +1511,18 @@
     },
     {
         "id": "com.android.wifi.system.mainline.resources.overlay",
-        "description": "Related to the Wi-Fi module and its resources overlay.\nThe Wi-Fi module in Android is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nThe module provides a consistent Wi-Fi experience across Android devices and allows for fixes to interoperability issues through module updates\nhttps://source.android.com/docs/core/ota/modular-system/wifi",
+        "description": "Related to the Wi-Fi module and its resources overlay.\nThe Wi-Fi module in Android is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nThe module provides a consistent Wi-Fi experience across Android devices and allows for fixes to interoperability issues through module updates",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi"
+        ],
         "removal": "caution"
     },
     {
         "id": "com.android.wifi.system.resources.overlay",
-        "description": "Contains resources that can be overlaid to customize the Wi-Fi module's behavior.\nhttps://source.android.com/docs/core/ota/modular-system/wifi",
+        "description": "Contains resources that can be overlaid to customize the Wi-Fi module's behavior.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi"
+        ],
         "removal": "caution"
     },
     {
@@ -1437,7 +1534,10 @@
     },
     {
         "id": "com.google.android.adservices.api",
-        "description": "Introduced in Android 13 privacy sandbox beta components disabled on default.\nhttps://source.android.com/docs/core/ota/modular-system/adservices",
+        "description": "Introduced in Android 13 privacy sandbox beta components disabled on default.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/adservices"
+        ],
         "removal": "delete"
     },
     {
@@ -1452,13 +1552,20 @@
     },
     {
         "id": "com.google.android.appsearch.apk",
-        "description": "AppSearch is an on-device search library for managing locally stored structured data, with APIs for indexing data and retrieving data using full-text search. Use it to build custom in-app search capabilities for your users.\nhttps://developer.android.com/jetpack/androidx/releases/appsearch",
+        "description": "AppSearch is an on-device search library for managing locally stored structured data, with APIs for indexing data and retrieving data using full-text search. Use it to build custom in-app search capabilities for your users.",
+        "web": [
+            "https://developer.android.com/jetpack/androidx/releases/appsearch"
+        ],
         "removal": "caution"
     },
     {
         "id": "com.google.android.captiveportallogin",
         "label": "CaptivePortalLogin",
-        "description": "it's the same as (com.android.captiveportallogin). Support for captive portal.\nA captive portal login is a web page where the users have to input their login information or accept the displayed terms of use. \nSome networks (typically public wifi network) use the captive portal login to block access until the user inputs \nsome necessary information\nNOTE : This package is a now a mandatory mainline module\nhttps://en.wikipedia.org/wiki/Captive_portal\nhttps://www.xda-developers.com/android-project-mainline-modules-explanation",
+        "description": "it's the same as (com.android.captiveportallogin). Support for captive portal.\nA captive portal login is a web page where the users have to input their login information or accept the displayed terms of use. \nSome networks (typically public wifi network) use the captive portal login to block access until the user inputs \nsome necessary information\nNOTE : This package is a now a mandatory mainline module",
+        "web": [
+            "https://en.wikipedia.org/wiki/Captive_portal",
+            "https://www.xda-developers.com/android-project-mainline-modules-explanation"
+        ],
         "removal": "caution"
     },
     {
@@ -1495,7 +1602,12 @@
     },
     {
         "id": "com.google.android.ext.services",
-        "description": "The ExtServices module updates framework components for core OS functionality such as notification ranking, autofill text-matching strategies, storage cache, package watchdog, and other services that run continually. This module is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nCan run before the user unlocks the device (direct-boot aware) and Android 9+ version have internet and location permissions.\n\nWARNING: Causes bootloop on most Android 11+ phones. This module is related to the Android mainline project (which is a useful project).There is no reason to mess with this.\n\nSources:\nhttps://source.android.com/devices/architecture/modular-system/extservices\nhttps://arstechnica.com/gadgets/2016/11/android-extensions-could-be-googles-plan-to-make-android-updates-suck-less/\nPithus analysis (Android 11): https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a",
+        "description": "The ExtServices module updates framework components for core OS functionality such as notification ranking, autofill text-matching strategies, storage cache, package watchdog, and other services that run continually. This module is updatable, meaning it can receive updates to functionality outside of the normal Android release cycle.\nCan run before the user unlocks the device (direct-boot aware) and Android 9+ version have internet and location permissions.\n\nWARNING: Causes bootloop on most Android 11+ phones. This module is related to the Android mainline project (which is a useful project).There is no reason to mess with this.\n\nSources:\nhttps://source.android.com/devices/architecture/modular-system/extservices\nPithus analysis (Android 11): https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a",
+        "web": [
+            "https://source.android.com/devices/architecture/modular-system/extservices",
+            "https://arstechnica.com/gadgets/2016/11/android-extensions-could-be-googles-plan-to-make-android-updates-suck-less/",
+            "https://beta.pithus.org/report/e5e4a181082b88baf55e19aab0f9cb62e131d612eeaa73cddb510a52e0ff5c1a"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1506,7 +1618,10 @@
     },
     {
         "id": "com.google.android.federatedcompute",
-        "description": "FederatedCompute.\nAnother component of OnDevicePersonalization. But this app learns things about users.\nIntroduced in Android 13.\nhttps://source.android.com/docs/core/ota/modular-system/ondevicepersonalization",
+        "description": "FederatedCompute.\nAnother component of OnDevicePersonalization. But this app learns things about users.\nIntroduced in Android 13.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/ondevicepersonalization"
+        ],
         "removal": "delete"
     },
     {
@@ -1517,11 +1632,17 @@
     {
         "id": "com.google.android.hotspot2.osulogin",
         "description": "The sole purpose of the OsuLogin App is to provision credentials from the Wi-Fi network to the device and allow them to connect to Wi-Fi Hotspot 2.0. See https://hackanons.com/2021/07/osulogin-android-everything-you-need-to-know.html for more information.",
+        "web": [
+            "https://hackanons.com/2021/07/osulogin-android-everything-you-need-to-know.html"
+        ],
         "removal": "replace"
     },
     {
         "id": "com.google.android.modulemetadata",
         "description": "Module that contains metadata about the list of modules on the device. And that’s about it.\nI wouldn't advise you to mess with it as it could break important modules (see #37)\nGood explanation of what android modules are : https://www.xda-developers.com/android-project-mainline-modules-explanation/",
+        "web": [
+            "https://www.xda-developers.com/android-project-mainline-modules-explanation/"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1531,7 +1652,10 @@
     },
     {
         "id": "com.google.android.networkstack",
-        "description": "Network Stack Components\nhttps://source.android.com/devices/architecture/modular-system/networking\nProvides common IP services, network connectivity monitoring, and captive login portal detection.\n",
+        "description": "Network Stack Components\nProvides common IP services, network connectivity monitoring, and captive login portal detection.",
+        "web": [
+            "https://source.android.com/devices/architecture/modular-system/networking"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1541,7 +1665,10 @@
     },
     {
         "id": "com.google.android.networkstack.permissionconfig",
-        "description": "Network Stack Permission Configuration\nDefines a permission that enables modules to perform network-related tasks.\nhttps://source.android.com/devices/architecture/modular-system/networking\n",
+        "description": "Network Stack Permission Configuration\nDefines a permission that enables modules to perform network-related tasks.",
+        "web": [
+            "https://source.android.com/devices/architecture/modular-system/networking"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1559,7 +1686,10 @@
     },
     {
         "id": "com.google.android.ondevicepersonalization.services",
-        "description": "OnDevicePersonalization.\nAnother thing to AdServices privacy sandbox.\nIntroduced in Android 13.\nhttps://source.android.com/docs/core/ota/modular-system/ondevicepersonalization",
+        "description": "OnDevicePersonalization.\nAnother thing to AdServices privacy sandbox.\nIntroduced in Android 13.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/ondevicepersonalization"
+        ],
         "removal": "delete"
     },
     {
@@ -1605,15 +1735,21 @@
     },
     {
         "id": "com.google.android.overlay.permissioncontroller",
-        "description": "Breaks Google Play System updates (GPSu), related to Project Mainline. Page on Settings will crash altogether, or ask Play Store to be updated.\nhttps://support.google.com/product-documentation/answer/14343500",
+        "description": "Breaks Google Play System updates (GPSu), related to Project Mainline. Page on Settings will crash altogether, or ask Play Store to be updated.",
         "dependencies": [
             "com.android.vending"
+        ],
+        "web": [
+            "https://support.google.com/product-documentation/answer/14343500"
         ],
         "removal": "replace"
     },
     {
         "id": "com.google.android.packageinstaller",
         "description": "Google package installer. Seems to replace com.android.packageinstaller on newer phones. It is strangely not needed on older devices (you can still install APKs without it by using the AOSP package installer) but since Android 9, it also handles permissions control and could bootloop your device if removed.\nOn Android 8.1, disabling the app also disabled the 'Permissions' settings within all the apps. Besides that, I couldn't install an '.apk' file download from outside the Play Store.\nSource: https://source.android.com/docs/core/architecture/modular-system/permissioncontroller.",
+        "web": [
+            "https://source.android.com/docs/core/architecture/modular-system/permissioncontroller"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1623,12 +1759,18 @@
     },
     {
         "id": "com.google.android.permissioncontroller",
-        "description": "Permission controller\nControls app permissions.\nhttps://source.android.com/devices/architecture/modular-system/permissioncontroller",
+        "description": "Permission controller\nControls app permissions.",
+        "web": [
+            "https://source.android.com/devices/architecture/modular-system/permissioncontroller"
+        ],
         "removal": "unsafe"
     },
     {
         "id": "com.google.android.photopicker",
-        "description": "Photo picker\nProvides a browsable interface that presents the user with their media library, sorted by date from newest to oldest. Safe, built-in way for users to grant your app access to only selected images and videos, instead of their entire media library.\nhttps://developer.android.com/training/data-storage/shared/photopicker",
+        "description": "Photo picker\nProvides a browsable interface that presents the user with their media library, sorted by date from newest to oldest. Safe, built-in way for users to grant your app access to only selected images and videos, instead of their entire media library.",
+        "web": [
+            "https://developer.android.com/training/data-storage/shared/photopicker"
+        ],
         "removal": "caution"
     },
     {
@@ -1659,7 +1801,10 @@
     },
     {
         "id": "com.google.android.sdksandbox",
-        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nhttps://source.android.com/docs/core/ota/modular-system/adservices\nCause BOOTLOOP.",
+        "description": "Introduced in Android 13 privacy sandbox beta disabled on default.\nCauses bootloop. Maybe this component is not only for privacy... (I think it's for testing privacy sandbox using Android Studio.)\nCause BOOTLOOP.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/adservices"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1719,8 +1864,7 @@
         "label": "Android Linux Terminal (AVF)",
         "description": "Android 15+ Linux Terminal app built on the Android Virtualization Framework (AVF). Boots a minimal Debian VM directly on supported devices.",
         "web": [
-            "https://source.android.com/docs/core/virtualization",
-            "https://android-developers.googleblog.com/2025/03/linux-terminal-on-android.html"
+            "https://source.android.com/docs/core/virtualization"
         ],
         "removal": "delete",
         "warning": "Removing only loses the Linux Terminal feature itself. AVF infrastructure is provided by other modules and remains."

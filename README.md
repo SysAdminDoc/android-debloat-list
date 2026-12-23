@@ -4,7 +4,7 @@
 
 Look up an Android package before you change it. This reference brings together recorded package purposes and removal classifications, with replacement notes where they're available.
 
-**5,480 package records. Five category lists.** Read the JSON directly or browse the searchable offline reference. This repository isn't a debloating app and cannot remove packages from your phone.
+**More than 5,000 package records in five lists.** Read the JSON directly or browse the searchable offline reference. This repository isn't a debloating app and cannot remove packages from your phone.
 
 [Download the offline reference](https://github.com/SysAdminDoc/android-debloat-list/releases/download/v0.1.0/android-debloat-list-v0.1.0-offline.zip) · [Read the data format](docs/schema.md) · [Build it locally](docs/development.md)
 
@@ -33,17 +33,17 @@ No phone was debloated to produce these screenshots. They're real captures of th
 
 ## What's in this snapshot?
 
-| File | Coverage | Records |
-| --- | --- | ---: |
-| [aosp.json](aosp.json) | Android Open Source Project packages | 273 |
-| [carrier.json](carrier.json) | Carrier packages | 249 |
-| [google.json](google.json) | Google packages | 189 |
-| [misc.json](misc.json) | Other packages | 481 |
-| [oem.json](oem.json) | Device-maker packages | 4,289 |
+| File | Coverage |
+| --- | --- |
+| [aosp.json](aosp.json) | Android Open Source Project packages |
+| [carrier.json](carrier.json) | Carrier packages |
+| [google.json](google.json) | Google packages |
+| [misc.json](misc.json) | Other packages |
+| [oem.json](oem.json) | Device-maker packages, by far the largest list |
 
-The data was last changed in this fork on **2026-05-14**. v0.1.0 improves the documentation and reference browser; it doesn't refresh package-removal recommendations.
+The reference states its own record counts and the date the data last changed. Run `php scripts/dataset_info.php` to get them for a checkout.
 
-There are 4,074 records without a readable label, 278 unsafe records without a separate warning and 68 empty descriptions. The 47 replacement categories include 12 empty lists. Those gaps aren't filled with guesses. Suggested-app availability and device behavior haven't been rechecked for this release.
+Most records came from other lists, and only some name a phone they were tested on. Many have no readable label, some `unsafe` ones have no explanation, and a few replacement lists are empty. The reference marks those gaps and doesn't fill them with guesses.
 
 ## Build and inspect
 

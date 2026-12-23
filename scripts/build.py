@@ -70,11 +70,11 @@ def validate_links(files):
     return checks
 
 
-def write_archive(target, files, version):
+def write_archive(target, files, version, data_date):
     manifest = {
         "project": "Android Debloat List",
         "version": version,
-        "dataset_snapshot": "2026-05-14",
+        "dataset_snapshot": data_date,
         "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                   for name, data in sorted(files.items())],
     }
@@ -84,7 +84,7 @@ def write_archive(target, files, version):
         for name, data in sorted(entries.items()):
             if name.startswith("/") or "\\" in name or ".." in name.split("/"):
                 raise ValueError(f"Unsafe archive path: {name}")
-            info = zipfile.ZipInfo(name, date_time=(2026, 9, 9, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(*map(int, data_date.split("-")), 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compresslevel=9)
@@ -121,6 +121,7 @@ def main():
             safe_clean(ROOT / directory)
         run([args.php, "scripts/browser_generator.php"])
         run([args.mdbook, "build", "browser"])
+    info = json.loads(subprocess.run([args.php, "scripts/dataset_info.php"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 
     files = {}
     def add_tree(directory, prefix):
@@ -143,18 +144,21 @@ def main():
     for file in (ROOT / "browser").iterdir():
         if file.is_file():
             files["source/browser/" + file.name] = file.read_bytes()
-    files["README.md"] = (ROOT / "docs/OFFLINE.md").read_bytes()
+    # The archive has no Git history, so its source tree carries the data date.
+    files["source/DATASET_DATE"] = (info["date"] + "\n").encode()
+    offline = (ROOT / "docs/OFFLINE.md").read_text(encoding="utf-8")
+    files["README.md"] = offline.replace("{{VERSION}}", version).replace("{{DATA_DATE}}", info["date"]).encode()
     files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
     files["THIRD-PARTY-NOTICES.txt"] = (ROOT / "THIRD-PARTY-NOTICES.txt").read_bytes()
     add_tree(ROOT / "docs/licenses", "licenses/")
     checks = validate_links(files)
-    expected = sum(len(load_json(ROOT / f"{name}.json")) for name in CATEGORIES)
+    expected = info["packages"]
     actual = sum(name.startswith("reference/bloatware/") and name.endswith(".html") for name in files)
     if actual != expected:
         raise ValueError(f"Expected {expected} package pages, found {actual}")
     (ROOT / "dist").mkdir()
     target = ROOT / f"dist/android-debloat-list-v{version}-offline.zip"
-    manifest = write_archive(target, files, version)
+    manifest = write_archive(target, files, version, info["date"])
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     (ROOT / "dist/SHA256SUMS.txt").write_text(f"{digest}  {target.name}\n", encoding="utf-8")
     print(json.dumps({"version": version, "package_pages": actual, "local_links_checked": checks,

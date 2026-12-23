@@ -18,7 +18,7 @@ python scripts/build.py
 
 If the tools aren't on PATH, use `python scripts/build.py --php /path/to/php --mdbook /path/to/mdbook`. On Windows, pass paths to the corresponding `.exe` files.
 
-The build checks inputs before cleaning its own generated directories. It removes only `browser/src/`, `browser/book/` and `dist/`, refuses symbolic links, then generates the reference and writes a versioned offline ZIP. Tests also run before generation. Linter diagnostics are saved in `build/lint-results.txt`; build output is in `build/release-build.log`.
+The build checks inputs before cleaning its own generated directories. It removes only `browser/src/`, `browser/book/` and `dist/`, refuses symbolic links, then generates the reference and writes a versioned offline ZIP. Tests also run before generation. Linter diagnostics are saved in `build/lint-results.txt`, including every label that only repeats its ID; build output is in `build/release-build.log`.
 
 ## Run the reference
 
@@ -46,8 +46,8 @@ The release builder doesn't push, deploy or contact a device. `scripts/publish_b
 
 ## Verification limits
 
-Structural checks don't verify every package's behavior on every ROM. No phone was debloated for this release, and no replacement app was installed. The package data and suggested-app records are unchanged from the fork's 2026-05-14 snapshot.
+Structural checks don't verify every package's behavior on every ROM. No phone was debloated for this release, and no replacement app was installed. A result under `device_results` comes from the report it links to, not from a test done here.
 
-The two schemas describe field types. The local checks additionally reject duplicate package IDs, unsafe output paths, unknown classification values and missing suggestion references. Three pairs of IDs differ only by capitalization; their generated filenames include a deterministic suffix to preserve all records on Windows. Missing optional labels and warnings remain visible data limitations.
+The linter applies both schemas, then checks what a schema can't: duplicate package IDs across files, missing suggestion lists, dependencies on unlisted packages, links that only appear in a description, and device results without an explanation. The page generator refuses to run on data that fails. Three pairs of IDs differ only by capitalization; their generated filenames include a deterministic suffix to preserve all records on Windows. Missing optional labels and warnings remain visible data limitations.
 
 The bundled search index is about 20 MB. mdBook reports its size during the build. Search was exercised offline in the packaged reference; first-search speed depends on the reader's browser and hardware.

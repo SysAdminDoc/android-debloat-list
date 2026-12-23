@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://muntashirakon.github.io/android-debloat-list/bloatware_list.json",
+    "$id": "https://raw.githubusercontent.com/SysAdminDoc/android-debloat-list/master/schema/bloatware_list.json",
     "title": "Bloatware List",
     "description": "Listing of Android bloatware",
     "type": "array",
@@ -9,17 +9,20 @@
         "properties": {
             "id": {
                 "description": "Bloatware package name",
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$"
             },
             "label": {
                 "description": "Bloatware package label",
-                "type": "string"
+                "type": "string",
+                "minLength": 1
             },
             "dependencies": {
                 "description": "Packages that this bloatware depends on",
                 "type": "array",
                 "items": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -28,7 +31,8 @@
                 "description": "Packages that depend on this bloatware",
                 "type": "array",
                 "items": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -37,7 +41,8 @@
                 "description": "Predefined tags",
                 "type": "array",
                 "items": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": []
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -50,7 +55,8 @@
                 "description": "Online references",
                 "type": "array",
                 "items": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^https?://[^\\s/$.?#]\\S*$"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -67,22 +73,88 @@
             },
             "warning": {
                 "description": "Possible consequences of removing the bloatware (for caution and unsafe), for others, useful information",
-                "type": "string"
+                "type": "string",
+                "minLength": 1
+            },
+            "device_results": {
+                "description": "What happened on a specific phone. Leave a result out rather than guess a value",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "device": {
+                            "description": "Device name with its model number when known, or the ROM name",
+                            "type": "string",
+                            "minLength": 2
+                        },
+                        "os": {
+                            "description": "Android or ROM version",
+                            "type": "string",
+                            "minLength": 2
+                        },
+                        "action": {
+                            "description": "What was done to the package",
+                            "type": "string",
+                            "enum": [
+                                "uninstalled",
+                                "disabled"
+                            ]
+                        },
+                        "outcome": {
+                            "description": "works: no problem reported. broken: a function was lost. unusable: the phone couldn't start or be unlocked",
+                            "type": "string",
+                            "enum": [
+                                "works",
+                                "broken",
+                                "unusable"
+                            ]
+                        },
+                        "note": {
+                            "description": "What happened, required unless the outcome is works",
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "date": {
+                            "description": "Day of the report, as YYYY-MM-DD",
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        },
+                        "source": {
+                            "description": "Link to the report",
+                            "type": "string",
+                            "pattern": "^https?://[^\\s/$.?#]\\S*$"
+                        }
+                    },
+                    "required": [
+                        "device",
+                        "os",
+                        "action",
+                        "outcome",
+                        "date",
+                        "source"
+                    ],
+                    "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
             },
             "suggestions": {
                 "description": "Suggestion ID for listing alternatives to this bloatware",
-                "type": "string"
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
             },
             "suppress": {
                 "description": "Suppress a particular warning issued by the linter, separated by comma without space",
-                "type": "string"
+                "type": "string",
+                "pattern": "^LabelSameAsId$"
             }
         },
         "required": [
             "id",
             "description",
             "removal"
-        ]
+        ],
+        "additionalProperties": false
     },
     "uniqueItems": true
 }

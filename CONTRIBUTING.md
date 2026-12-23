@@ -10,7 +10,7 @@ Use the exact package ID. Include the device model and ROM version, the package'
 
 Choose the existing category that fits: `aosp.json`, `carrier.json`, `google.json`, `misc.json` or `oem.json`. Keep new entries in ID order and don't duplicate an ID across files. Some older imports aren't sorted; don't reorder unrelated records.
 
-Add a readable label when known. For an unsafe classification, include a warning that explains the consequence when you have evidence. Don't invent details to fill an empty field. The existing snapshot has missing labels and warnings, which the reference discloses.
+Add a readable label when known. When a report names the phone, its Android or ROM version, what was done and what happened, record it under [`device_results`](docs/schema.md#device-results). For an unsafe classification, include a warning that explains the consequence when you have evidence. Don't invent details to fill an empty field. Many records still have no label or warning, and the reference says so.
 
 Run the local linter and tests described in [Build and verify](docs/development.md). Structural checks don't replace a device-specific investigation.
 

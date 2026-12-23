@@ -4,7 +4,9 @@ require_once __DIR__ . '/reference.php';
 
 function generate_reference(string $root): void {
     $data = load_reference($root);
+    $info = dataset_info($data, dataset_date($root));
     $paths = package_paths($data['all']);
+    $relations = package_relations($data['all']);
     $src = "$root/browser/src";
     $write = function (string $file, string $content) use ($src): void {
         $parts = explode('/', $file);
@@ -21,10 +23,13 @@ function generate_reference(string $root): void {
     };
     $version = trim(file_get_contents("$root/VERSION"));
     if (!preg_match('/^\d+\.\d+\.\d+$/D', $version)) throw new RuntimeException('Invalid VERSION');
-    $overview = file_get_contents("$root/browser/README.md");
-    $overview = str_replace(['{{VERSION}}', '{{PACKAGES}}', '{{SUGGESTION_LISTS}}'], [$version, number_format(count($data['all'])), count($data['suggestions'])], $overview);
-    $write('README.md', $overview);
-    $write('reading-guide.md', file_get_contents("$root/browser/reading-guide.md"));
+    $values = ['{{VERSION}}' => $version, '{{DATA_DATE}}' => $info['date']];
+    foreach ($info as $name => $value) if (is_int($value)) $values['{{' . strtoupper($name) . '}}'] = number_format($value);
+    foreach (['README.md', 'reading-guide.md'] as $page) {
+        $content = strtr(file_get_contents("$root/browser/$page"), $values);
+        if (preg_match('/\{\{\w+\}\}/', $content, $unknown)) throw new RuntimeException("Unknown value $unknown[0] in browser/$page");
+        $write($page, $content);
+    }
     $summary = "# Summary\n\n[Reference overview](README.md)\n\n[How to read an entry](reading-guide.md)\n\n# Packages\n\n";
     foreach ($data['categories'] as $type => $items) {
         usort($items, fn($a, $b) => strnatcasecmp($a['label'] ?? $a['id'], $b['label'] ?? $b['id']) ?: strcmp($a['id'], $b['id']));
@@ -38,12 +43,12 @@ function generate_reference(string $root): void {
             $name = markdown_label($item['label'] ?? $id);
             $summary .= "  - [$name](bloatware/$page.md)\n";
             $index .= "- [$name](../bloatware/$page.md) <code>" . html($id) . "</code>\n";
-            $write("bloatware/$page.md", render_package($type, $item, $data['all'], $paths));
+            $write("bloatware/$page.md", render_package($type, $item, $data['all'], $paths, $relations, $info['date']));
         }
         $write("categories/$type.md", $index);
     }
     $summary .= "\n# Replacement notes\n\n- [Replacement categories](suggestions/index.md)\n";
-    $suggestionIndex = "# Replacement categories\n\nHistorical alternatives from 47 categories. Twelve lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
+    $suggestionIndex = "# Replacement categories\n\nHistorical alternatives from {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
     foreach ($data['suggestions'] as $name => $items) {
         $title = ucwords(str_replace('_', ' ', $name));
         $summary .= "  - [$title](suggestions/$name.md)\n";

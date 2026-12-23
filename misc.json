@@ -84,7 +84,10 @@
     },
     {
         "id": "com.alibaba.aliexpresshd",
-        "description": "AliExpress shopping/marketplace.\nhttps://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd",
+        "description": "AliExpress shopping/marketplace.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd"
+        ],
         "removal": "delete"
     },
     {
@@ -121,7 +124,7 @@
         "description": "VOD service from Amazon.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.amazon.avod.thirdpartyclient",
-            "nhttps://en.wikipedia.org/wiki/Prime_Video"
+            "https://en.wikipedia.org/wiki/Prime_Video"
         ],
         "removal": "replace",
         "suggestions": "streaming_apps"
@@ -193,6 +196,9 @@
         "id": "com.android.ld.appstore",
         "label": "LD Gaming Appstore",
         "description": "LDPlayer is an Android Gaming emulator for PC (https://ldplayer.net/)",
+        "web": [
+            "https://ldplayer.net/"
+        ],
         "removal": "delete"
     },
     {
@@ -272,7 +278,8 @@
             "https://www.cequint.com/",
             "https://www.fiercewireless.com/wireless/t-mobile-to-launch-caller-id-service-from-cequint",
             "https://itmunch.com/robocall-caught-sending-customers-confidential-data-without-consent/",
-            "https://www.geekwire.com/2013/earnouts-bad-cequint-execs-sue-parent-company/"
+            "https://www.geekwire.com/2013/earnouts-bad-cequint-execs-sue-parent-company/",
+            "https://tnsi.com/"
         ],
         "removal": "delete"
     },
@@ -326,7 +333,10 @@
     },
     {
         "id": "com.debug.loggerui",
-        "description": "DebugLoggerUI\nSimilar to logcat, in some sense. Mostly focused on video graphics logging and network logging (includes Bluetooth). On some devices, it runs in the background (working non-cache RAM) even while not in use.\nhttps://peterelst.com/what-is-debug-logger-ui-android",
+        "description": "DebugLoggerUI\nSimilar to logcat, in some sense. Mostly focused on video graphics logging and network logging (includes Bluetooth). On some devices, it runs in the background (working non-cache RAM) even while not in use.",
+        "web": [
+            "https://peterelst.com/what-is-debug-logger-ui-android"
+        ],
         "removal": "delete"
     },
     {
@@ -416,7 +426,8 @@
         "description": "App has been removed from the Playstore.\nDrivemode (https://play.google.com/store/apps/details?id=com.drivemode.android)\nSimplifies how you manage calls and messages while driving.",
         "web": [
             "https://en.wikipedia.org/wiki/DraftKings",
-            "https://drivemode.com/privacy-2/"
+            "https://drivemode.com/privacy-2/",
+            "https://play.google.com/store/apps/details?id=com.drivemode.android"
         ],
         "removal": "delete"
     },
@@ -499,7 +510,7 @@
         "web": [
             "https://play.google.com/store/apps/details?id=com.evernote",
             "https://evernote.com/privacy",
-            "https://privacy.commonsense.org/evaluation/evernote"
+            "https://web.archive.org/web/20220817095529/https://privacy.commonsense.org/evaluation/evernote"
         ],
         "removal": "replace",
         "suggestions": "note_taking_apps"
@@ -532,6 +543,9 @@
     {
         "id": "com.facebook.lite",
         "description": "Facebook Lite app (https://play.google.com/store/apps/details?id=com.facebook.lite)\n",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.facebook.lite"
+        ],
         "removal": "delete"
     },
     {
@@ -557,7 +571,10 @@
     },
     {
         "id": "com.fet.fridaywallet",
-        "description": "friDay Wealth Management\nProvides customized deposit goal progress management services\nhttps://play.google.com/store/apps/details?id=com.fet.fridaywallet",
+        "description": "friDay Wealth Management\nProvides customized deposit goal progress management services",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.fet.fridaywallet"
+        ],
         "removal": "delete"
     },
     {
@@ -582,7 +599,10 @@
     },
     {
         "id": "com.fintech.life",
-        "description": "Chinese app that spoofs as a Singapore financial and/or payment app to show advertisement notifications (mostly loans)\nIt accesses locations, contacts, camera, mic by default, some people in Thailand also reported that they cannot use legitimate regional banking apps until this app was disabled or uninstalled with ADB method. While newer devices that start with Oppo ColorOS 13 and/or Realme UI 4 (around Android 13) are already baked in, it seems likely that it comes with a system update at older devices of those brands, so this is shady and constantly lost trust from many users.\nhttps://safereddit.com/r/Thailand/comments/1hzdwhr",
+        "description": "Chinese app that spoofs as a Singapore financial and/or payment app to show advertisement notifications (mostly loans)\nIt accesses locations, contacts, camera, mic by default, some people in Thailand also reported that they cannot use legitimate regional banking apps until this app was disabled or uninstalled with ADB method. While newer devices that start with Oppo ColorOS 13 and/or Realme UI 4 (around Android 13) are already baked in, it seems likely that it comes with a system update at older devices of those brands, so this is shady and constantly lost trust from many users.",
+        "web": [
+            "https://safereddit.com/r/Thailand/comments/1hzdwhr"
+        ],
         "removal": "delete"
     },
     {
@@ -631,7 +651,10 @@
     },
     {
         "id": "com.gohappy.mobileapp",
-        "description": "Shopping app of friDay\nhttps://play.google.com/store/apps/details?id=com.gohappy.mobileacom.fetself",
+        "description": "Shopping app of friDay",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.gohappy.mobileacom.fetself"
+        ],
         "removal": "delete"
     },
     {
@@ -705,6 +728,9 @@
         "id": "com.huaqin.FM",
         "label": "com.huaqin.FM",
         "description": "Radio app from huaqin a chinese company\nNOTE : Transistor [https://f-droid.org/en/packages/org.y20k.transistor/] is much better",
+        "web": [
+            "https://f-droid.org/en/packages/org.y20k.transistor/"
+        ],
         "removal": "delete"
     },
     {
@@ -756,7 +782,8 @@
         "web": [
             "https://play.google.com/store/apps/details?id=com.ideashower.readitlater.pro",
             "https://getpocket.com/privacy",
-            "https://en.wikipedia.org/wiki/Pocket_(service)"
+            "https://en.wikipedia.org/wiki/Pocket_(service)",
+            "https://wallabag.org/"
         ],
         "removal": "delete"
     },
@@ -774,9 +801,10 @@
     {
         "id": "com.infraware.polarisoffice5",
         "label": "Polaris Office",
-        "description": "Polaris Office from US Infraware Inc company (Microsoft Office like)\nhttps://play.google.com/store/apps/details?id=com.infraware.office.link",
+        "description": "Polaris Office from US Infraware Inc company (Microsoft Office like)",
         "web": [
-            "https://en.wikipedia.org/wiki/Polaris_Office"
+            "https://en.wikipedia.org/wiki/Polaris_Office",
+            "https://play.google.com/store/apps/details?id=com.infraware.office.link"
         ],
         "removal": "replace"
     },
@@ -805,7 +833,9 @@
         "label": "Essential",
         "description": "An app that promotes some other apps (and encourages you to install them)\nDeveloped by IronSource, a \"next-generation advertising company\" \nhttps://aura.ironsrc.com/ (app) | https://company.ironsrc.com/ (company)\nWhen you try to read their privacy policy you arrive to an outstanding blank PDF file!",
         "web": [
-            "http://www.ironsrc.com/wp-content/uploads/2019/03/ironSource-Privacy-Policy.pdf"
+            "http://www.ironsrc.com/wp-content/uploads/2019/03/ironSource-Privacy-Policy.pdf",
+            "https://aura.ironsrc.com/",
+            "https://company.ironsrc.com/"
         ],
         "removal": "delete"
     },
@@ -877,7 +907,10 @@
     },
     {
         "id": "com.magiear.handsfree.assistant",
-        "description": "Hands-Free Assistant\nOnly has permission activity voice from mediatek.\nhttps://play.google.com/store/apps/details?id=com.magiear.handsfree.assistant",
+        "description": "Hands-Free Assistant\nOnly has permission activity voice from mediatek.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.magiear.handsfree.assistant"
+        ],
         "removal": "delete"
     },
     {
@@ -1145,6 +1178,9 @@
         "id": "com.mediatek.nlpservice",
         "label": "Mediatek Network Location Provider",
         "description": "Provides periodic reports on the geographical location of the device. Each provider has a set of criteria under which it may be used. For example, some providers require GPS hardware and visibility to a number of satellites, while others require the use of the cellular radio, or access to a specific carrier's network, or to the internet.\nI don't understand why this is needed; there already is one in 'com.google.android.gms'\nI wonder if NLP can be replaced by https://github.com/microg/UnifiedNlp\nI suggest testing if you get a better signal/battery performance with Mediatek NLP on or off.",
+        "web": [
+            "https://github.com/microg/UnifiedNlp"
+        ],
         "removal": "caution"
     },
     {
@@ -1216,11 +1252,17 @@
     {
         "id": "com.mediatek.voicecommand",
         "description": "It's for voice commands like control music playing or voice control for alarm, camera.\nBut how to get access to it?\nProbably you need that for voice recognition but not sure.\nMaybe related to https://www.mediatek.com/products/smart-home/voice-assistant-devices",
+        "web": [
+            "https://www.mediatek.com/products/smart-home/voice-assistant-devices"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.mediatek.voiceunlock",
         "description": "It's for voice commands like control music playing or voice control for alarm, camera.\nBut how to get access to it?\nProbably you need that for voice recognition but not sure.\nMaybe related to https://www.mediatek.com/products/smart-home/voice-assistant-devices",
+        "web": [
+            "https://www.mediatek.com/products/smart-home/voice-assistant-devices"
+        ],
         "removal": "delete"
     },
     {
@@ -1444,7 +1486,10 @@
     },
     {
         "id": "com.omusic.gPhone",
-        "description": "friDay music\nA treasure house of global music, thousands of situational playlists, complete classification of Chinese, Western, Japanese and Korean, classical, and original soundtracks, allowing you to easily travel the digital music world.\nhttps://play.google.com/store/apps/details?id=com.omusic.gPhone",
+        "description": "friDay music\nA treasure house of global music, thousands of situational playlists, complete classification of Chinese, Western, Japanese and Korean, classical, and original soundtracks, allowing you to easily travel the digital music world.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.omusic.gPhone"
+        ],
         "removal": "delete"
     },
     {
@@ -1478,7 +1523,7 @@
         "web": [
             "https://play.google.com/store/apps/details?id=com.opera.mini.native",
             "https://www.opera.com/privacy",
-            "https://restoreprivacy.com/vpn/reviews/opera-vpn/",
+            "https://web.archive.org/web/20230131112517/https://restoreprivacy.com/vpn/reviews/opera-vpn/",
             "https://privacytests.org/android.html"
         ],
         "removal": "replace",
@@ -1513,7 +1558,8 @@
         "description": "News provided by NewsBreak (https://www.newsbreak.com/)",
         "web": [
             "https://play.google.com/store/apps/details?id=com.particlenews.newsbreak",
-            "https://reports.exodus-privacy.eu.org/en/reports/com.particlenews.newsbreak/latest/"
+            "https://reports.exodus-privacy.eu.org/en/reports/com.particlenews.newsbreak/latest/",
+            "https://www.newsbreak.com/"
         ],
         "removal": "replace",
         "suggestions": "rss_readers"
@@ -1550,7 +1596,7 @@
         "description": "Pivot Mobile is a popular game developer famously known for its Swimmy Turtle game.\nSub-downloaded by third-party apps; used for 'data consumption & ad' tracking.\nCommonly found in Lenovo & Motorola devices.",
         "web": [
             "https://howtofixapp.com/com-pivotmobile-android-metrics/",
-            "https://basicknowledgehub.com/com-pivotmobile-android-metrics/",
+            "https://web.archive.org/web/20221130142906/https://basicknowledgehub.com/com-pivotmobile-android-metrics/",
             "https://beta.pithus.org/report/dd41b027c2999fb9d5b023e4171c238b6f0b9edfb9087703e9d64c3f6148530d"
         ],
         "removal": "delete"
@@ -1559,6 +1605,9 @@
         "id": "com.playphone.gamestore",
         "label": "com.playphone.gamestore",
         "description": "Playphone Gamestore (https://www.playphone.com/)\n\"Helps\" you discover the \"best\" Android games and connects you to a global gaming community. Sounds Amazing !",
+        "web": [
+            "https://www.playphone.com/"
+        ],
         "removal": "delete"
     },
     {
@@ -1726,12 +1775,18 @@
     },
     {
         "id": "com.qualcomm.location.XT",
-        "description": "Qualcomm IZat. it's hidden XT Activity. Location for Qualcomm. It's a bad idea to keep it.\nPeriodically sends a unique software ID, location (lat, long, alt, and their uncertainty), nearby cellular towers and Wi-Fi hotspots and their signal strength to Qualcomm servers.\nhttps://www.qualcomm.com/site/privacy/services",
+        "description": "Qualcomm IZat. it's hidden XT Activity. Location for Qualcomm. It's a bad idea to keep it.\nPeriodically sends a unique software ID, location (lat, long, alt, and their uncertainty), nearby cellular towers and Wi-Fi hotspots and their signal strength to Qualcomm servers.",
+        "web": [
+            "https://www.qualcomm.com/site/privacy/services"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.qualcomm.location.XT.setup",
-        "description": "Qualcomm IZat\nIts hidden Setup XT location for Qualcomm. It's a bad idea to keep it.\nPeriodically sends a unique software ID, location (lat, long, alt, and their uncertainty), nearby cellular towers and Wi-Fi hotspots and their signal strength to Qualcomm servers.\nhttps://www.qualcomm.com/site/privacy/services",
+        "description": "Qualcomm IZat\nIts hidden Setup XT location for Qualcomm. It's a bad idea to keep it.\nPeriodically sends a unique software ID, location (lat, long, alt, and their uncertainty), nearby cellular towers and Wi-Fi hotspots and their signal strength to Qualcomm servers.",
+        "web": [
+            "https://www.qualcomm.com/site/privacy/services"
+        ],
         "removal": "delete"
     },
     {
@@ -1902,7 +1957,7 @@
         "label": "com.qualcomm.qti.lpa",
         "description": "lpa = Local Profile Assistants\nRuns on boot, but not in the background beyond that.\nCode has a lot of references to UIM(User Identity Module, which is SIM-related)\nOnly useful if you use an eSIM? (electronic SIM)\nAllows users to choose and change their subscription data when switching between network operators/carriers.",
         "web": [
-            "https://developer.qualcomm.com/blog/rise-esims-and-isims-and-their-impact-iot\nhttps://source.android.com/devices/tech/connect/esim-overview"
+            "https://source.android.com/docs/core/connect/esim-overview"
         ],
         "removal": "replace",
         "suppress": "LabelSameAsId"
@@ -1983,9 +2038,9 @@
     {
         "id": "com.qualcomm.qti.qmmi",
         "label": "QMMI",
-        "description": "QMMI is a test app made by Qualcomm. It is used by service center to test the working of the various device components.",
+        "description": "QMMI is a test app made by Qualcomm. It is used by service center to test the working of the various device components.\nUseless for end-users.",
         "web": [
-            "https://community.phones.nokia.com/discussion/52566/android-10-on-nokia-8-1/p19\nUseless for end-users."
+            "https://community.phones.nokia.com/discussion/52566/android-10-on-nokia-8-1/p19"
         ],
         "removal": "delete"
     },
@@ -2112,6 +2167,9 @@
         "id": "com.qualcomm.qti.smq",
         "label": "com.qualcomm.qti.smq",
         "description": "QTR (Qualcomm Technology Reporting)\nRuns on boot.\nSeems like a telemetry package, supposedly sending hardware & software type, configuration and performance data.\nContains a \"QtiFeedbackActivity\" called \"Hardware Feedback\". When that hidden activity is launched through Activity Launcher you get a screen showing just a checkbox and this text:\n\"Collecting hardware and software type, configuration, and performance data helps Qualcomm improve next generation device battery life, security, and performance. Untick to disable.\"\nUnticking isn't remembered; it's ticked again next time you enter. There's also a \"Learn More\" link that leads to: http://reporting.qti.qualcomm.com/learnmore_en.html which doesn't load for me.",
+        "web": [
+            "http://reporting.qti.qualcomm.com/learnmore_en.html"
+        ],
         "removal": "delete"
     },
     {
@@ -2383,6 +2441,9 @@
     {
         "id": "com.sec.app.samsungprintservice",
         "description": "Samsung Print Service Plugin.\nPublished by HP, see:\nhttps://play.google.com/store/apps/details?id=com.sec.app.samsungprintservice",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.sec.app.samsungprintservice"
+        ],
         "removal": "delete"
     },
     {
@@ -2648,7 +2709,7 @@
     {
         "id": "com.trustonic.tuiservice",
         "label": "Trusted User Interface",
-        "description": "A security layer by Trustonic.\nAllows a \"Trusted App\" to interact directly with the user, completely isolated from the device OS.\nIt's closed source and normal devs can't use it for their apps.\nMainly used by OEM apps like Samsung Pay and for DRM.\nGoogle implemented their own TUI in Android Pie: https://android-developers.googleblog.com/search/label/Trusted%20User%20Interface\nhttps://www.trustonic.com/news/blog/benefits-trusted-user-interface/\nDisabling will break \"Trusted Apps\".",
+        "description": "A security layer by Trustonic.\nAllows a \"Trusted App\" to interact directly with the user, completely isolated from the device OS.\nIt's closed source and normal devs can't use it for their apps.\nMainly used by OEM apps like Samsung Pay and for DRM.\nGoogle implemented their own TUI in Android Pie: https://android-developers.googleblog.com/search/label/Trusted%20User%20Interface\nDisabling will break \"Trusted Apps\".",
         "web": [
             "https://stackoverflow.com/questions/16909576/how-to-make-use-of-arm-trust-zone-in-android-application",
             "https://en.wikipedia.org/wiki/Trusted_execution_environment",
@@ -2658,7 +2719,9 @@
             "https://www.synacktiv.com/posts/exploit/kinibi-tee-trusted-application-exploitation.html",
             "https://blog.quarkslab.com/introduction-to-trusted-execution-environment-arms-trustzone.html",
             "https://medium.com/taszksec/unbox-your-phone-part-i-331bbf44c30c",
-            "nhttps://www.gsd.inesc-id.pt/~nsantos/papers/pinto_acsur19.pdf"
+            "https://www.gsd.inesc-id.pt/~nsantos/papers/pinto_acsur19.pdf",
+            "https://android-developers.googleblog.com/search/label/Trusted%20User%20Interface",
+            "https://www.trustonic.com/news/blog/benefits-trusted-user-interface/"
         ],
         "removal": "caution"
     },
@@ -2808,8 +2871,7 @@
         "description": "Flipboard News App",
         "web": [
             "https://play.google.com/store/apps/details?id=flipboard.app",
-            "https://about.flipboard.com/privacy-policy/",
-            "https://privacy.commonsense.org/privacy-report/Flipboard"
+            "https://about.flipboard.com/privacy-policy/"
         ],
         "removal": "replace",
         "suggestions": "rss_readers"
@@ -2899,7 +2961,8 @@
         "label": "Messaging Plus",
         "description": "Messings using the RCS protocol\nRelated to Google Jibe (https://jibe.google.com/)",
         "web": [
-            "https://en.wikipedia.org/wiki/Rich_Communication_Services"
+            "https://en.wikipedia.org/wiki/Rich_Communication_Services",
+            "https://jibe.google.com/"
         ],
         "removal": "delete"
     },
@@ -2914,7 +2977,10 @@
     },
     {
         "id": "net.fetnet.fetvod",
-        "description": "Streaming service\nRegistered members can watch the movies, dramas, variety shows and animations\nhttps://play.google.com/store/apps/details?id=net.fetnet.fetvod",
+        "description": "Streaming service\nRegistered members can watch the movies, dramas, variety shows and animations",
+        "web": [
+            "https://play.google.com/store/apps/details?id=net.fetnet.fetvod"
+        ],
         "removal": "delete"
     },
     {
@@ -2969,7 +3035,12 @@
     },
     {
         "id": "org.simalliance.openmobileapi.uicc1terminal",
-        "description": "Open Mobile API (\"interface\") to access UICC secure elements\nUICC stands for Universal Integrated Circuit Card.\nIt is a the physical and logical platform for the USIM and may contain additional USIMs and other applications.\n(U)SIM is an application on the UICC.\nhttps://bluesecblog.wordpress.com/2016/11/18/uicc-sim-usim/\nGood read: https://arxiv.org/ftp/arxiv/papers/1601/1601.03027.pdf\nNote2: The term SIM is widely used in the industry and especially with consumers to mean both SIMs and UICCs.\nhttps://www.justaskgemalto.com/us/what-uicc-and-how-it-different-sim-card/\n",
+        "description": "Open Mobile API (\"interface\") to access UICC secure elements\nUICC stands for Universal Integrated Circuit Card.\nIt is a the physical and logical platform for the USIM and may contain additional USIMs and other applications.\n(U)SIM is an application on the UICC.\nGood read: https://arxiv.org/ftp/arxiv/papers/1601/1601.03027.pdf\nNote2: The term SIM is widely used in the industry and especially with consumers to mean both SIMs and UICCs.",
+        "web": [
+            "https://bluesecblog.wordpress.com/2016/11/18/uicc-sim-usim/",
+            "https://arxiv.org/ftp/arxiv/papers/1601/1601.03027.pdf",
+            "https://www.justaskgemalto.com/us/what-uicc-and-how-it-different-sim-card/"
+        ],
         "removal": "replace"
     },
     {
@@ -2978,7 +3049,7 @@
         "description": "Open Mobile API (\"interface\") to access UICC secure elements.\nUICC stands for Universal Integrated Circuit Card.\nIt is the physical and logical platform for the USIM and may contain additional USIMs and other applications.\n(U)SIM is an application on the UICC.\nNote: The term SIM is widely used in the industry and especially with consumers to mean both SIMs and UICCs.",
         "web": [
             "https://bluesecblog.wordpress.com/2016/11/18/uicc-sim-usim/",
-            "https://arxiv.org/ftp/arxiv/papers/1601/1601.03027.pdf",
+            "https://arxiv.org/abs/1601.03027",
             "https://www.justaskgemalto.com/us/what-uicc-and-how-it-different-sim-card/"
         ],
         "removal": "caution",
@@ -3037,7 +3108,10 @@
     },
     {
         "id": "vendor.qti.iwlan",
-        "description": "Used for VoLTE/VoWifi (Wifi-calling)\nIwLAN = Interworking wLAN.\nSupport for mobile data offloading (use of complementary network technologies for delivering data originally targeted for cellular networks)\nIt means your phone will use the Wi-Fi connection instead of the cellular data connection.\nhttps://en.wikipedia.org/wiki/Mobile_data_offloading",
+        "description": "Used for VoLTE/VoWifi (Wifi-calling)\nIwLAN = Interworking wLAN.\nSupport for mobile data offloading (use of complementary network technologies for delivering data originally targeted for cellular networks)\nIt means your phone will use the Wi-Fi connection instead of the cellular data connection.",
+        "web": [
+            "https://en.wikipedia.org/wiki/Mobile_data_offloading"
+        ],
         "removal": "caution"
     },
     {
@@ -3067,7 +3141,7 @@
         "description": "Encrypted email client by Proton AG (Swiss). End-to-end encryption between Proton users; password-protected emails to non-Proton recipients.",
         "web": [
             "https://play.google.com/store/apps/details?id=ch.protonmail.android",
-            "https://proton.me/security/transparency-report"
+            "https://proton.me/legal/transparency"
         ],
         "removal": "replace",
         "suggestions": "email_clients"
@@ -3609,41 +3683,65 @@
     {
         "id": "Info.Plateau.Einkbro",
         "description": "Open source web browser designed to fit E-ink devices, https://github.com/plateaukao/einkbro",
+        "web": [
+            "https://github.com/plateaukao/einkbro"
+        ],
         "removal": "replace"
     },
     {
         "id": "com.sencatech.iwawa.iwawahome",
         "description": "Pre-installed parental control bloatware with ads. (https://play.google.com/store/apps/details?id=com.sencatech.iwawa.iwawahome)",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.sencatech.iwawa.iwawahome"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.flipkart.android",
         "description": "Pre-installed Indian shopping bloatware with ads. (https://play.google.com/store/apps/details?id=com.flipkart.android)",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.flipkart.android"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.nousguide.android.rbtv",
-        "description": "Red Bull TV\nA 1 star streaming service owned by a company that sells electronic cigars and energy drinks to the youth. Can be uninstalled via Settings.\nhttps://play.google.com/store/apps/details?id=com.nousguide.android.rbtv",
+        "description": "Red Bull TV\nA 1 star streaming service owned by a company that sells electronic cigars and energy drinks to the youth. Can be uninstalled via Settings.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.nousguide.android.rbtv"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.davincikids.tv",
-        "description": "Davinci Media\nA 2 star streaming service.\nhttps://play.google.com/store/apps/details?id=com.davincikids.tv",
+        "description": "Davinci Media\nA 2 star streaming service.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.davincikids.tv"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.tripledot.triple.tile.match.pair.game.three.master.object",
-        "description": "Triple Tile\nPre-installed mobile game with ads and in-app purchases up to 129.99 USD. Can be disabled via Settings.\nhttps://play.google.com/store/apps/details?id=com.tripledot.triple.tile.match.pair.game.three.master.object",
+        "description": "Triple Tile\nPre-installed mobile game with ads and in-app purchases up to 129.99 USD. Can be disabled via Settings.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.tripledot.triple.tile.match.pair.game.three.master.object"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.macropinch.swan",
-        "description": "Weather\nhttps://play.google.com/store/apps/details?id=com.macropinch.swan",
+        "description": "Weather",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.macropinch.swan"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.taboola.mip",
-        "description": "Intrusive background module (Taboola) that keeps pushing a lock-screen stories feed — spam-ads and irrelevant articles (often from foreign/hostile sources).\nRuns in background, uses data, nags user until it is enabled. No system function — safe to remove.\nhttps://techissuestoday.com/motorola-lock-screen-ads-articles/",
+        "description": "Intrusive background module (Taboola) that keeps pushing a lock-screen stories feed — spam-ads and irrelevant articles (often from foreign/hostile sources).\nRuns in background, uses data, nags user until it is enabled. No system function — safe to remove.",
+        "web": [
+            "https://techissuestoday.com/motorola-lock-screen-ads-articles/"
+        ],
         "removal": "delete"
     },
     {
@@ -3659,6 +3757,9 @@
     {
         "id": "com.hp.android.printservice",
         "description": "Print to your HP printer using your Android phone. Most reviews on Google Play say it doesn't work very well. https://play.google.com/store/apps/details?id=com.hp.android.printservice",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.hp.android.printservice"
+        ],
         "removal": "delete"
     },
     {

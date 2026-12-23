@@ -99,6 +99,9 @@
     {
         "id": "com.google.android.accessibility.soundamplifier",
         "description": "Accessibility sound amplifier (https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier)",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier"
+        ],
         "removal": "delete"
     },
     {
@@ -421,7 +424,8 @@
         "label": "Files",
         "description": "Used to be for cleaning and sharing. But nowadays, it became a hybrid app. Runs in the background.\nFOSS alternative is https://github.com/TeamAmaze/AmazeFileUtilities",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files",
+            "https://github.com/TeamAmaze/AmazeFileUtilities"
         ],
         "removal": "delete",
         "warning": "Android itself provides the options to clean up your device in Settings."
@@ -557,7 +561,10 @@
     },
     {
         "id": "com.google.android.apps.security.securityhub",
-        "description": "Checks security your phone(you can find it in settings). Not very useful.\nhttps://play.google.com/store/apps/details?id=com.google.android.apps.security.securityhub",
+        "description": "Checks security your phone(you can find it in settings). Not very useful.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.security.securityhub"
+        ],
         "removal": "delete"
     },
     {
@@ -622,7 +629,10 @@
     },
     {
         "id": "com.google.android.apps.tycho",
-        "description": "Google Fi Wireless\nhttps://play.google.com/store/apps/details?id=com.google.android.apps.tycho",
+        "description": "Google Fi Wireless",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.tycho"
+        ],
         "removal": "delete"
     },
     {
@@ -654,11 +664,25 @@
             "https://github.com/MuntashirAkon/android-debloat-list/issues/84"
         ],
         "removal": "caution",
-        "warning": "Removing this app made Settings > Personalization > Wallpaper & style stop working on a Moto G57 Power with Android 16."
+        "warning": "Removing this app made Settings > Personalization > Wallpaper & style stop working on a Moto G57 Power with Android 16.",
+        "device_results": [
+            {
+                "device": "Moto G57 Power",
+                "os": "Android 16",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "Settings > Personalization > Wallpaper & style stopped working.",
+                "date": "2026-04-08",
+                "source": "https://github.com/MuntashirAkon/android-debloat-list/issues/84"
+            }
+        ]
     },
     {
         "id": "com.google.android.apps.weather",
-        "description": "The new Weather app by Google. If removed, \"At a Glance\" and the lock screen will still redirect to the Google app (like before).\nhttps://play.google.com/store/apps/details?id=com.google.android.apps.weather",
+        "description": "The new Weather app by Google. If removed, \"At a Glance\" and the lock screen will still redirect to the Google app (like before).",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.weather"
+        ],
         "removal": "delete"
     },
     {
@@ -674,7 +698,11 @@
     {
         "id": "com.google.android.apps.work.oobconfig",
         "label": "Device Setup",
-        "description": "Sets up device to be managed by EMM (Enterprise Mobility Management), which \"allows organizations to securely enable employee use of mobile devices\".\nMight also be what does the actual management on your device, if you set it up as a work device.\nOnly seems to run on boot(not in the background after boot) if you haven't set up your device as a work device.\nI tried to disable it through UAD, but nothing happens? Seems immune to disabling?\nhttps://bayton.org/2020/11/google-announce-big-changes-to-zero-touch/\nhttps://bayton.org/docs/enterprise-mobility/android/what-is-android-zero-touch-enrolment/\nContains 4 services: GcmJobService, GservicesChangedObserverService, AppMeasurementService and FirebaseInstanceIdService.\nGCM(Google Cloud Messaging) was the backend for Android's push messaging system 2012-2019, after which it was replaced by FCM(Firebase Cloud Messaging). I assume the GCM/Firebase connection is for Push notification functionality.\nThe MANAGE_CARRIER_OEM_UNLOCK_STATE permission hints at doing something with carrier locks?\nNeeds Google Play Services to function?",
+        "description": "Sets up device to be managed by EMM (Enterprise Mobility Management), which \"allows organizations to securely enable employee use of mobile devices\".\nMight also be what does the actual management on your device, if you set it up as a work device.\nOnly seems to run on boot(not in the background after boot) if you haven't set up your device as a work device.\nI tried to disable it through UAD, but nothing happens? Seems immune to disabling?\nContains 4 services: GcmJobService, GservicesChangedObserverService, AppMeasurementService and FirebaseInstanceIdService.\nGCM(Google Cloud Messaging) was the backend for Android's push messaging system 2012-2019, after which it was replaced by FCM(Firebase Cloud Messaging). I assume the GCM/Firebase connection is for Push notification functionality.\nThe MANAGE_CARRIER_OEM_UNLOCK_STATE permission hints at doing something with carrier locks?\nNeeds Google Play Services to function?",
+        "web": [
+            "https://bayton.org/2020/11/google-announce-big-changes-to-zero-touch/",
+            "https://bayton.org/docs/enterprise-mobility/android/what-is-android-zero-touch-enrolment/"
+        ],
         "removal": "caution"
     },
     {
@@ -745,7 +773,11 @@
     },
     {
         "id": "com.google.android.as.oss",
-        "description": "Private Compute Services. On-device behavior analysis\nEnables live caption, music recognition and smart replies.\nSeems to be a dependency of System Intelligence.\nhttps://play.google.com/store/apps/details?id=com.google.android.as.oss\nhttps://milaq.net/android-bloatware",
+        "description": "Private Compute Services. On-device behavior analysis\nEnables live caption, music recognition and smart replies.\nSeems to be a dependency of System Intelligence.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.as.oss",
+            "https://milaq.net/android-bloatware"
+        ],
         "removal": "delete"
     },
     {
@@ -901,7 +933,10 @@
     },
     {
         "id": "com.google.android.gms.supervision",
-        "description": "Family Link parental controls\nIt has something to Family Link parental controls.\nIntroduced in android 13.\nhttps://play.google.com/store/apps/details?id=com.google.android.gms.supervision",
+        "description": "Family Link parental controls\nIt has something to Family Link parental controls.\nIntroduced in android 13.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.gms.supervision"
+        ],
         "removal": "delete"
     },
     {
@@ -938,7 +973,10 @@
     },
     {
         "id": "com.google.android.healthconnect.controller",
-        "description": "Health Connect by Android gives you a simple way to share data between your health, fitness, and wellbeing apps without compromising on privacy.\nOnce you've downloaded Health Connect, you can access it through your settings by going to Settings > Apps > Health Connect, or from your Quick Settings menu.\nhttps://play.google.com/store/apps/details?id=com.google.android.apps.healthdata",
+        "description": "Health Connect by Android gives you a simple way to share data between your health, fitness, and wellbeing apps without compromising on privacy.\nOnce you've downloaded Health Connect, you can access it through your settings by going to Settings > Apps > Health Connect, or from your Quick Settings menu.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata"
+        ],
         "removal": "replace"
     },
     {
@@ -1218,6 +1256,9 @@
         "id": "com.google.android.tag",
         "label": "Tags",
         "description": "Support for NFC tags interactions (5 permissions : Contacts/Phone On by default).\nNFC Tags are for instance used in bus to let you validate your transport card with your phone\nOther example: https://en.wikipedia.org/wiki/TecTile\nYou will still be able to connect to an NFC device (e.g a speaker) if removed.",
+        "web": [
+            "https://en.wikipedia.org/wiki/TecTile"
+        ],
         "removal": "delete"
     },
     {
@@ -1303,12 +1344,20 @@
     },
     {
         "id": "com.google.android.wifi.dialog",
-        "description": "Wi-Fi dialog. App to launch user dialogs requested by the Wi-Fi service is stored here. Contains the Activity the dialogs are launched from.\nhttps://source.android.com/docs/core/ota/modular-system/wifi\nhttps://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/src/com/android/settings/wifi/WifiDialog.java\nhttps://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/src/com/android/settings/wifi/WifiDialog2.kt",
+        "description": "Wi-Fi dialog. App to launch user dialogs requested by the Wi-Fi service is stored here. Contains the Activity the dialogs are launched from.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi",
+            "https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/src/com/android/settings/wifi/WifiDialog.java",
+            "https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/src/com/android/settings/wifi/WifiDialog2.kt"
+        ],
         "removal": "caution"
     },
     {
         "id": "com.google.android.wifi.resources",
-        "description": "Wi-Fi Service Resources. Overlay APK manifest is stored here. Extracts Wi-Fi configs.\nhttps://source.android.com/docs/core/ota/modular-system/wifi",
+        "description": "Wi-Fi Service Resources. Overlay APK manifest is stored here. Extracts Wi-Fi configs.",
+        "web": [
+            "https://source.android.com/docs/core/ota/modular-system/wifi"
+        ],
         "removal": "unsafe"
     },
     {
@@ -1371,7 +1420,11 @@
     },
     {
         "id": "com.google.mainline.telemetry",
-        "description": "Contains data on which versions of modules are installed. Google Play uses this data to determine if updates are available for the modules, and to show which security patch is installed.\nThis module doesn’t contain active code and has no functionality on its own.\nAnyway I wont trust it when adservices are also in mainline.\nhttps://www.xda-developers.com/android-project-mainline-modules-explanation/\nhttps://gitlab.com/W1nst0n/universal-android-debloater/-/issues/27#note_410012436",
+        "description": "Contains data on which versions of modules are installed. Google Play uses this data to determine if updates are available for the modules, and to show which security patch is installed.\nThis module doesn’t contain active code and has no functionality on its own.\nAnyway I wont trust it when adservices are also in mainline.",
+        "web": [
+            "https://www.xda-developers.com/android-project-mainline-modules-explanation/",
+            "https://gitlab.com/W1nst0n/universal-android-debloater/-/issues/27#note_410012436"
+        ],
         "removal": "replace"
     },
     {
@@ -1430,9 +1483,6 @@
         "id": "com.google.android.apps.aiwallpapers",
         "label": "Google AI Wallpapers",
         "description": "Generates AI 'imagined' wallpapers from text prompts. Pixel-exclusive, ships on Pixel 8+ via the Wallpaper & Style picker.",
-        "web": [
-            "https://blog.google/products/pixel/google-pixel-feature-drop-october-2023/"
-        ],
         "removal": "delete",
         "warning": "Removing only loses the AI Wallpapers tab in the Pixel wallpaper picker."
     },
@@ -1490,16 +1540,25 @@
     {
         "id": "com.google.android.apps.photosgo",
         "description": "Google Gallery (https://play.google.com/store/apps/details?id=com.google.android.apps.photosgo)",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.photosgo"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.google.android.apps.speechservices",
-        "description": "Google Speech Services\nAbsolute garbage. There is already another speech recognition app (Speech Recognition and Synthesis from Google), so this app is just spyware, judging by the URLs it connects to.\nhttps://www.virustotal.com/gui/file/9340b2aa1cb6f3fab3481a4bd5c0dacae2441bbb0849691b08a6e8bcedae2662/details",
+        "description": "Google Speech Services\nAbsolute garbage. There is already another speech recognition app (Speech Recognition and Synthesis from Google), so this app is just spyware, judging by the URLs it connects to.",
+        "web": [
+            "https://www.virustotal.com/gui/file/9340b2aa1cb6f3fab3481a4bd5c0dacae2441bbb0849691b08a6e8bcedae2662/details"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.google.android.apps.gcs",
         "description": "Internet services for Pixel and Nexus devices, including Wi-Fi/Mobile data switching, enabling a Google VPN on public networks, and Call Casting for Chromebooks. https://play.google.com/store/apps/details?id=com.google.android.apps.gcs",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.google.android.apps.gcs"
+        ],
         "removal": "replace"
     },
     {

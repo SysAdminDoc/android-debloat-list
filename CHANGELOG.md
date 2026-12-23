@@ -8,6 +8,12 @@
 - Added a warning to `com.unisoc.phone`, which stopped a Realme RMX3834 from sending text messages when it was disabled.
 - Fixed the package pages in the Light, Rust, Coal and Navy themes. In Rust, the "Keep this package installed." note was almost the same colour as its background.
 - Turned on GitHub Issues and rewrote the correction form so it asks for the package ID, phone model, Android or ROM version and what happened. Every package page has a link that opens it with the ID filled in.
+- Added device results to package records. Each one names a phone, its version, what was done and what happened, with a link to the report. Every package page now says whether it has a device result, only links, or neither.
+- Added instructions for undoing a change, and an explanation of why Android 17 refuses to uninstall built-in apps. Every package page links to them.
+- A package page now lists the apps that depend on it even when only the other record says so.
+- Record counts and the data date come from the data itself. The old pages said 2026-05-14 long after the data had changed.
+- Copied 787 links that only appeared in descriptions into `web`, where other tools can read them. Repaired four malformed links and replaced or removed 18 dead ones.
+- The linter now applies both JSON schemas and names the record for every error. It rejects unknown fields, bad links, repeated IDs and unexplained dependencies on packages that aren't listed.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

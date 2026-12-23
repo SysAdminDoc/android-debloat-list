@@ -17,11 +17,11 @@ Use the search button at the top of the page. Try `com.facebook.appmanager` or `
 
 Browse [AOSP](categories/aosp.md), [Carrier](categories/carrier.md), [Google](categories/google.md), [Other packages](categories/misc.md) or [Device makers](categories/oem.md) in the sidebar.
 
-<aside class="risk-note"><strong>A classification isn't a safety guarantee.</strong><p>Device builds differ. Missing notes or dependencies don't mean removal is safe. Read the warning and keep a recovery plan before changing a device.</p></aside>
+<aside class="risk-note"><strong>A classification isn't a safety guarantee.</strong><p>Device builds differ. Missing notes or dependencies don't mean removal is safe. Read the warning and learn <a href="reading-guide.html#undo-a-change">how to undo a change</a> before you make one.</p></aside>
 
 ## Know which snapshot you're reading
 
-The package data was last changed in this fork on **2026-05-14**. v{{VERSION}} updates the reference presentation and packaging, not the underlying recommendations.
+The package data last changed on **{{DATA_DATE}}**. Of its {{PACKAGES}} records, {{WITH_DEVICE_RESULT}} have a result from a named phone, {{WITH_LINK_ONLY}} have reference links only and {{WITHOUT_SOURCE}} have neither. Each page says which.
 
 The [SysAdminDoc fork](https://github.com/SysAdminDoc/android-debloat-list) includes records from [Muntashir Al-Islam's Android Debloat List](https://github.com/MuntashirAkon/android-debloat-list) and UAD-NG. It isn't automatically synchronized with either project.
 

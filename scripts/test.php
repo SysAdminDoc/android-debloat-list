@@ -17,16 +17,19 @@ function rejects(callable $operation, string $name): void {
 try {
     $root = dirname(__DIR__);
     $data = load_reference($root);
-    check(count($data['all']) === 5480, 'Documented package count');
+    $info = dataset_info($data, '2026-01-31');
+    check($info['packages'] >= 5000, 'No list lost most of its records');
+    check(array_sum($info['files']) === $info['packages'] && array_sum($info['levels']) === $info['packages'], 'File and level counts add up to the total');
+    check($info['with_device_result'] + $info['with_link_only'] + $info['without_source'] === $info['packages'], 'Every record has exactly one evidence state');
     $paths = package_paths($data['all']);
-    check(count(array_unique(array_map('strtolower', array_values($paths)))) === 5480, 'All package paths remain unique on case-insensitive filesystems');
+    check(count(array_unique(array_map('strtolower', array_values($paths)))) === $info['packages'], 'All package paths remain unique on case-insensitive filesystems');
     check($paths['com.sec.android.kies'] !== $paths['com.sec.android.Kies'], 'Capitalization-only IDs keep separate records');
     check($paths['com.android.systemui'] === 'com.android.systemui', 'Unambiguous package URLs remain unchanged');
-    check(count($data['suggestions']) === 47, 'Documented suggestion category count');
-    check(count(array_filter($data['all'], fn($i) => !isset($i['label']))) === 4074, 'Documented missing labels');
-    check(count(array_filter($data['all'], fn($i) => $i['removal'] === 'unsafe' && empty($i['warning']))) === 278, 'Documented missing unsafe warnings');
-    check(count(array_filter($data['all'], fn($i) => $i['description'] === '')) === 67, 'Documented empty descriptions');
-    check(count(array_filter($data['suggestions'], fn($i) => $i === [])) === 12, 'Empty suggestion lists remain valid');
+    check(preg_match('/^\d{4}-\d{2}-\d{2}$/D', dataset_date($root)) === 1, 'Data date comes from the repository');
+    $small = ['categories' => ['aosp' => [['id' => 'a.b', 'description' => '', 'removal' => 'unsafe']]], 'suggestions' => ['clocks' => []]];
+    $small['all'] = validate_reference($small['categories'], $small['suggestions']);
+    $smallInfo = dataset_info($small, '2026-01-31');
+    check([$smallInfo['packages'], $smallInfo['missing_labels'], $smallInfo['unsafe_without_warning'], $smallInfo['empty_descriptions'], $smallInfo['empty_suggestion_lists'], $smallInfo['date']] === [1, 1, 1, 1, 1, '2026-01-31'], 'Counts follow the data');
 
     // These records were listed for removal until owners reported a locked phone, a boot loop or a lost setting.
     $reported = [
@@ -70,11 +73,35 @@ try {
     rejects(fn() => validate_reference(['aosp' => [array_replace($fixture, ['suggestions' => 'missing'])]], []), 'Missing suggestion link rejected');
     rejects(fn() => validate_reference([], ['../escape' => []]), 'Unsafe suggestion filename rejected');
 
-    $unsafe = $data['all']['com.android.systemui'];
-    $page = render_package('aosp', $unsafe, $data['all']);
+    // Each broken record must fail lint with a message that names it.
+    $result = ['device' => 'Example Phone (EX-1)', 'os' => 'Android 16', 'action' => 'disabled', 'outcome' => 'broken', 'note' => 'The camera stopped opening.', 'date' => '2026-01-31', 'source' => 'https://example.org/1'];
+    $fails = function (array $change, string $expected, string $name) use ($fixture): void {
+        $errors = reference_errors(['aosp' => [array_replace($fixture, $change)]], []);
+        check(count(array_filter($errors, fn($e) => str_contains($e, 'com.example.package') && str_contains($e, $expected))) > 0, $name);
+    };
+    $fails(['lable' => 'Typo'], 'unknown field `lable`', 'Misspelled field rejected');
+    foreach (['nhttps://example.org', "https://example.org\nhttps://example.com", 'ftp://example.org', 'example.org', ''] as $url) $fails(['web' => [$url]], '`web` 0', 'Malformed reference rejected: ' . json_encode($url));
+    $fails(['web' => ['https://example.org', 'https://example.org']], 'repeated', 'Repeated reference rejected');
+    $fails(['dependencies' => ['not.listed']], 'not.listed', 'Dependency on an unlisted package without a note rejected');
+    check(reference_errors(['aosp' => [array_replace($fixture, ['dependencies' => ['not.listed'], 'warning' => 'Needs not.listed, which ships in the same APEX.'])]], []) === [], 'Explained unlisted dependency accepted');
+    $fails(['description' => 'See https://example.org/page.'], 'https://example.org/page', 'Link that only a description has is rejected');
+    check(reference_errors(['aosp' => [array_replace($fixture, ['description' => 'See https://example.org/a_(b).', 'web' => ['https://example.org/a_(b)']])]], []) === [], 'Link in both places accepted without its punctuation');
+    foreach (array_keys($result) as $field) $fails(['device_results' => [array_diff_key($result, [$field => 1])]], $field === 'note' ? "doesn't say what happened" : "missing `$field`", "Device result without $field rejected");
+    $fails(['device_results' => [array_replace($result, ['date' => '2026-02-30'])]], 'impossible date', 'Impossible device result date rejected');
+    $fails(['device_results' => [array_replace($result, ['action' => 'frozen'])]], 'must be one of', 'Unknown device result action rejected');
+    check(count(reference_errors(['notes' => []], [])) === 1, 'Unexpected data file in the repository root rejected');
+
+    $unsafe = array_replace($fixture, ['removal' => 'unsafe']);
+    $page = render_package('aosp', $unsafe, [], null, null, '2026-01-31');
     check(str_contains($page, 'Keep this package installed.'), 'Unsafe record without warning gets general guidance');
     check(!str_contains($page, 'Recorded warning'), 'Missing package warning is not fabricated');
-    check(str_contains($page, '<h1>com.android.systemui</h1>'), 'Missing label falls back to exact ID');
+    check(str_contains($page, '<h1>com.example.package</h1>'), 'Missing label falls back to exact ID');
+    check(str_contains($page, 'Data last changed: 2026-01-31.'), 'Page footer shows the data date');
+    check(str_contains($page, 'href="../reading-guide.html#undo-a-change"'), 'Package page links to the undo instructions');
+    check(str_contains($page, 'No device result and no reference link is recorded.'), 'Page says when a record has no source');
+    check(str_contains(render_package('aosp', $unsafe + ['web' => ['https://example.org']], []), 'Reference links only.'), 'Page says when a record only has links');
+    $page = render_package('aosp', $unsafe + ['device_results' => [$result]], []);
+    check(str_contains($page, 'One device result is recorded below.') && str_contains($page, '<strong>Example Phone (EX-1)</strong>, Android 16. Disabled: something stopped working. The camera stopped opening.') && str_contains($page, 'Report from 2026-01-31'), 'Device result is listed with its source');
     $html = render_package('aosp', array_replace($fixture, ['label' => '<script>alert(1)</script>', 'description' => '<img src="https://example.invalid/pixel">', 'warning' => '<iframe></iframe>']), []);
     check(!str_contains($html, '<script>') && !str_contains($html, '<img ') && !str_contains($html, '<iframe>'), 'Record text cannot inject active HTML or remote images');
     check(str_contains($html, '&lt;script&gt;'), 'Escaped source text remains readable');
@@ -87,6 +114,9 @@ try {
     $html = render_package('aosp', $dep, $data['all']);
     check(str_contains($html, 'href="com.android.systemui.html"'), 'Known dependency gets a working local target');
     check(str_contains($html, 'not listed in this snapshot'), 'Unknown dependency is clearly labelled');
+    $pair = ['a.one' => ['id' => 'a.one', 'dependencies' => ['b.two']] + $fixture, 'b.two' => ['id' => 'b.two'] + $fixture];
+    $page = render_package('aosp', $pair['b.two'], $pair);
+    check(str_contains($page, 'Required by') && str_contains($page, 'href="a.one.html"'), 'Dependent is listed even when only the other record names it');
     check(str_contains(render_suggestions('clocks', []), 'No replacement is listed'), 'Empty replacement category is explicit');
     check(str_contains(render_package('aosp', array_replace($fixture, ['description' => '']), []), 'No description is recorded'), 'Empty description is explicit');
 

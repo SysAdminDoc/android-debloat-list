@@ -19,9 +19,40 @@ These are recorded assessments, not results from a test on your phone.
 
 A package page separates **Recorded notes** from the general risk message shown above them. If an entry has a warning, it's shown under **Recorded warning**.
 
-The v0.1.0 snapshot has 4,074 records without a readable label. There are 278 unsafe records without a separate warning and 68 records with an empty description. Those gaps remain visible; the reference doesn't fill them with guesses.
+This edition has {{MISSING_LABELS}} records without a readable label. There are {{UNSAFE_WITHOUT_WARNING}} unsafe records without a separate warning and {{EMPTY_DESCRIPTIONS}} records with an empty description. Those gaps remain visible, and the reference doesn't fill them with guesses.
 
-Dependencies appear only when the record supplies them. An absent list doesn't prove that other apps are independent of this package. A dependency not found in the dataset is shown as text, not a broken link.
+Dependencies appear when either package's record names the other. An absent list doesn't prove that other apps are independent of this package. A dependency not found in the dataset is shown as text, not a broken link.
+
+## What the evidence line means
+
+Every package page has an evidence line below the risk message.
+
+- **Device results** come from a named phone or ROM. Each one says what was done, what happened and where it was reported. It speaks for that phone and that version only.
+- **Reference links only** means the record cites something, such as a store page or an app analysis. Nobody's phone is on record.
+- **No device result and no reference link** means the notes are all there is. That's the case for {{WITHOUT_SOURCE}} of the {{PACKAGES}} records.
+
+## Undo a change
+
+Work this out before you touch a package. Turn on USB debugging first, connect the phone to your computer once so it's trusted, and leave debugging on. A phone that won't unlock can't switch it on later.
+
+Disabling an app stops it and keeps its data. Uninstalling it for your user deletes its data too, but the phone keeps its built-in copy. You can undo either one from a computer:
+
+| Change | Command | Undo it with |
+| --- | --- | --- |
+| Disable | `adb shell pm disable-user --user 0 PACKAGE` | `adb shell pm enable --user 0 PACKAGE` |
+| Uninstall for your user | `adb shell pm uninstall --user 0 PACKAGE` | `adb shell cmd package install-existing --user 0 PACKAGE` |
+
+Restart the phone afterwards. In several reports the problem only went away after a reboot. If ADB can't reach the phone anymore, a factory reset from recovery mode brings built-in apps back, and it erases everything else.
+
+**Android 17 blocks the uninstall command for built-in apps** unless it runs as root. You'll see this:
+
+```text
+Failure [only root can delete system app for a particular user]
+```
+
+Disable the package instead. Some phones refuse that as well. A Xiaomi 17 Ultra on HyperOS 4 answers `Cannot disable system packages.` ([UAD-NG issue 1436](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1436)). On a phone like that, an entry marked "Listed for removal" may not be something you can act on.
+
+A system update can bring a package back or turn it on again, so check your changes after each update.
 
 ## Replacement notes
 

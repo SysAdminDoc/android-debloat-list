@@ -20,17 +20,18 @@ class BuildChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             a, b = Path(temp) / "a.zip", Path(temp) / "b.zip"
             files = {"reference/index.html": b"<h1>Example</h1>", "LICENSE": b"Example license"}
-            write_archive(a, files, "0.1.0")
-            write_archive(b, files, "0.1.0")
+            write_archive(a, files, "0.1.0", "2026-01-31")
+            write_archive(b, files, "0.1.0", "2026-01-31")
             self.assertEqual(a.read_bytes(), b.read_bytes())
 
     def test_manifest_and_crc_match_every_file(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "result.zip"
             files = {"reference/index.html": b"<h1>Example</h1>", "LICENSE": b"Example license"}
-            write_archive(output, files, "0.1.0")
+            write_archive(output, files, "0.1.0", "2026-01-31")
             with zipfile.ZipFile(output) as archive:
                 self.assertIsNone(archive.testzip())
+                self.assertEqual(json.loads(archive.read("manifest.json"))["dataset_snapshot"], "2026-01-31")
                 for item in json.loads(archive.read("manifest.json"))["files"]:
                     content = archive.read(item["path"])
                     self.assertEqual(item["bytes"], len(content))
@@ -41,14 +42,14 @@ class BuildChecks(unittest.TestCase):
             output = Path(temp) / "result.zip"
             output.write_bytes(b"Keep this file")
             with self.assertRaises(FileExistsError):
-                write_archive(output, {}, "0.1.0")
+                write_archive(output, {}, "0.1.0", "2026-01-31")
             self.assertEqual(output.read_bytes(), b"Keep this file")
 
     def test_archive_traversal_rejected(self):
         for name in ("../escape", "/absolute", "a/../../escape", "a\\escape"):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
                 with self.assertRaises(ValueError):
-                    write_archive(Path(temp) / "result.zip", {name: b"example"}, "0.1.0")
+                    write_archive(Path(temp) / "result.zip", {name: b"example"}, "0.1.0", "2026-01-31")
 
     def test_local_links_include_license_and_anchor_targets(self):
         files = {"reference/index.html": b'<a href="record.html#notes">Read</a><a href="../LICENSE">License</a>',

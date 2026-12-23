@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://muntashirakon.github.io/android-debloat-list/suggestion_list.json",
+    "$id": "https://raw.githubusercontent.com/SysAdminDoc/android-debloat-list/master/schema/suggestion_list.json",
     "title": "Suggestion List",
     "description": "Listing of suggestions for Android bloatware",
     "type": "array",
@@ -9,26 +9,36 @@
         "properties": {
             "id": {
                 "description": "Suggested package name",
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$"
             },
             "label": {
                 "description": "Suggested package label",
-                "type": "string"
+                "type": "string",
+                "minLength": 1
             },
             "reason": {
                 "description": "Reason for choosing this package if it violates some criteria",
-                "type": "string"
+                "type": "string",
+                "minLength": 1
             },
             "source": {
                 "description": "Predefined list of app stores where this package might be located",
-                "type": "string"
+                "type": "string",
+                "pattern": "^[fgas]+$"
             },
             "repo": {
                 "description": "Source code repository for this package",
-                "type": "string"
+                "type": "string",
+                "pattern": "^https?://[^\\s/$.?#]\\S*$"
             }
         },
-        "required": [ "id", "label", "repo" ]
+        "required": [
+            "id",
+            "label",
+            "repo"
+        ],
+        "additionalProperties": false
     },
     "uniqueItems": true
 }

@@ -3,6 +3,9 @@
 
 const ADL_CATEGORIES = ['aosp' => 'AOSP', 'carrier' => 'Carrier', 'google' => 'Google', 'misc' => 'Other packages', 'oem' => 'Device makers'];
 const ADL_REMOVALS = ['delete' => 'Listed for removal', 'replace' => 'Replacement needed', 'caution' => 'Caution', 'unsafe' => 'Unsafe to remove'];
+const ADL_ACTIONS = ['uninstalled' => 'Uninstalled', 'disabled' => 'Disabled'];
+const ADL_OUTCOMES = ['works' => 'No problem reported', 'broken' => 'Something stopped working', 'unusable' => 'Phone unusable'];
+const ADL_DATA_PATHS = ['aosp.json', 'carrier.json', 'google.json', 'misc.json', 'oem.json', 'suggestions'];
 const ADL_REPORT_FORM = 'https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml';
 
 function html(string $value): string {
@@ -10,7 +13,7 @@ function html(string $value): string {
 }
 
 function html_lines(string $value): string {
-    return str_replace(["\r\n", "\r", "\n"], '<br>', html($value));
+    return str_replace(["\r\n", "\r", "\n"], '<br>', preg_replace('/`([^`\r\n]+)`/', '<code>$1</code>', html($value)));
 }
 
 function markdown_label(string $value): string {
@@ -23,43 +26,97 @@ function read_records(string $file): array {
     return $data;
 }
 
-function valid_id(mixed $id): bool {
-    return is_string($id) && preg_match('/^[A-Za-z0-9_][A-Za-z0-9_.]*$/D', $id) === 1 && !str_contains($id, '..');
+/** Check a value against the parts of JSON Schema that schema/ uses. An unknown keyword is an error, never skipped. */
+function schema_errors(mixed $value, array $schema, string $path): array {
+    static $known = ['$schema', '$id', 'title', 'description', 'type', 'enum', 'pattern', 'minLength', 'items', 'minItems', 'uniqueItems', 'properties', 'required', 'additionalProperties'];
+    if ($unknown = array_diff(array_keys($schema), $known)) throw new RuntimeException('Unsupported schema keyword: ' . implode(', ', $unknown));
+    $type = $schema['type'];
+    $matches = match ($type) {
+        'string' => is_string($value),
+        'array' => is_array($value) && array_is_list($value),
+        'object' => is_array($value) && ($value === [] || !array_is_list($value)),
+        default => throw new RuntimeException("Unsupported schema type: $type"),
+    };
+    if (!$matches) return ["$path must be " . ($type === 'string' ? 'text' : ($type === 'array' ? 'a list' : 'an object'))];
+    $errors = [];
+    if ($type === 'string') {
+        if (isset($schema['enum']) && !in_array($value, $schema['enum'], true)) $errors[] = "$path must be one of: " . implode(', ', $schema['enum']);
+        if (isset($schema['pattern']) && preg_match('~' . str_replace('~', '\\~', $schema['pattern']) . '~Du', $value) !== 1) $errors[] = "$path has an invalid value: " . json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if (strlen($value) < ($schema['minLength'] ?? 0)) $errors[] = "$path is empty";
+    } elseif ($type === 'array') {
+        if (count($value) < ($schema['minItems'] ?? 0)) $errors[] = "$path is an empty list";
+        if (($schema['uniqueItems'] ?? false) && count(array_unique(array_map('serialize', $value))) !== count($value)) $errors[] = "$path has a repeated entry";
+        foreach ($value as $index => $entry) array_push($errors, ...schema_errors($entry, $schema['items'], "$path $index"));
+    } else {
+        foreach ($schema['required'] ?? [] as $key) if (!array_key_exists($key, $value)) $errors[] = "$path is missing `$key`";
+        foreach ($value as $key => $entry) {
+            if (isset($schema['properties'][$key])) array_push($errors, ...schema_errors($entry, $schema['properties'][$key], "$path `$key`"));
+            elseif (($schema['additionalProperties'] ?? true) === false) $errors[] = "$path has an unknown field `$key`";
+        }
+    }
+    return $errors;
 }
 
-function validate_reference(array $categories, array $suggestions): array {
+/** Links written inside text, without the punctuation that follows them. */
+function text_links(string $text): array {
+    preg_match_all('~https?://[^\s<>"\'`]+~u', $text, $found);
+    return array_map(function (string $url): string {
+        while ($url !== '' && (str_contains('.,;:!?*', $url[-1]) || ($url[-1] === ')' && substr_count($url, '(') < substr_count($url, ')')) || ($url[-1] === ']' && substr_count($url, '[') < substr_count($url, ']')))) $url = substr($url, 0, -1);
+        return $url;
+    }, $found[0]);
+}
+
+function record_schema(string $name): array {
+    static $schemas = [];
+    return $schemas[$name] ??= json_decode(file_get_contents(dirname(__DIR__) . "/schema/$name.json"), true, 512, JSON_THROW_ON_ERROR)['items'];
+}
+
+/** Every problem in the data, each naming its record. The linter, the tests and the page generator all use this. */
+function reference_errors(array $categories, array $suggestions): array {
+    $errors = [];
     $all = [];
     foreach ($categories as $type => $items) {
-        if (!isset(ADL_CATEGORIES[$type]) || !array_is_list($items)) throw new RuntimeException("Invalid category: $type");
-        foreach ($items as $item) {
-            if (!is_array($item) || !valid_id($item['id'] ?? null)) throw new RuntimeException("Invalid package ID in $type");
-            $id = $item['id'];
-            if (isset($all[$id])) throw new RuntimeException("Duplicate package ID: $id");
-            if (!isset($item['description']) || !is_string($item['description'])) throw new RuntimeException("Missing description: $id");
-            if (!is_string($item['removal'] ?? null) || !isset(ADL_REMOVALS[$item['removal']])) throw new RuntimeException("Invalid removal: $id");
-            foreach (['label', 'warning', 'suggestions'] as $field) {
-                if (array_key_exists($field, $item) && !is_string($item[$field])) throw new RuntimeException("Invalid $field: $id");
+        if (!isset(ADL_CATEGORIES[$type])) { $errors[] = "$type.json isn't a package list. Keep other data files out of the repository root."; continue; }
+        if (!array_is_list($items)) { $errors[] = "$type.json must contain a list"; continue; }
+        foreach ($items as $index => $item) {
+            $id = is_array($item) && is_string($item['id'] ?? null) && $item['id'] !== '' ? $item['id'] : "$type.json record $index";
+            if ($found = schema_errors($item, record_schema('bloatware_list'), $id)) { array_push($errors, ...$found); continue; }
+            if (isset($all[$id])) $errors[] = "$id is listed twice";
+            $all[$id] = $item;
+            if (isset($item['suggestions']) && !array_key_exists($item['suggestions'], $suggestions)) $errors[] = "$id points at a missing suggestion list: {$item['suggestions']}";
+            foreach ($item['device_results'] ?? [] as $result) {
+                if ($result['outcome'] !== 'works' && !isset($result['note'])) $errors[] = "$id has a device result for {$result['device']} that doesn't say what happened";
+                if (!checkdate((int) substr($result['date'], 5, 2), (int) substr($result['date'], 8, 2), (int) substr($result['date'], 0, 4))) $errors[] = "$id has a device result with an impossible date: {$result['date']}";
             }
-            foreach (['dependencies', 'required_by', 'web', 'tags'] as $field) {
-                if (!isset($item[$field])) continue;
-                if (!is_array($item[$field]) || !array_is_list($item[$field])) throw new RuntimeException("Invalid $field: $id");
-                foreach ($item[$field] as $value) if (!is_string($value)) throw new RuntimeException("Invalid $field item: $id");
+        }
+    }
+    foreach ($all as $id => $item) {
+        $notes = $item['description'] . ' ' . ($item['warning'] ?? '');
+        foreach (array_diff(text_links($notes), $item['web'] ?? []) as $url) $errors[] = "$id mentions a link that isn't in `web`: $url";
+        foreach (['dependencies', 'required_by'] as $field) {
+            foreach ($item[$field] ?? [] as $other) {
+                if (!isset($all[$other]) && !str_contains($notes, $other)) $errors[] = "$id names $other in `$field`, but that package isn't listed. List it, or explain it in the description or warning.";
             }
-            if (isset($item['suggestions']) && !array_key_exists($item['suggestions'], $suggestions)) throw new RuntimeException("Missing suggestion: $id");
-            $all[$id] = $item + ['category' => $type];
         }
     }
     foreach ($suggestions as $name => $items) {
-        if (!preg_match('/^[a-z0-9_]+$/D', $name) || !array_is_list($items)) throw new RuntimeException("Invalid suggestion list: $name");
+        if (!preg_match('/^[a-z0-9_]+$/D', $name)) { $errors[] = "Invalid suggestion list name: $name"; continue; }
+        if (!array_is_list($items)) { $errors[] = "suggestions/$name.json must contain a list"; continue; }
         $seen = [];
-        foreach ($items as $item) {
-            if (!is_array($item) || !valid_id($item['id'] ?? null)) throw new RuntimeException("Invalid suggestion ID: $name");
-            foreach (['label', 'repo'] as $field) if (!is_string($item[$field] ?? null)) throw new RuntimeException("Missing suggestion $field: $name");
-            foreach (['reason', 'source'] as $field) if (isset($item[$field]) && !is_string($item[$field])) throw new RuntimeException("Invalid suggestion $field: $name");
-            if (isset($seen[$item['id']])) throw new RuntimeException("Duplicate suggestion: $name");
+        foreach ($items as $index => $item) {
+            $label = "suggestions/$name.json " . (is_array($item) && is_string($item['id'] ?? null) ? $item['id'] : "entry $index");
+            if ($found = schema_errors($item, record_schema('suggestion_list'), $label)) { array_push($errors, ...$found); continue; }
+            if (isset($seen[$item['id']])) $errors[] = "$label is listed twice";
             $seen[$item['id']] = true;
         }
     }
+    return $errors;
+}
+
+function validate_reference(array $categories, array $suggestions): array {
+    if ($errors = reference_errors($categories, $suggestions)) throw new RuntimeException(implode("\n", array_slice($errors, 0, 20)));
+    $all = [];
+    foreach ($categories as $type => $items) foreach ($items as $item) $all[$item['id']] = $item + ['category' => $type];
     return $all;
 }
 
@@ -70,6 +127,69 @@ function load_reference(string $root): array {
     foreach (glob("$root/suggestions/*.json") as $file) $suggestions[basename($file, '.json')] = read_records($file);
     $all = validate_reference($categories, $suggestions);
     return ['categories' => $categories, 'suggestions' => $suggestions, 'all' => $all];
+}
+
+/** Run a read-only Git command, or return null when Git or the history isn't available. */
+function git_output(string $root, array $arguments): ?string {
+    $process = @proc_open(['git', '-C', $root, ...$arguments], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) return null;
+    $output = stream_get_contents($pipes[1]);
+    stream_get_contents($pipes[2]);
+    foreach ($pipes as $pipe) fclose($pipe);
+    return proc_close($process) === 0 ? trim($output) : null;
+}
+
+/** The day the package data last changed: today for uncommitted edits, otherwise the date of the last data commit. */
+function dataset_date(string $root): string {
+    // Release archives have no Git history, so the builder records the date in this file.
+    if (is_file("$root/DATASET_DATE")) {
+        $date = trim(file_get_contents("$root/DATASET_DATE"));
+    } else {
+        $changes = git_output($root, ['status', '--porcelain', '--', ...ADL_DATA_PATHS]);
+        $date = $changes ? gmdate('Y-m-d') : ($changes === null ? null : git_output($root, ['log', '-1', '--format=%cs', '--', ...ADL_DATA_PATHS]));
+    }
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date ?? '')) throw new RuntimeException('Cannot tell when the data last changed. Build from a Git checkout or a source archive with DATASET_DATE.');
+    return $date;
+}
+
+/** Every number the reference states about the data comes from here. */
+function dataset_info(array $data, string $date): array {
+    $count = fn(callable $test) => count(array_filter($data['all'], $test));
+    return [
+        'date' => $date,
+        'packages' => count($data['all']),
+        'files' => array_map('count', $data['categories']),
+        'levels' => array_map(fn($level) => $count(fn($i) => $i['removal'] === $level), array_combine(array_keys(ADL_REMOVALS), array_keys(ADL_REMOVALS))),
+        'suggestion_lists' => count($data['suggestions']),
+        'empty_suggestion_lists' => count(array_filter($data['suggestions'], fn($items) => $items === [])),
+        'missing_labels' => $count(fn($i) => !isset($i['label'])),
+        'unsafe_without_warning' => $count(fn($i) => $i['removal'] === 'unsafe' && trim($i['warning'] ?? '') === ''),
+        'empty_descriptions' => $count(fn($i) => trim($i['description']) === ''),
+        'with_device_result' => $count(fn($i) => !empty($i['device_results'])),
+        'with_link_only' => $count(fn($i) => empty($i['device_results']) && !empty($i['web'])),
+        'without_source' => $count(fn($i) => empty($i['device_results']) && empty($i['web'])),
+    ];
+}
+
+/** Read each relation from both sides, because most records only state it on one. */
+function package_relations(array $all): array {
+    $relations = ['dependencies' => [], 'required_by' => []];
+    foreach ($all as $id => $item) {
+        foreach (['dependencies' => 'required_by', 'required_by' => 'dependencies'] as $field => $reverse) {
+            foreach ($item[$field] ?? [] as $other) {
+                $relations[$field][$id][$other] = true;
+                $relations[$reverse][$other][$id] = true;
+            }
+        }
+    }
+    foreach ($relations as $field => $items) {
+        foreach ($items as $id => $others) {
+            $others = array_map('strval', array_keys($others));
+            sort($others);
+            $relations[$field][$id] = $others;
+        }
+    }
+    return $relations;
 }
 
 function external_link(string $url, string $label): string {
@@ -87,8 +207,28 @@ function package_paths(array $all): array {
     return $paths;
 }
 
-function render_package(string $type, array $item, array $all, ?array $paths = null): string {
+/** Say plainly whether anyone's phone is behind this record. */
+function render_evidence(array $item): string {
+    $results = count($item['device_results'] ?? []);
+    if ($results) $text = $results === 1 ? 'One device result is recorded below.' : "$results device results are recorded below.";
+    elseif (!empty($item['web'])) $text = 'Reference links only. No device result is recorded.';
+    else $text = 'No device result and no reference link is recorded.';
+    return '<p class="evidence"><strong>Evidence:</strong> ' . $text . ' <a href="../reading-guide.html#what-the-evidence-line-means">What this means</a></p>' . "\n";
+}
+
+function render_device_results(array $results): string {
+    $content = "<h2>Device results</h2>\n<ul>\n";
+    foreach ($results as $result) {
+        $content .= '<li><strong>' . html($result['device']) . '</strong>, ' . html($result['os']) . '. ' . ADL_ACTIONS[$result['action']] . ': ' . lcfirst(ADL_OUTCOMES[$result['outcome']]) . '.';
+        if (isset($result['note'])) $content .= ' ' . html_lines($result['note']);
+        $content .= ' <span class="result-source">' . external_link($result['source'], 'Report from ' . $result['date']) . "</span></li>\n";
+    }
+    return $content . "</ul>\n";
+}
+
+function render_package(string $type, array $item, array $all, ?array $paths = null, ?array $relations = null, ?string $date = null): string {
     $paths ??= package_paths($all);
+    $relations ??= package_relations($all + [$item['id'] => $item]);
     $id = html($item['id']);
     $name = html($item['label'] ?? $item['id']);
     $removal = $item['removal'];
@@ -99,19 +239,22 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     $content = '<p class="eyebrow">Package reference</p>' . "\n<h1>$name</h1>\n";
     $content .= '<p class="package-id"><code>' . $id . "</code></p>\n";
     $content .= '<div class="tags"><span>' . $category . '</span><span data-tag="' . $removal . '">' . $status . "</span></div>\n";
+    $undo = ' <a href="../reading-guide.html#undo-a-change">How to undo a change</a>';
     if ($removal === 'unsafe') {
-        $content .= '<aside class="risk-note danger"><strong>Keep this package installed.</strong><p>General guidance: this entry is marked unsafe. Removal can break device functions. This reference has not tested your phone or ROM.</p></aside>' . "\n";
+        $content .= '<aside class="risk-note danger"><strong>Keep this package installed.</strong><p>General guidance: this entry is marked unsafe. Removal can break device functions. This reference has not tested your phone or ROM.' . $undo . '</p></aside>' . "\n";
     } elseif ($removal === 'caution') {
-        $content .= '<aside class="risk-note"><strong>Investigate before changing it.</strong><p>Read the recorded notes and check device-specific dependencies. Missing information is not evidence of safety.</p></aside>' . "\n";
+        $content .= '<aside class="risk-note"><strong>Investigate before changing it.</strong><p>Read the recorded notes and check device-specific dependencies. Missing information is not evidence of safety.' . $undo . '</p></aside>' . "\n";
     } else {
-        $content .= '<aside class="risk-note"><strong>A recorded classification, not a device-safety guarantee.</strong><p>Check your exact package, ROM and recovery options before considering removal or replacement.</p></aside>' . "\n";
+        $content .= '<aside class="risk-note"><strong>A recorded classification, not a device-safety guarantee.</strong><p>Check your exact package, ROM and recovery options before considering removal or replacement.' . $undo . '</p></aside>' . "\n";
     }
+    $content .= render_evidence($item);
     if (trim($item['warning'] ?? '') !== '') $content .= '<h2>Recorded warning</h2><div class="package-description">' . html_lines($item['warning']) . "</div>\n";
+    if (!empty($item['device_results'])) $content .= render_device_results($item['device_results']);
     $content .= '<h2>Recorded notes</h2><div class="package-description">' . html_lines($description) . "</div>\n";
     foreach (['dependencies' => 'Depends on', 'required_by' => 'Required by'] as $field => $heading) {
-        if (empty($item[$field])) continue;
+        if (empty($relations[$field][$item['id']])) continue;
         $content .= "<h2>$heading</h2>\n<ul>\n";
-        foreach ($item[$field] as $dependency) {
+        foreach ($relations[$field][$item['id']] as $dependency) {
             $link = isset($all[$dependency]) ? '<a href="' . html($paths[$dependency]) . '.html"><code>' . html($dependency) . '</code></a>' : '<code>' . html($dependency) . '</code> (not listed in this snapshot)';
             $content .= "<li>$link</li>\n";
         }
@@ -126,7 +269,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
         foreach ($item['web'] as $url) $content .= '<li>' . external_link($url, $url) . "</li>\n";
         $content .= "</ul>\n";
     }
-    $content .= '<div class="record-footer"><p>Source: <a href="https://github.com/SysAdminDoc/android-debloat-list/blob/master/' . $type . '.json">' . $type . '.json</a>. Dataset snapshot: 2026-05-14.</p>';
+    $content .= '<div class="record-footer"><p>Source: <a href="https://github.com/SysAdminDoc/android-debloat-list/blob/master/' . $type . '.json">' . $type . '.json</a>.' . ($date === null ? '' : " Data last changed: $date.") . '</p>';
     $content .= '<p><a href="' . html(ADL_REPORT_FORM . '&package=' . rawurlencode($item['id'])) . '">Report a problem with this record</a>. The form opens on GitHub with this package ID filled in.</p>';
     $content .= '<p><a href="app-manager://details?id=' . rawurlencode($item['id']) . '">Open in App Manager</a> requires a compatible app on your device. This reference cannot remove packages.</p>';
     return $content . '<p><a href="../index.html">Reference overview</a> · <a href="../reading-guide.html">How to read an entry</a></p></div>' . "\n";

@@ -20,6 +20,9 @@
     {
         "id": "com.Rogers.MyRogersTab",
         "description": "Appears to be the tablet version of MyRogers (https://play.google.com/store/apps/details?id=com.fivemobile.myaccount), an app to manage your account with Canadian carrier Rogers.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.fivemobile.myaccount"
+        ],
         "removal": "delete"
     },
     {
@@ -468,6 +471,9 @@
     {
         "id": "com.ironsource.appcloud.oobe.hutchison",
         "description": "AppCloud (discontinued) from ironSource, an advertising company.\nWorth reading:\nhttps://en.wikipedia.org/wiki/IronSource",
+        "web": [
+            "https://en.wikipedia.org/wiki/IronSource"
+        ],
         "removal": "delete"
     },
     {
@@ -482,7 +488,10 @@
     },
     {
         "id": "com.kuackmedia.orange",
-        "description": "Altice Music\nIt's a music application that allows you to stream music, but it comes pre-installed.\nhttps://play.google.com/store/apps/details?id=com.kuackmedia.orange",
+        "description": "Altice Music\nIt's a music application that allows you to stream music, but it comes pre-installed.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.kuackmedia.orange"
+        ],
         "removal": "delete"
     },
     {
@@ -607,7 +616,11 @@
     },
     {
         "id": "com.motorola.omadm.usc",
-        "description": "OMA Device Management for Verizon \nHandles configuration of the device (including first time use), enabling and disabling features provided by carriers.\nhttps://en.wikipedia.org/wiki/OMA_Device_Management\nI believe it's only useful if you want to use a Verizon service with a non branded phone (not sure at all)\nhttps://www.androidpolice.com/2015/03/10/android-5-1-includes-new-carrier-provisioning-api-allows-carriers-easier-methods-of-setting-up-services-on-devices-they-dont-control/\nDisplays annoying notifications if you unlocked your bootloader",
+        "description": "OMA Device Management for Verizon \nHandles configuration of the device (including first time use), enabling and disabling features provided by carriers.\nI believe it's only useful if you want to use a Verizon service with a non branded phone (not sure at all)\nDisplays annoying notifications if you unlocked your bootloader",
+        "web": [
+            "https://en.wikipedia.org/wiki/OMA_Device_Management",
+            "https://www.androidpolice.com/2015/03/10/android-5-1-includes-new-carrier-provisioning-api-allows-carriers-easier-methods-of-setting-up-services-on-devices-they-dont-control/"
+        ],
         "removal": "delete"
     },
     {
@@ -690,7 +703,10 @@
     },
     {
         "id": "com.naviexpert.NaviExpert",
-        "description": "Navigation T-Mobile\nhttps://play.google.com/store/apps/details?id=com.naviexpert.NaviExpert",
+        "description": "Navigation T-Mobile",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.naviexpert.NaviExpert"
+        ],
         "removal": "delete"
     },
     {
@@ -1124,7 +1140,10 @@
     },
     {
         "id": "com.telcel.contenedor",
-        "description": "Telcel app, Advertising company to get promotions.\nhttps://play.google.com/store/apps/details?id=com.telcel.contenedor",
+        "description": "Telcel app, Advertising company to get promotions.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.telcel.contenedor"
+        ],
         "removal": "delete"
     },
     {
@@ -1412,6 +1431,9 @@
         "id": "fr.orange.cineday",
         "label": "Orange Cineday",
         "description": "Useless app but Cineday is pretty nice.\nEvery Tuesday you can invite the person of your choice in movies (within the limit of available seats).\nYou can just use https://cineday.orange.fr/cineday/",
+        "web": [
+            "https://cineday.orange.fr/cineday/"
+        ],
         "removal": "delete"
     },
     {
@@ -1545,6 +1567,10 @@
     {
         "id": "com.nttdocomo.android.anshinsecurity",
         "description": "Anshin-security (https://www.docomo.ne.jp/service/anshin_security/)\ndocomo's security suite providing virus scanning, spam call/email prevention and so on.\nSafe to remove, but you may want to check https://mydocomo.docomo.ne.jp for subscriptions. Frequently bundled with device insurance service.",
+        "web": [
+            "https://www.docomo.ne.jp/service/anshin_security/",
+            "https://mydocomo.docomo.ne.jp"
+        ],
         "removal": "delete"
     },
     {
@@ -1597,6 +1623,9 @@
     {
         "id": "com.nttdocomo.android.mascot",
         "description": "my daiz (https://www.docomo.ne.jp/service/mydaiz/)\ndocomo's information (e.g. weather, news) app. Also displays a mascot (looks like tofu) on docomo LIVE UX. Requires lots of permissions.",
+        "web": [
+            "https://www.docomo.ne.jp/service/mydaiz/"
+        ],
         "removal": "delete"
     },
     {
@@ -1625,6 +1654,9 @@
         "dependencies": [
             "com.nttdocomo.android.felicaremotelock"
         ],
+        "web": [
+            "https://www.docomo.ne.jp/service/lock/"
+        ],
         "removal": "delete"
     },
     {
@@ -1635,11 +1667,17 @@
     {
         "id": "com.nttdocomo.android.wipe",
         "description": "Remote Wipe (https://www.docomo.ne.jp/service/initialization/)\nAllows docomo customer support to wipe your device upon request. This does NOT clear data inside the FeliCa chip.\nSafe to remove. Google's \"Find Hub\" or oem provided services are better-integrated alternatives.\nNOTE: To uninstall this, open settings > App permission > Special app access > Device admin apps and disable this app (May vary depending on your device).",
+        "web": [
+            "https://www.docomo.ne.jp/service/initialization/"
+        ],
         "removal": "delete"
     },
     {
         "id": "jp.co.nttdocomo.anshinmode",
         "description": "Anshin-Filter for docomo (https://www.docomo.ne.jp/service/anshin_filter/0)\nCarrier-provided parental controls. Terrible.\nCauses excessive battery drain on both parent and child devices due to heavy background polling, and a ton of other issues.\nIf you care about your child's better well-being, digital experience and parent-child relationships, consider using alternative services such as Google Family link.\nStrongly recommended to uninstall.",
+        "web": [
+            "https://www.docomo.ne.jp/service/anshin_filter/0"
+        ],
         "removal": "delete"
     },
     {
@@ -1653,11 +1691,18 @@
         "dependencies": [
             "com.nttdocomo.android.docomoset"
         ],
+        "web": [
+            "https://mydocomo.docomo.ne.jp",
+            "https://spf.spmode.ne.jp/location/posinfo_sp"
+        ],
         "removal": "delete"
     },
     {
         "id": "jp.co.nttdocomo.saigaiban",
         "description": "Disaster kit (https://www.docomo.ne.jp/info/disaster/disaster_kit/)\nA dedicated app for docomo's safety registration service used during major emergencies. It allows users to post and search for safety status.\nNOTE: This is not related to the core functionality of Area Mail (early warning). For checking Area Mail history, you can find it in system settings.\nSafe to remove; use web171.jp, Disaster Message Dial (171) or LINE's safety status feature instead for about safety status.",
+        "web": [
+            "https://www.docomo.ne.jp/info/disaster/disaster_kit/"
+        ],
         "removal": "delete"
     },
     {
@@ -1668,11 +1713,17 @@
     {
         "id": "ca.bell.selfserve.mybellmobile",
         "description": "Bell's 'award winning' (no source) app for managing your Bell account and services. Useless, especially if you don't use Bell. (https://play.google.com/store/apps/details?id=ca.bell.selfserve.mybellmobile). Note that Bell violates section F.1 of the Canadian Wireless Code by selling locked devices. If you use Bell, switch carriers if possible! Don't support lawbreaking companies.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=ca.bell.selfserve.mybellmobile"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.quickplay.android.bellmediaplayer",
         "description": "App for watching your Bell Fibe TV on the go. Useless, especially if you don't use Bell. (https://play.google.com/store/apps/details?id=com.quickplay.android.bellmediaplayer). Note that Bell violates section F.1 of the Canadian Wireless Code by selling locked devices. If you use Bell, switch carriers if possible! Don't support lawbreaking companies.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.quickplay.android.bellmediaplayer"
+        ],
         "removal": "delete"
     },
     {
@@ -1682,7 +1733,10 @@
     },
     {
         "id": "com.kddi.android.cmail",
-        "description": "+Message\nA Japanese messaging and e-mail app.\nhttps://play.google.com/store/apps/details?id=com.kddi.android.cmail",
+        "description": "+Message\nA Japanese messaging and e-mail app.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.kddi.android.cmail"
+        ],
         "removal": "delete"
     },
     {
@@ -1697,12 +1751,20 @@
     },
     {
         "id": "com.digitalturbine.android.apps.news.att",
-        "description": "Essentials\nThis application results in fullscreen advertisements upon unlocking the device.\nhttps://play.google.com/store/apps/details?id=com.digitalturbine.android.apps.news.att&hl=en_US\nhttps://www.virustotal.com/gui/file/a7625586ea2d21efcb76b528c5ad66c9cf77e74a52029cabcd415deff5b5107d/details\nhttps://reports.exodus-privacy.eu.org/en/reports/com.digitalturbine.android.apps.news.att/latest/",
+        "description": "Essentials\nThis application results in fullscreen advertisements upon unlocking the device.",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.digitalturbine.android.apps.news.att&hl=en_US",
+            "https://www.virustotal.com/gui/file/a7625586ea2d21efcb76b528c5ad66c9cf77e74a52029cabcd415deff5b5107d/details",
+            "https://reports.exodus-privacy.eu.org/en/reports/com.digitalturbine.android.apps.news.att/latest/"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.dot.app.sancharsaathi",
-        "description": "Spyware billed as citizen-centric safety tool that is required by Goverment of India be pre-installed.\nhttps://www.reuters.com/sustainability/boards-policy-regulation/what-is-indias-politically-contentious-sanchar-saathi-cyber-safety-app-2025-12-02",
+        "description": "Spyware billed as citizen-centric safety tool that is required by Goverment of India be pre-installed.",
+        "web": [
+            "https://www.reuters.com/sustainability/boards-policy-regulation/what-is-indias-politically-contentious-sanchar-saathi-cyber-safety-app-2025-12-02"
+        ],
         "removal": "delete"
     },
     {
@@ -1733,6 +1795,9 @@
     {
         "id": "com.telenav.app.android.bell",
         "description": "Bell Navigator app. It works, but there are much better Maps apps available. https://play.google.com/store/apps/details?id=com.telenav.app.android.bell",
+        "web": [
+            "https://play.google.com/store/apps/details?id=com.telenav.app.android.bell"
+        ],
         "removal": "delete"
     }
 ]
