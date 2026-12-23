@@ -69,7 +69,7 @@ A vulnerability doesn't change the `removal` value. Don't write that removing an
 | `caution` | Caution | Read the notes and investigate dependencies first. |
 | `unsafe` | Unsafe to remove | Keep it installed unless you have device-specific evidence and a recovery plan. |
 
-Many `unsafe` records have no separate `warning`. `php scripts/dataset_info.php` prints how many, along with the other counts and the data date. For those records the browser supplies a clearly labelled general warning, not invented package-specific findings. Missing dependencies don't mean that an app has none.
+Many `unsafe` records have no separate `warning`. `php scripts/dataset_info.php` prints how many, along with the other counts and the data date. For those records the browser supplies a clearly labeled general warning, not invented package-specific findings. Missing dependencies don't mean that an app has none.
 
 ## Replacement suggestions
 

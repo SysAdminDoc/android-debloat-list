@@ -42,7 +42,7 @@ Disabling an app stops it and keeps its data. Uninstalling it for your user dele
 | Disable | `adb shell pm disable-user --user 0 PACKAGE` | `adb shell pm enable --user 0 PACKAGE` |
 | Uninstall for your user | `adb shell pm uninstall --user 0 PACKAGE` | `adb shell cmd package install-existing --user 0 PACKAGE` |
 
-Restart the phone afterwards. In several reports the problem only went away after a reboot. If ADB can't reach the phone anymore, a factory reset from recovery mode brings built-in apps back, and it erases everything else.
+Restart the phone afterward. In several reports the problem only went away after a reboot. If ADB can't reach the phone anymore, a factory reset from recovery mode brings built-in apps back, and it erases everything else.
 
 **Android 17 blocks the uninstall command for built-in apps** unless it runs as root. You'll see this:
 
