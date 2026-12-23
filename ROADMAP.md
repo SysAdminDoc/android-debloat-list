@@ -28,13 +28,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Acceptance: WHEN a reader follows any "report a correction" link, the system SHALL open a form that requires the package ID, device model, Android or ROM version, and what happened.
   Complexity: S
 
-- [ ] P0 — Make removal warnings readable in all five browser themes
-  Why: In the Rust theme "Keep this package installed." has a contrast of 1.01:1, so the most important sentence on the page can't be seen.
-  Evidence: `browser/custom.css` styles only the Ayu and Light themes, while the page menu offers Light, Rust, Coal, Navy and Ayu; https://www.w3.org/TR/WCAG22/ success criterion 1.4.3.
-  Touches: browser/custom.css
-  Acceptance: WHEN a package page is shown in any selectable theme, the system SHALL give the risk note, level tag, lead text, eyebrow text and links a contrast of at least 4.5:1.
-  Complexity: S
-
 ### P1
 
 - [ ] P1 — Report UAD-NG changes for review instead of only adding missing IDs
