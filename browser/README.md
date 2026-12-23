@@ -13,9 +13,11 @@ This is an offline reference, not a debloating app. It can't inspect your phone 
 
 ## Find an entry
 
-Use the search button at the top of the page. Try `com.facebook.appmanager` or `com.android.systemui`. Choose a result by its package ID, since several apps share the same label.
+Use the search button at the top of the page. Any part of a package ID or app name works, so `systemui` finds `com.android.systemui`. Each result shows its removal level, and you can limit the results to one level or category. Choose by package ID, since several apps share the same label.
 
-Browse [AOSP](categories/aosp.md), [Carrier](categories/carrier.md), [Google](categories/google.md), [Other packages](categories/misc.md) or [Device makers](categories/oem.md) in the sidebar.
+Do you have a list from your phone? [Check the whole list](check-list.md) at once.
+
+Browse [AOSP](categories/aosp.md), [Carrier](categories/carrier.md), [Google](categories/google.md), [Other packages](categories/misc.md) or [Device makers](categories/oem.md).
 
 <aside class="risk-note"><strong>A classification isn't a safety guarantee.</strong><p>Device builds differ. Missing notes or dependencies don't mean removal is safe. Read the warning and learn <a href="reading-guide.html#undo-a-change">how to undo a change</a> before you make one.</p></aside>
 

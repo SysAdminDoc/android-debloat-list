@@ -133,6 +133,9 @@ def main():
                 files[prefix + file.relative_to(directory).as_posix()] = file.read_bytes()
 
     add_tree(ROOT / "browser/book", "reference/")
+    # mdBook always writes its contents list of every page. The template has its own sidebar and never loads it.
+    for name in [name for name in files if re.fullmatch(r"reference/toc(-\w+)?\.(js|html)", name)]:
+        del files[name]
     for category in CATEGORIES:
         files[f"data/{category}.json"] = (ROOT / f"{category}.json").read_bytes()
         files[f"source/{category}.json"] = files[f"data/{category}.json"]
@@ -145,6 +148,7 @@ def main():
     for file in (ROOT / "browser").iterdir():
         if file.is_file():
             files["source/browser/" + file.name] = file.read_bytes()
+    add_tree(ROOT / "browser/theme", "source/browser/theme/")
     # The archive has no Git history, so its source tree carries the data date.
     files["source/DATASET_DATE"] = (info["date"] + "\n").encode()
     offline = (ROOT / "docs/OFFLINE.md").read_text(encoding="utf-8")

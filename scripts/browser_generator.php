@@ -25,12 +25,16 @@ function generate_reference(string $root): void {
     if (!preg_match('/^\d+\.\d+\.\d+$/D', $version)) throw new RuntimeException('Invalid VERSION');
     $values = ['{{VERSION}}' => $version, '{{DATA_DATE}}' => $info['date']];
     foreach ($info as $name => $value) if (is_int($value)) $values['{{' . strtoupper($name) . '}}'] = number_format($value);
-    foreach (['README.md', 'reading-guide.md'] as $page) {
+    $guide = '';
+    foreach (['README.md', 'reading-guide.md', 'check-list.md'] as $page) {
         $content = strtr(file_get_contents("$root/browser/$page"), $values);
         if (preg_match('/\{\{\w+\}\}/', $content, $unknown)) throw new RuntimeException("Unknown value $unknown[0] in browser/$page");
         $write($page, $content);
+        if ($page === 'reading-guide.md') $guide = $content;
     }
-    $summary = "# Summary\n\n[Reference overview](README.md)\n\n[How to read an entry](reading-guide.md)\n\n# Packages\n\n";
+    $lookup = json_encode(lookup_data($data, $paths, $guide), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $write('packages.js', "window.adl_packages = $lookup;\n");
+    $summary = "# Summary\n\n[Reference overview](README.md)\n\n[How to read an entry](reading-guide.md)\n\n[Check a package list](check-list.md)\n\n# Packages\n\n";
     foreach ($data['categories'] as $type => $items) {
         usort($items, fn($a, $b) => strnatcasecmp($a['label'] ?? $a['id'], $b['label'] ?? $b['id']) ?: strcmp($a['id'], $b['id']));
         $label = ADL_CATEGORIES[$type];
@@ -50,7 +54,7 @@ function generate_reference(string $root): void {
     $summary .= "\n# Replacement notes\n\n- [Replacement categories](suggestions/index.md)\n";
     $suggestionIndex = "# Replacement categories\n\nHistorical alternatives from {$info['suggestion_lists']} categories. {$info['empty_suggestion_lists']} lists are empty. Read each entry's limitations and check current availability before installing an app.\n\n";
     foreach ($data['suggestions'] as $name => $items) {
-        $title = ucwords(str_replace('_', ' ', $name));
+        $title = suggestion_title($name);
         $summary .= "  - [$title](suggestions/$name.md)\n";
         $suggestionIndex .= "- [$title]($name.md): " . count($items) . " recorded alternatives\n";
         $write("suggestions/$name.md", render_suggestions($name, $items));

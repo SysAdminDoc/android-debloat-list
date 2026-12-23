@@ -22,6 +22,11 @@
 - Added published vulnerabilities to 18 packages: the CVE number, what an attacker can do, the affected versions, the fix if there is one, and the advisory. On some Infinix phones, `com.transsion.agingfunction` lets any app factory-reset the phone.
 - Added 45 packages that only UAD-NG listed, with its list as their source. `com.android.permissioncontroller` and two Omnipod insulin pump apps are `unsafe`.
 - Removed 41 apps that people install themselves, such as Magisk, AdAway, NewPipe and Bitwarden. No phone maker or carrier is known to ship them, and a tool that removes everything marked `delete` would have taken them out. Brave and X stay because HTC and Huawei shipped them. The dataset now has 5,484 package records.
+- Search finds a package by any part of its ID, label, warning, phone name or CVE number. The old search only matched the start of a word, so `honeyboard` found nothing. Results show the removal level and can be narrowed by level or category.
+- Added an offline page that checks a pasted package list. Paste the output of `adb shell pm list packages` and it groups the packages by level, with a link to each record.
+- Made the reference easier to use with a keyboard or screen reader. Links in text are underlined, the contents button works with both, and single letters no longer trigger shortcuts while you read.
+- The offline download unpacks to less and searches faster. The search data went from 23 MB to under 1 MB, and the contents list isn't repeated on every page any more.
+- Removed the old Highlight.js program from the reference. The pages never needed it.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

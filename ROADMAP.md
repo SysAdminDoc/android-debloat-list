@@ -19,32 +19,7 @@ No bulk data refresh or removal-policy change is included in the presentation re
 
 Each item names the evidence behind it. Issue numbers without a project name belong to MuntashirAkon/android-debloat-list.
 
-### P0
-
-### P1
-
-- [ ] P1 — Find packages by any part of their name
-  Why: Searching `honeyboard`, `securitycenter`, `samsungapps` or `smartsuggestions` returns nothing, and `systemui` leaves out `com.android.systemui`.
-  Evidence: mdBook's tokenizer splits on spaces and hyphens only, so a dotted ID is one word that matches only from its start.
-  Touches: scripts/reference.php, scripts/browser_generator.php, scripts/test.php
-  Acceptance: WHEN a reader searches each of those five terms offline, the system SHALL show the matching package in the first five results, and an exact ID SHALL still rank first.
-  Complexity: S
-
 ### P2
-
-- [ ] P2 — Show the removal level in search results and let readers filter by it
-  Why: Results are bare names capped at 20 with no total, so a reader must open each page to learn whether a package is unsafe.
-  Evidence: `browser/book.toml` (`limit-results = 20`); generated search page.
-  Touches: browser/book.toml, a script in browser/, browser/custom.css
-  Acceptance: WHEN a search returns results, the system SHALL show each package's level and category, the total number of matches, and controls that limit results to one level or category. It works from `file://`.
-  Complexity: M
-
-- [ ] P2 — Add an offline page that checks a pasted package list
-  Why: Readers start from the list on their own phone, not from one name.
-  Evidence: UAD-NG issue 1306; bulk lookup at https://sysapps.bayton.org/; https://github.com/cyberresearch-us/android-debloat-advisor
-  Touches: scripts/browser_generator.php, a script in browser/, browser/README.md
-  Acceptance: WHEN a reader pastes `pm list packages` output with the network off, the system SHALL list each known package with its level and page link, list unknown ones as "not in this list", and send nothing anywhere.
-  Complexity: M
 
 - [ ] P2 — Add phone packages requested in the parent project
   Why: Owners already supplied the names and what the packages do.
@@ -59,13 +34,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Touches: google.json, oem.json, THIRD-PARTY-NOTICES.txt, scripts/test.php
   Acceptance: WHEN one of the 181 IDs is searched, the system SHALL show a record that names at least two TV models with their Android version and says whether a restart was reported. Tuner, input, remote and launcher packages SHALL NOT be `delete`.
   Complexity: L
-
-- [ ] P2 — Meet WCAG 2.2 AA on the generated pages
-  Why: Links inside text can't be told apart in the default theme, two sidebar targets are under 24 pixels, and single-key shortcuts fire while a screen reader is in use.
-  Evidence: https://www.w3.org/TR/WCAG22/ criteria 1.4.1, 2.1.4, 2.5.8 and 4.1.2; https://github.com/rust-lang/mdBook/issues/1020; https://github.com/rust-lang/mdBook/issues/3274
-  Touches: browser/custom.css, a script or theme override in browser/, scripts/build.py
-  Acceptance: WHEN an accessibility scan runs on the overview, a package page and the search results, the system SHALL report no serious or critical finding from this repository's styles; `s` and `/` do nothing outside the search box; the no-JavaScript contents frame has a title.
-  Complexity: M
 
 - [ ] P2 — Publish one versioned data file with each release
   Why: Other tools fetch the five files straight from a branch and can't tell when the data or its shape changed.
@@ -89,20 +57,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
   Complexity: S
 
 ### P3
-
-- [ ] P3 — Drop the outdated Highlight.js from the reference
-  Why: The bundled 10.1.1 is inside two published advisory ranges, and no page needs code highlighting.
-  Evidence: https://github.com/advisories/GHSA-vfrc-7r7c-w9mx; https://github.com/advisories/GHSA-7wwv-vh3v-89cq
-  Touches: a theme override in browser/, THIRD-PARTY-NOTICES.txt
-  Acceptance: WHEN the reference is built, it SHALL contain no Highlight.js release older than 10.4.1, and pages load with no console error.
-  Complexity: S
-
-- [ ] P3 — Cut the repeated sidebar from every page
-  Why: Each page builds about 16,800 elements because the full package list is in its sidebar, and the site is 155 MB.
-  Evidence: measured on the generated site on 2026-12-22; https://github.com/rust-lang/mdBook/issues/704
-  Touches: scripts/browser_generator.php, browser/book.toml, a theme override in browser/
-  Acceptance: WHEN a package page is opened, it SHALL build fewer than 3,000 elements, and every package stays reachable from its category page and from search.
-  Complexity: L
 
 - [ ] P3 — Allow translated labels, notes and warnings
   Why: Warnings matter most to readers who don't read English, and the list has no place for a translation.

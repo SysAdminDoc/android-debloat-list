@@ -31,6 +31,30 @@ try {
     $smallInfo = dataset_info($small, '2026-01-31');
     check([$smallInfo['packages'], $smallInfo['missing_labels'], $smallInfo['unsafe_without_warning'], $smallInfo['empty_descriptions'], $smallInfo['empty_suggestion_lists'], $smallInfo['date']] === [1, 1, 1, 1, 1, '2026-01-31'], 'Counts follow the data');
 
+    // The search data has to find every package by any part of its name, warning, device or CVE number.
+    $lookup = lookup_data($data, $paths, (string)file_get_contents("$root/browser/reading-guide.md"));
+    $rows = array_column($lookup['packages'], null, 0);
+    check(count($lookup['packages']) === $info['packages'] && count($rows) === $info['packages'], 'Search data has every package once');
+    $wrong = array_filter($data['all'], fn($item, $id) => [$rows[$id][2], $rows[$id][3], $rows[$id][5] ?? $id] !== [$item['removal'], $item['category'], $paths[$id]], ARRAY_FILTER_USE_BOTH);
+    check($wrong === [], 'Search data has the level, category and page of every package');
+    $sample = ['a.b' => ['id' => 'a.b', 'label' => 'a.b', 'description' => "First line\nSecond `line`", 'removal' => 'caution', 'category' => 'oem', 'warning' => 'It locks the phone.',
+        'device_results' => [['device' => 'Pixel 9', 'os' => 'Android 17', 'action' => 'disabled', 'outcome' => 'broken', 'note' => 'No sound.', 'date' => '2026-01-01', 'source' => 'https://example.org/']],
+        'vulnerabilities' => [['id' => 'CVE-2026-0001', 'effect' => 'Any app can read messages', 'affected' => 'All', 'source' => 'https://example.org/']]]];
+    $row = lookup_data(['all' => $sample, 'suggestions' => []], ['a.b' => 'a.b'])['packages'][0];
+    check($row === ['a.b', '', 'caution', 'oem', 'It locks the phone. First line. Second line. Pixel 9, Android 17. No sound. CVE-2026-0001: Any app can read messages'], 'Search text covers the warning, description, device results and vulnerabilities');
+    check(in_array('suggestions/keyboards.html', array_column($lookup['pages'], 1), true) && in_array('reading-guide.html#undo-a-change', array_column($lookup['pages'], 1), true), 'Search data has the replacement notes and the guide sections');
+
+    // The contents and the search filters are written out in the page template, so they can fall behind the data.
+    $template = (string)file_get_contents("$root/browser/theme/index.hbs");
+    $options = function (string $id) use ($template): array {
+        preg_match('~<select id="' . $id . '">(.*?)</select>~s', $template, $select);
+        preg_match_all('~<option value="([^"]+)">([^<]+)</option>~', $select[1] ?? '', $found);
+        return array_combine($found[1], $found[2]);
+    };
+    check($options('adl-level') === ADL_REMOVALS && $options('adl-category') === ADL_CATEGORIES, 'Search filters offer every level and category');
+    check(array_filter(array_keys(ADL_CATEGORIES), fn($type) => !str_contains($template, "{{ path_to_root }}categories/$type.html\"")) === [], 'Contents link to every category');
+    check(str_contains(render_package('oem', $sample['a.b'], $sample, ['a.b' => 'a.b'], [], '2026-01-31'), '<a href="../categories/oem.html">'), 'A package page links to its category');
+
     // These records were listed for removal until owners reported a locked phone, a boot loop or a lost setting.
     $reported = [
         'jp.co.omronsoft.iwnnime.ml' => ['unsafe', 'lock screen', '/1333'],

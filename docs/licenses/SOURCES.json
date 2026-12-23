@@ -12,18 +12,6 @@
     "sha256": "a798e7b5fa604117d52d607e05f1cbac3b2fa5da087837f412a1a3c866b4b748"
   },
   {
-    "name": "elasticlunr-MIT.txt",
-    "source": "https://raw.githubusercontent.com/weixsong/elasticlunr.js/v0.9.5/LICENSE",
-    "bytes": 1096,
-    "sha256": "7aa22f48b4ec3cf73b82c976d5476d3fa5232757bb1c06b7388a2dc520696763"
-  },
-  {
-    "name": "mark-MIT.txt",
-    "source": "https://raw.githubusercontent.com/julkue/mark.js/8.11.1/LICENSE",
-    "bytes": 1088,
-    "sha256": "402936bcc8f1b6947750eb9193183d7d0c4dbca3c0ba06398571d94ee85c24be"
-  },
-  {
     "name": "highlight-BSD-3-Clause.txt",
     "source": "https://raw.githubusercontent.com/highlightjs/highlight.js/10.1.1/LICENSE",
     "bytes": 1514,

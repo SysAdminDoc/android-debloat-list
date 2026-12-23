@@ -31,7 +31,9 @@ php scripts/browser_generator.php
 mdbook build browser
 ```
 
-Open `browser/book/index.html`. Use the theme button to switch between dark and light. Use the search button to find an exact package ID; labels aren't unique.
+Open `browser/book/index.html`. Use the theme button to switch between dark and light. The search button finds packages by any part of an ID, label, warning, phone or CVE number.
+
+`scripts/test_browser.py` drives the finished pages in a headless browser and fails if one of them asks for anything outside the folder. It needs `pip install playwright` and `playwright install chromium`, so the release builder doesn't run it. Pass `--axe path/to/axe.min.js` to scan the pages for accessibility problems as well.
 
 ## Release checklist
 
@@ -58,4 +60,4 @@ Structural checks don't verify every package's behavior on every ROM. No phone w
 
 The linter applies both schemas, then checks what a schema can't: duplicate package IDs across files, missing suggestion lists, dependencies on unlisted packages, links that only appear in a description, and device results without an explanation. The page generator refuses to run on data that fails. Three pairs of IDs differ only by capitalization; their generated filenames include a deterministic suffix to preserve all records on Windows. Missing optional labels and warnings remain visible data limitations.
 
-The bundled search index is about 20 MB. mdBook reports its size during the build. Search was exercised offline in the packaged reference; first-search speed depends on the reader's browser and hardware.
+The browser uses its own search (`browser/lookup.js`) and its own page template (`browser/theme/index.hbs`), because mdBook's search only matches the start of a word and its contents list repeats every category on every page. The generator writes the search data to `browser/src/packages.js`, about 1 MB, and pages load it the first time someone searches. After an mdBook update, run `mdbook init --theme` in an empty folder and compare its `index.hbs` with this one.

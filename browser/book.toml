@@ -9,23 +9,15 @@ description = "Look up Android package notes and removal classifications in the 
 preferred-dark-theme = "ayu"
 default-theme = "ayu"
 additional-css = ["custom.css"]
+additional-js = ["lookup.js"]
 smart-punctuation = false
 no-section-label = true
 site-url = "./"
 git-repository-url = "https://github.com/SysAdminDoc/android-debloat-list"
 
-[output.html.fold]
-enable = true
-level = 0
-
 [output.html.print]
 enable = false
 
+# lookup.js searches packages.js instead. mdBook's own index only finds an ID from its start, and it was 23 MB.
 [output.html.search]
-limit-results = 20
-use-boolean-and = true
-expand = true
-heading-split-level = 1
-
-[output.html.search.chapter]
-"categories" = { enable = false }
+enable = false

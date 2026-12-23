@@ -61,8 +61,8 @@ body { line-height: 1.65; }
 .content main { padding: 24px 0 56px; }
 .content h1 { font-size: clamp(2.4rem, 3vw, 3.7rem); line-height: 1.18; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .content h2 { margin-top: 32px; font-size: 2.3rem; }
-.content a { text-underline-offset: 3px; }
-.content a:focus-visible, button:focus-visible { outline: 3px solid var(--adl-focus); outline-offset: 4px; }
+.content main a:not(.header), #mdbook-searchresults a { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--adl-focus); outline-offset: 4px; }
 .eyebrow { color: var(--adl-eyebrow); font-size: 1.3rem; text-transform: uppercase; letter-spacing: .13em; margin-bottom: 10px; }
 .lead { font-size: 1.9rem; max-width: 740px; color: var(--adl-muted); }
 .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 26px 0; }
@@ -72,7 +72,7 @@ body { line-height: 1.65; }
 .package-id { overflow-wrap: anywhere; margin: 18px 0; }
 .package-id code { font-size: 1.5rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
-.tags span { border: 1px solid var(--adl-rule); padding: 5px 12px; border-radius: 6px; font-size: 1.35rem; }
+.tags span, .tags a { border: 1px solid var(--adl-rule); padding: 5px 12px; border-radius: 6px; font-size: 1.35rem; }
 .tags [data-tag=delete] { color: var(--adl-delete); border-color: currentColor; }
 .tags [data-tag=replace] { color: var(--adl-replace); border-color: currentColor; }
 .tags [data-tag=caution] { color: var(--adl-caution); border-color: currentColor; }
@@ -80,11 +80,34 @@ body { line-height: 1.65; }
 .risk-note { padding: 16px 20px; border: 1px solid var(--adl-rule); border-left: 4px solid var(--adl-note-edge); border-radius: 6px; color: var(--adl-panel-fg); background: var(--adl-note-bg); margin: 24px 0; }
 .risk-note p { margin: 6px 0 0; }
 .risk-note.danger { border-left-color: var(--adl-danger-edge); }
+/* mdBook hides the bar's own form until the search button is used. */
+.searchbar-outer { padding-top: 16px; }
+.searchbar-outer label, #adl-check label { display: block; margin-bottom: 6px; font-size: 1.4rem; }
+.search-filters { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.searchbar-outer .search-filters label { display: flex; align-items: center; gap: 10px; margin: 0; }
+#mdbook-searchbar, .search-filters select, .actions button, #adl-more, #adl-check textarea {
+    font: inherit; font-size: 1.5rem; color: var(--adl-panel-fg); background: var(--adl-panel-bg);
+    border: 1px solid var(--adl-rule); border-radius: 6px; padding: 7px 12px; min-height: 36px;
+}
+.actions button, #adl-more { cursor: pointer; }
+.actions { display: flex; gap: 10px; }
+#adl-more { margin: 4px 0 24px; }
+#adl-check textarea { box-sizing: border-box; width: 100%; font-family: var(--mono-font); font-size: 1.4rem; line-height: 1.5; resize: vertical; }
+#mdbook-searchbar { box-sizing: border-box; margin-inline: 0; }
+#mdbook-searchresults li { overflow-wrap: anywhere; padding: 8px 4px; }
+#mdbook-searchresults .tags { display: inline-flex; gap: 6px; margin: 4px 0 4px 8px; vertical-align: middle; }
+#mdbook-searchresults .tags span { padding: 1px 8px; font-size: 1.2rem; }
+#mdbook-searchresults mark { color: inherit; background: none; font-weight: 700; }
+#mdbook-searchresults code { font-size: 1.35rem; }
 .package-description { white-space: pre-line; overflow-wrap: anywhere; }
 .record-footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--adl-rule); font-size: 1.35rem; }
 .record-footer p { margin: 8px 0; }
 .sidebar .sidebar-scrollbox { overflow-x: hidden; }
-.sidebar .chapter a { white-space: normal; overflow-wrap: anywhere; }
+.sidebar .part-title { margin-top: 14px; }
+.sidebar .chapter a { display: block; padding: 5px 0; white-space: normal; overflow-wrap: anywhere; }
+/* Without JavaScript the contents checkbox itself takes the keyboard focus, under its icon. */
+html:not(.js) #mdbook-sidebar-toggle-anchor { display: block !important; position: absolute; opacity: 0; }
+html:not(.js) #mdbook-sidebar-toggle-anchor:focus-visible ~ .page-wrapper .left-buttons label { outline: 3px solid var(--adl-focus); }
 .content table { display: block; overflow-x: auto; width: 100%; }
 .content code { overflow-wrap: anywhere; }
 @media (max-width: 700px) {

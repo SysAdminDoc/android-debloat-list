@@ -249,7 +249,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     $description = $description === '' ? 'No description is recorded in this snapshot.' : $description;
     $content = '<p class="eyebrow">Package reference</p>' . "\n<h1>$name</h1>\n";
     $content .= '<p class="package-id"><code>' . $id . "</code></p>\n";
-    $content .= '<div class="tags"><span>' . $category . '</span><span data-tag="' . $removal . '">' . $status . "</span></div>\n";
+    $content .= '<div class="tags"><a href="../categories/' . $type . '.html">' . $category . '</a><span data-tag="' . $removal . '">' . $status . "</span></div>\n";
     $undo = ' <a href="../reading-guide.html#undo-a-change">How to undo a change</a>';
     if ($removal === 'unsafe') {
         $content .= '<aside class="risk-note danger"><strong>Keep this package installed.</strong><p>General guidance: this entry is marked unsafe. Removal can break device functions. This reference has not tested your phone or ROM.' . $undo . '</p></aside>' . "\n";
@@ -273,7 +273,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
         $content .= "</ul>\n";
     }
     if (isset($item['suggestions'])) {
-        $label = ucwords(str_replace('_', ' ', $item['suggestions']));
+        $label = suggestion_title($item['suggestions']);
         $content .= '<h2>Replacement notes</h2><p><a href="../suggestions/' . html($item['suggestions']) . '.html">' . html($label) . "</a>. Availability and suitability have not been rechecked for this release.</p>\n";
     }
     if (!empty($item['web'])) {
@@ -287,8 +287,40 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     return $content . '<p><a href="../index.html">Reference overview</a> · <a href="../reading-guide.html">How to read an entry</a></p></div>' . "\n";
 }
 
+function suggestion_title(string $name): string {
+    return ucwords(str_replace('_', ' ', $name));
+}
+
+/** Everything the package search and the list checker need, so they never have to open a page. */
+function lookup_data(array $data, array $paths, string $guide = ''): array {
+    $plain = fn(array $parts): string => trim(preg_replace(['/(?<![.!?:;,\s])[ \t\r]*\n\s*/', '/\s+/'], ['. ', ' '], str_replace('`', '', implode("\n", array_filter(array_map('trim', $parts), 'strlen')))));
+    $packages = [];
+    foreach ($data['all'] as $id => $item) {
+        $text = [$item['warning'] ?? '', $item['description']];
+        foreach ($item['device_results'] ?? [] as $result) array_push($text, "{$result['device']}, {$result['os']}.", $result['note'] ?? '');
+        foreach ($item['vulnerabilities'] ?? [] as $entry) $text[] = "{$entry['id']}: {$entry['effect']}";
+        $label = $item['label'] ?? '';
+        $row = [$id, $label === $id ? '' : $label, $item['removal'], $item['category'], $plain($text)];
+        if ($paths[$id] !== $id) $row[] = $paths[$id];
+        $packages[] = $row;
+    }
+    $pages = [];
+    foreach ($data['suggestions'] as $name => $items) {
+        $text = ['Replacement notes.'];
+        foreach ($items as $item) array_push($text, "{$item['label']} ({$item['id']}).", $item['reason'] ?? '');
+        $pages[] = [suggestion_title($name), "suggestions/$name.html", $plain($text)];
+    }
+    foreach (array_slice(preg_split('/^## /m', $guide), 1) as $section) {
+        [$heading, $body] = explode("\n", $section, 2);
+        $anchor = preg_replace('/[^a-z0-9_-]/', '', str_replace(' ', '-', strtolower($heading)));
+        $body = preg_replace(['/\[([^\]]*)\]\([^)]*\)/', '/^\|[ |-]+\|$/m', '/^```\w*$/m', '/[*|]/'], ['$1', '', '', ' '], $body);
+        $pages[] = [$heading, "reading-guide.html#$anchor", $plain([$body])];
+    }
+    return ['levels' => ADL_REMOVALS, 'categories' => ADL_CATEGORIES, 'packages' => $packages, 'pages' => $pages];
+}
+
 function render_suggestions(string $name, array $items): string {
-    $title = html(ucwords(str_replace('_', ' ', $name)));
+    $title = html(suggestion_title($name));
     $content = "<h1>$title</h1>\n<p>Historical replacement notes from the dataset. Check current availability, source and maintenance before installing anything.</p>\n";
     if (!$items) return $content . '<p class="risk-note">No replacement is listed for this category. An empty list is not a recommendation.</p>';
     foreach ($items as $item) {

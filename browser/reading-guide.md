@@ -62,7 +62,7 @@ A replacement list may be empty. Listed alternatives and store codes are histori
 
 Recorded references open their source websites. **Open in App Manager** hands the package ID to a compatible app if one is installed on the device. The reference itself has no device permissions.
 
-Browsing and search work locally with JavaScript enabled. Nothing is uploaded by this reference. External links require a connection and are governed by the destination's own behavior.
+Browsing works without JavaScript. Search and the [list checker](check-list.md) need it, and both run inside the page. Nothing is uploaded by this reference. External links require a connection and are governed by the destination's own behavior.
 
 ## Contribute evidence
 
