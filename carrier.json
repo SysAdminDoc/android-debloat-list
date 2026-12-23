@@ -411,8 +411,13 @@
     },
     {
         "id": "com.felicanetworks.mfc",
-        "description": "Chinese felicanetworks",
-        "removal": "delete"
+        "label": "Mobile FeliCa Client",
+        "description": "Mobile FeliCa client from FeliCa Networks in Japan. Apps need it to use the FeliCa contactless chip.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Contactless payment and transit apps that use FeliCa stop working, and may fail to install. Data already stored on the FeliCa chip stays there."
     },
     {
         "id": "com.felicanetworks.mfm",
@@ -421,18 +426,31 @@
     },
     {
         "id": "com.felicanetworks.mfm.main",
-        "description": "Chinese felicanetworks",
-        "removal": "delete"
+        "label": "Osaifu-Keitai",
+        "description": "The Osaifu-Keitai mobile wallet app from FeliCa Networks in Japan.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Services under the Osaifu-Keitai brand, such as iD and Mobile Suica, stop working."
     },
     {
         "id": "com.felicanetworks.mfs",
-        "description": "Chinese felicanetworks",
+        "description": "First-time setup for the FeliCa contactless chip on Japanese phones. FeliCa payments still work after it is removed.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "delete"
     },
     {
         "id": "com.felicanetworks.mfw.a.boot",
-        "description": "Chinese felicanetworks",
-        "removal": "delete"
+        "label": "Osaifu-Keitai Web Plugin",
+        "description": "Lets websites in your browser read payment details and take payments through FeliCa. From FeliCa Networks in Japan.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Websites can no longer take FeliCa payments through your browser."
     },
     {
         "id": "com.google.omadm.trigger",
@@ -721,8 +739,12 @@
     },
     {
         "id": "com.nttdocomo.android.applicationmanager",
-        "description": "Docomo Application Manager",
-        "removal": "delete"
+        "description": "Installs and updates apps from the Japanese carrier NTT Docomo.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Docomo apps can no longer be installed or updated through it. After putting it back, a restart may be needed."
     },
     {
         "id": "com.nttdocomo.android.dhome",

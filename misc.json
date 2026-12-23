@@ -189,7 +189,11 @@
         "id": "com.amazon.venezia",
         "label": "Amazon AppStore",
         "description": "AppStore from Amazon",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "replace",
+        "warning": "On Fire TV devices, removing this breaks the app drawer.",
         "suggestions": "app_stores"
     },
     {
@@ -928,12 +932,24 @@
     {
         "id": "com.mediatek.MtkSettingsResOverlay",
         "description": "Nothing found in this app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.mediatek.SettingsProviderResOverlay",
         "description": "Nothing found in this app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.mediatek.aovtestapp",
@@ -976,8 +992,12 @@
     {
         "id": "com.mediatek.callrecorder",
         "label": "Call Recorder",
-        "description": "This is not the kind of feature expected from a Soc company.\nIf you remove this I guess you will not be able to record your calls from the stock dialer\nCan someone share the apk and verify this?",
-        "removal": "delete"
+        "description": "Call recording for the built-in phone app on MediaTek devices.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Phone calls stopped working after this was disabled, until Google Phone was used to place them. You also lose call recording in the built-in phone app."
     },
     {
         "id": "com.mediatek.camera",
@@ -1231,7 +1251,13 @@
     {
         "id": "com.mediatek.systemuiresoverlay",
         "description": "It have nothing in code.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.mediatek.systemuiwmshellresoverlay",
@@ -1977,7 +2003,13 @@
         "id": "com.qualcomm.qti.optinoverlay",
         "label": "com.qualcomm.qti.optinoverlay",
         "description": "Useless frameworks for com.qualcomm.location.XT it's probably dialogues.\nAnyway it's only legal notices.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.qualcomm.qti.perfdump",
@@ -2242,7 +2274,13 @@
         "id": "com.qualcomm.qtil.aptxalsOverlay",
         "label": "com.qualcomm.qtil.aptxalsOverlay",
         "description": "Overlay for hidden aptxals Audio Bluetooth sample improvement. Useless 96kHz sample.",
-        "removal": "delete",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet.",
         "suppress": "LabelSameAsId"
     },
     {

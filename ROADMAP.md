@@ -23,20 +23,6 @@ Each item names the evidence behind it. Issue numbers without a project name bel
 
 ### P1
 
-- [ ] P1 — Report UAD-NG changes for review instead of only adding missing IDs
-  Why: This is how the outdated levels got here: the last import skipped every package already listed.
-  Evidence: `scripts/update_uad.php` is pinned to a 2025-07-18 commit; UAD-NG has changed 438 entries since then, and 125 packages here still carry the older level.
-  Touches: scripts/update_uad.php (retire), a new report script in scripts/, a recorded baseline outside the repository root, docs/development.md
-  Acceptance: WHEN a maintainer runs the report against a newer UAD-NG commit, the system SHALL list every changed level, rewritten description and new ID since the recorded baseline, and SHALL NOT write to any package file.
-  Complexity: M
-
-- [ ] P1 — Review the 115 listed packages that UAD-NG has made stricter since 2025-07-18
-  Why: Someone reported a problem or a maintainer reassessed the package, and readers here still see the softer level.
-  Evidence: comparison of UAD-NG's `uad_lists.json` at 2025-07-18 and 2026-11-05 with the five files here.
-  Touches: aosp.json, carrier.json, google.json, misc.json, oem.json
-  Acceptance: WHEN the review ends, each of the 115 records SHALL either carry a level at least as strict as UAD-NG's or a note that gives the reason it differs. Unused overlays may stay as they are with that note. Nine of the 115 are already covered by the P0 items.
-  Complexity: L
-
 - [ ] P1 — Find packages by any part of their name
   Why: Searching `honeyboard`, `securitycenter`, `samsungapps` or `smartsuggestions` returns nothing, and `systemui` leaves out `com.android.systemui`.
   Evidence: mdBook's tokenizer splits on spaces and hyphens only, so a dotted ID is one word that matches only from its start.

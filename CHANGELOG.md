@@ -14,6 +14,11 @@
 - Record counts and the data date come from the data itself. The old pages said 2026-05-14 long after the data had changed.
 - Copied 787 links that only appeared in descriptions into `web`, where other tools can read them. Repaired four malformed links and replaced or removed 18 dead ones.
 - The linter now applies both JSON schemas and names the record for every error. It rejects unknown fields, bad links, repeated IDs and unexplained dependencies on packages that aren't listed.
+- Reviewed every package that UAD-NG has moved to a stricter level since July 2025, 127 in all. No record here is softer than UAD-NG's on those any more, and each one says what breaks. Many were settings overlays, which gain you almost nothing when removed and have crashed Settings on several phones.
+- Raised `com.google.android.overlay.gmsconfig.searchselector` to `unsafe`. Removing it made most apps crash on Samsung and Xiaomi phones.
+- Added warnings from UAD-NG's newer notes. The most serious: removing `com.google.android.networkstack.tethering` on HyperOS 2.0 can lock you out of Developer options and USB debugging, and removing `miui.systemui.plugin` broke the status bar on a Redmi Note 11.
+- Corrected the descriptions of the Mobile FeliCa apps, Pico TTS, ANGLE and the key provisioning service, which called them unknown or useless.
+- Added `scripts/compare_uad.py`, which lists what UAD-NG changed since the last review and never edits package files. It replaces the old import script, which skipped every package already listed here.
 
 ## Android Debloat List v0.1.0 (2026-09-09)
 

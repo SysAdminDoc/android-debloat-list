@@ -260,7 +260,13 @@
     {
         "id": "asusims.overlay.aosp.documentsui",
         "description": "Not needed overlay for hide documentsui icon. No effects after remove.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "asusims.overlay.common",
@@ -270,7 +276,13 @@
     {
         "id": "asusims.overlay.documentsui",
         "description": "Not needed overlay for hide documentsui icon. No effects after remove.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "blibli.mobile.commerce",
@@ -833,7 +845,11 @@
     {
         "id": "com.agui.providers.pedometer",
         "description": "Toolbox > \"Pedometer\" Pedometer/step counter.\nBecause of a feature that integrates with the lock sceen the System UI crashes when removed.",
-        "removal": "unsafe"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "unsafe",
+        "warning": "The lock screen uses this step counter, so System UI crashes once it is gone."
     },
     {
         "id": "com.agui.screenshot",
@@ -878,12 +894,24 @@
     {
         "id": "com.alam.overlay.android",
         "description": "It looks like the unused stuff has been translated into Indonesian.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.alam.overlay.android.systemui",
         "description": "It looks like the unused stuff has been translated into Indonesian.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.alcatel.mcrm",
@@ -944,8 +972,13 @@
     },
     {
         "id": "com.android.angle",
-        "description": "Have only empty main activity. it's not a joke.",
-        "removal": "delete"
+        "description": "ANGLE (Almost Native Graphics Layer Engine). Translates OpenGL ES drawing calls to Vulkan. Android can use it in place of the graphics driver for chosen apps.",
+        "web": [
+            "https://github.com/google/angle",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Apps and games set to draw through this layer may show graphics problems or fail to start."
     },
     {
         "id": "com.android.backup",
@@ -1021,12 +1054,22 @@
     {
         "id": "com.android.camerabigballconfig.overlay",
         "description": "Configures default Qr Code component\ncom.google.android.gms .mlkit.barcode.ui.PlatformBarcodeScanningActivityProxy. Not needed to camera or scan QR Code.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.cameraextensions",
         "description": "CameraExtensionsProxy.\nCamera-related third-party apps can call Android camera extensions such as Portrait, Night Mode, and HDR, which doesn't seem to work significantly on MIUI.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Camera apps from other developers may lose Portrait, Night and HDR modes."
     },
     {
         "id": "com.android.captiveportallogin.overlay",
@@ -1099,7 +1142,13 @@
     {
         "id": "com.android.email.partnerprovider.overlay",
         "description": "Theme overlay for partnerprovider?",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.fileexplorer",
@@ -1189,7 +1238,11 @@
     {
         "id": "com.android.inputsettings.overlay.miui",
         "description": "Keyboard demo found. It's something to miinput unused Chinese!",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "On HyperOS 3, the Camera Ring feature depends on this."
     },
     {
         "id": "com.android.keyguard",
@@ -1347,7 +1400,13 @@
     {
         "id": "com.android.overlay.email",
         "description": "Overlay to 'com.android.email' icons png.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.emergency",
@@ -1367,27 +1426,57 @@
     {
         "id": "com.android.overlay.gmscontactprovider",
         "description": "Checked in miui 14.\nIncorrect named thing to sync metadata contacts or gms?\nmetadata_sync_pacakge com.google.android.gms\nNo effects after remove.\n(detected on miui 14 with android 13 phones)\nit's an unused overlay.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.gmssettingprovider",
         "description": "Checked in miui 14.\nHave some stuff about google gms: backup.BackupTransportService.\nUseless backup things, without it backup and cloud work.\nMaybe it's used for backup settings, but probably not, and if it is, I don't think you need it.\n(detected on miui 14 with android 13 phones)\nIt's an unused overlay.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.gmssettings",
         "description": "Unused overlay to 'com.google.android.apps.safetyhub'.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.gmstelecomm",
         "description": "Overlay app to 'com.google.android.dialer', 'com.android.incallui'.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.gmstelephony",
         "description": "Overlay app to 'com.google.android.dialer', 'com.google.android.gms'.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.launcher3",
@@ -1397,12 +1486,24 @@
     {
         "id": "com.android.overlay.livepicker",
         "description": "Overlay to 'com.android.wallpaper.livepicker' icons png.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.logmanager",
         "description": "Overlay to 'com.android.logmanager' icons png.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.messaging",
@@ -1412,7 +1513,13 @@
     {
         "id": "com.android.overlay.music",
         "description": "Overlay to 'com.android.music' icons png.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.quicksearchbox",
@@ -1427,7 +1534,13 @@
     {
         "id": "com.android.overlay.soundrecorder",
         "description": "Overlay to 'com.android.soundrecorder' icons png.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.overlay.stk",
@@ -1593,9 +1706,13 @@
         "description": "Safety Center styles overlay.\nOverlays work by mapping resources defined in the overlay package to resources defined in the target package. When an app attempts to resolve the value of a resource in the target package, the value of the overlay resource the target resource is mapped to is returned instead.\nSafety Center provides redirection entries so that users can access specific security and privacy settings. Safety Center also identifies issues that users can fix on their devices or accounts, by combining dynamic data received from multiple sources. This data provides users with a general safety status with specific recommendations.",
         "web": [
             "https://source.android.com/docs/core/runtime/rros",
-            "https://source.android.com/docs/security/safety-center/overview"
+            "https://source.android.com/docs/security/safety-center/overview",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.safetyregulatoryinfo",
@@ -1722,8 +1839,14 @@
     },
     {
         "id": "com.android.settings.overlay.miui",
-        "description": "This app is without code and safe to remove.",
-        "removal": "delete"
+        "description": "This app has no code.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.settings.overlay.personalsafety",
@@ -1778,7 +1901,13 @@
     {
         "id": "com.android.stk.overlay.miui",
         "description": "'SIM Toolkit' name app only found.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.store",
@@ -1808,7 +1937,13 @@
     {
         "id": "com.android.systemui.miui.optimization.overlay",
         "description": "In the code founded: navigationcolor to red.\nUnused overlay.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.systemui.notch.overlay",
@@ -2210,7 +2345,13 @@
     {
         "id": "com.android.thememanager.gliobal_config.config.overlay",
         "description": "Blacklist of some wallpaper names. Useless.\nThis app is not exist on miui china rom.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.thememanager.module",
@@ -2512,7 +2653,13 @@
     {
         "id": "com.asus.alwayson.res.overlay",
         "description": "Not needed gif to Always-on Display",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.asus.appupdater",
@@ -2561,12 +2708,24 @@
     {
         "id": "com.asus.cellbroadcastreceiver.overlay",
         "description": "useless overlay for cellbroadcast",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.asus.cellbroadcastservice.overlay",
         "description": "useless overlay for cellbroadcast",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.asus.configupdater",
@@ -3210,9 +3369,11 @@
         "label": "Shelf",
         "description": "Previously Breeno, developed by HeyTap. ColorOS 'At a Glance'.\nShelf provides a variety of widgets that let you access important information or services from apps with ease. Swipe down on the Home screen to enter Shelf.",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.coloros.assistantscreen"
+            "https://play.google.com/store/apps/details?id=com.coloros.assistantscreen",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1184"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "The Shelf panel disappears. On ColorOS 16, widgets from other apps also become unavailable."
     },
     {
         "id": "com.coloros.athena",
@@ -4809,7 +4970,11 @@
     {
         "id": "com.google.android.apps.camera.services",
         "description": "Pixel Camera Services\nExperimental stuff, Camera Calibration.",
-        "removal": "replace"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1191"
+        ],
+        "removal": "caution",
+        "warning": "Camera apps from other developers can stop working on Pixel phones."
     },
     {
         "id": "com.google.android.apps.carrier.carrierwifi",
@@ -4972,7 +5137,13 @@
     {
         "id": "com.google.android.cellbroadcastreceiver.overlay.miui",
         "description": "Disable opt out dialog to cellbroadcastreceiver? I never seen that. Unused.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.cellbroadcastreceiver.rro_common",
@@ -4993,7 +5164,13 @@
     {
         "id": "com.google.android.cellbroadcastservice.overlay.miui",
         "description": "cross sim duplicate detection disable? I never seen this. Unused.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.cellbroadcastservice.rro_common",
@@ -5059,7 +5236,13 @@
     {
         "id": "com.google.android.euiccoverlay",
         "description": "Partner customization on first boot Setup, overlay.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.factoryota",
@@ -5127,7 +5310,13 @@
     {
         "id": "com.google.android.overlay.gmsconfig.nosafetycenter",
         "description": "Has no safety center in the code? Weird. Not needed.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.gmsconfig.tetheringentitlement",
@@ -5142,7 +5331,13 @@
     {
         "id": "com.google.android.overlay.gmsgsaconfig",
         "description": "Not needed overlay, only has code to set `googlequicksearchbox`(Google App) as default assistant",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.googleconfig",
@@ -5157,7 +5352,13 @@
     {
         "id": "com.google.android.overlay.healthconnect",
         "description": "Overlay to 'com.google.android.apps.healthdata'.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.modules.modulemetadata.forframework",
@@ -5194,7 +5395,13 @@
     {
         "id": "com.google.android.overlay.settingsProvider",
         "description": "Have some stuff about google gms: backup.BackupTransportService.\nUseless backup things, without it backup and cloud work.\nMaybe it's used for backup settings, but probably not, and if it is, I don't think you need it.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.udfpsoverlay",
@@ -5324,9 +5531,11 @@
         "id": "com.google.android.tvlauncher",
         "description": "Android TV Home",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.google.android.tvlauncher&hl=en&gl=US"
+            "https://play.google.com/store/apps/details?id=com.google.android.tvlauncher&hl=en&gl=US",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "This is the home screen on many Android TV devices. On some of them, removing it resets the device to its default settings at the next power on."
     },
     {
         "id": "com.google.android.tvrecommendations",
@@ -6503,7 +6712,11 @@
         "id": "com.huawei.imedia.sws",
         "label": "HUAWEI Histen",
         "description": "Audio 3D effects found in the settings. Safe to remove if you don't use these settings.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "After the first restart without it, sound through headphones or speakers you connect jumps to full volume for about half a second each time playback starts."
     },
     {
         "id": "com.huawei.imonitor",
@@ -7134,8 +7347,13 @@
     },
     {
         "id": "com.iflytek.inputmethod.miui",
-        "description": "Chinese Keyboard to Miui China, replace Keyboard before remove.",
-        "removal": "delete"
+        "description": "iFlytek keyboard for MIUI in China.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "replace",
+        "warning": "Install another keyboard and make it the default first. Without one you may not be able to type, including a password on the lock screen.",
+        "suggestions": "keyboards"
     },
     {
         "id": "com.iflytek.speechsuite",
@@ -8767,7 +8985,13 @@
     {
         "id": "com.mi.setupwizardoverlay",
         "description": "Weird package related to the SetupWizard (the menu which assists you to setup your phone for the first time)\nA user said he needed to remove this package to be able to properly apply a dark theme to the Settings app.\n",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.mi.webkit.core",
@@ -9232,7 +9456,11 @@
     {
         "id": "com.miui.miwallpaper",
         "description": "Mi Wallpaper \nRemoving this might make it impossible to set a lock or home wallpaper, resulting in a black solid wallpaper.\nNote: it may also result in longer boot times (~15s) because the system try to call miwallpaper during boot",
-        "removal": "caution"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "The home and lock screens stay black and you cannot set a wallpaper. On HyperOS 2.0, the fingerprint outline disappears from the lock screen, status bar icons there turn black, and the package returns after the first few restarts."
     },
     {
         "id": "com.miui.miwallpaper.earth",
@@ -9272,28 +9500,58 @@
     },
     {
         "id": "com.miui.miwallpaper.overlay",
-        "description": "App that doesn't do anything, no code. Safe to remove.\n You will need to remove it twice.",
-        "removal": "delete"
+        "description": "App that doesn't do anything, no code.\nYou will need to remove it twice.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.miwallpaper.overlay.customize",
-        "description": "App that doesn't do anything, no code. Safe to remove.",
-        "removal": "delete"
+        "description": "App that doesn't do anything, no code.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.miwallpaper.overlay.lundun",
-        "description": "app that doesnt do anything, no code. Safe to remove.\n You will need remove it 2 times.",
-        "removal": "delete"
+        "description": "app that doesnt do anything, no code.\nYou will need remove it 2 times.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.miwallpaper.overlay.qr",
-        "description": "Useless app to default lock wallpaper path? Probably unused. Safe to remove.",
-        "removal": "delete"
+        "description": "Useless app to default lock wallpaper path? Probably unused.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.miwallpaper.telcel.overlay",
-        "description": "Useless app to telcel wallpaper? Probably unused. Safe to remove.",
-        "removal": "delete"
+        "description": "Useless app to telcel wallpaper? Probably unused.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.msa.global",
@@ -9456,7 +9714,13 @@
     {
         "id": "com.miui.securitycenter.securitycenter_phone_overlay.config.overlay",
         "description": "'Security tools' name app only found",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.securitycore",
@@ -9644,7 +9908,13 @@
     {
         "id": "com.miui.voiceassistoverlay",
         "description": "Overlay to Mi AI 'com.miui.voiceassist'.\nThe overlay won't show up when you trigger it, which makes the voice-to-command features largely inaccessible.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "The Mi AI voice assistant can no longer show its window, which makes most voice commands unusable. Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.voicetrigger",
@@ -9664,13 +9934,25 @@
     },
     {
         "id": "com.miui.wallpaper.overlay",
-        "description": "App that doesnt do anything, no code. Safe to remove.\n You will need remove it 2 times.",
-        "removal": "delete"
+        "description": "App that doesnt do anything, no code.\nYou will need remove it 2 times.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.wallpaper.overlay.customize",
-        "description": "App that doesnt do anything, no code. Safe to remove.",
-        "removal": "delete"
+        "description": "App that doesnt do anything, no code.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.miui.weather2",
@@ -10699,7 +10981,13 @@
     {
         "id": "com.motorola.msimsettings.overlay",
         "description": "In code found: 'channel_force_single_sim'. Looks very unused.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.motorola.mykey",
@@ -10824,11 +11112,13 @@
     },
     {
         "id": "com.motorola.securevault",
-        "description": "Secure Folder\nUnnecessary tools to keep device secure.",
+        "description": "Secure Folder keeps chosen apps and files behind a separate lock.",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.motorola.securevault"
+            "https://play.google.com/store/apps/details?id=com.motorola.securevault",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1393"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Move your files out of Secure Folder first. Uninstalling it on a Moto G15 Power left constant background errors, so disable it instead."
     },
     {
         "id": "com.motorola.securityhub",
@@ -10930,7 +11220,11 @@
     {
         "id": "com.motorola.systemserver",
         "description": "Moto Service Experience, debugging app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "delete",
+        "warning": "The flashlight gesture on Motorola phones may stop working reliably."
     },
     {
         "id": "com.motorola.systemui.desk",
@@ -12112,7 +12406,12 @@
     {
         "id": "com.onyx.latinime",
         "description": "The Onyx Keyboard. Removing it will leave withe google STT keyboard.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "replace",
+        "warning": "Install another keyboard and make it the default first. Without one you may not be able to type, including a password on the lock screen.",
+        "suggestions": "keyboards"
     },
     {
         "id": "com.onyx.mail",
@@ -12142,7 +12441,13 @@
     {
         "id": "com.oplus.android.overlay.gmsconfig.common",
         "description": "Overlay to vendor required apps?\nTheres google apps and some not important oppo apps on the lists, not needed.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.oplus.android.overlay.modules.documentsui",
@@ -12196,8 +12501,12 @@
     },
     {
         "id": "com.oplus.audio.effectcenter",
-        "description": "AudioEffectCenter\nDolby support for Chinese apps and some Google. It's so bloated.",
-        "removal": "delete"
+        "description": "AudioEffectCenter. Sound effects, equalizer settings and Dolby support.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Sound effects, equalizer settings and Dolby support stop working."
     },
     {
         "id": "com.oplus.battery",
@@ -12415,7 +12724,11 @@
     {
         "id": "com.oplus.linker",
         "description": "OPSynergy\nUsed for the Synergy app to link your phone to your PC (It doesn't work well beyond controlling your phone from your PC).",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/839"
+        ],
+        "removal": "caution",
+        "warning": "Screen casting stops working."
     },
     {
         "id": "com.oplus.location",
@@ -12856,7 +13169,13 @@
     {
         "id": "com.oppo.gmail.overlay",
         "description": "I found in code only words Vodafone email, email setup wizard. Not needed overlay",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.oppo.healthservice",
@@ -13324,7 +13643,11 @@
         "id": "com.samsung.android.accessibility.talkback",
         "label": "TalkBack",
         "description": "Samsung talkback in accessibility.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Anyone who relies on the TalkBack screen reader can no longer use the phone."
     },
     {
         "id": "com.samsung.android.activation",
@@ -14246,11 +14569,13 @@
     },
     {
         "id": "com.samsung.android.forest",
-        "description": "Digital Wellbeing (old version of com.samsung.android.wellbeing)\nThat's an app for device and app usage tracking and limiting.\nNOTE for Dex users: uninstalling this package makes the UI unstable, in particular the taskbar is not loaded and UI continues to crash.",
+        "description": "Digital Wellbeing (old version of com.samsung.android.wellbeing)\nTracks and limits how long the device and each app are used.",
         "web": [
-            "https://galaxystore.samsung.com/prepost/000004807357"
+            "https://galaxystore.samsung.com/prepost/000004807357",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Samsung DeX becomes unstable. Its taskbar does not load and its screen keeps crashing."
     },
     {
         "id": "com.samsung.android.framework.res",
@@ -14365,10 +14690,11 @@
         "id": "com.samsung.android.honeyboard",
         "description": "Samsung keyboard",
         "web": [
-            "https://developer.android.com/training/articles/direct-boot"
+            "https://developer.android.com/training/articles/direct-boot",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "caution",
-        "warning": "Do NOT disable if you don't have another keyboard with direct boot mode support, or you'll be stuck at boot (no keyboard to unlock the phone).\nDo NOT remove this package with root if it wasn't first uninstalled with the non-root method.\nRemoving this package also breaks the Accessibility settings on Android 11.",
+        "warning": "Do NOT disable if you don't have another keyboard with direct boot mode support, or you'll be stuck at boot (no keyboard to unlock the phone).\nDo NOT remove this package with root if it wasn't first uninstalled with the non-root method.\nRemoving this package also breaks the Accessibility settings on Android 11.\nRemoving it also breaks the clipboard in the edge panel.",
         "suggestions": "keyboards"
     },
     {
@@ -14888,8 +15214,31 @@
     },
     {
         "id": "com.samsung.android.scpm",
-        "description": "Samsung Cloud Platform Manager\nRelated to Samsung Cloud. Safe to remove if you don't use it.",
-        "removal": "delete"
+        "description": "Samsung Cloud Platform Manager. Other Samsung apps read their policies from it.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
+        ],
+        "removal": "caution",
+        "warning": "The Sound quality and effects app kept crashing on a Galaxy S26 Ultra until this was reinstalled. Disabling it instead caused no problem there.",
+        "device_results": [
+            {
+                "device": "Samsung Galaxy S26 Ultra",
+                "os": "version not given",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "The Sound quality and effects app kept crashing. Reinstalling this package fixed it.",
+                "date": "2026-03-08",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
+            },
+            {
+                "device": "Samsung Galaxy S26 Ultra",
+                "os": "version not given",
+                "action": "disabled",
+                "outcome": "works",
+                "date": "2026-03-08",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1334"
+            }
+        ]
     },
     {
         "id": "com.samsung.android.scs",
@@ -15106,7 +15455,13 @@
     {
         "id": "com.samsung.android.smartface.overlay",
         "description": "Not needed overlay to smartface",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.samsung.android.smartfitting",
@@ -15121,12 +15476,14 @@
         "label": "Samsung Smart View",
         "description": "Enables you to mirror screen your phone to a TV.",
         "web": [
-            "https://www.samsung.com/us/apps/smart-view-2/"
+            "https://www.samsung.com/us/apps/smart-view-2/",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "replace",
         "required_by": [
             "com.samsung.android.video"
-        ]
+        ],
+        "warning": "Edge panels stopped working on a Galaxy S25 FE with Android 16, and One UI Home crashed when they were turned on in Settings."
     },
     {
         "id": "com.samsung.android.smartprovider",
@@ -15743,9 +16100,11 @@
         "id": "com.samsung.android.wellbeing",
         "description": "Digital Wellbeing\nThat's an app for device and app usage tracking and limiting.",
         "web": [
-            "https://galaxystore.samsung.com/prepost/000004807357"
+            "https://galaxystore.samsung.com/prepost/000004807357",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "App timers, focus modes and usage reports in Settings stop working."
     },
     {
         "id": "com.samsung.android.widget.pictureframe",
@@ -16112,7 +16471,11 @@
         "id": "com.samsung.klmsagent",
         "label": "KLMS Agent",
         "description": "Checks the validity of your KLM/KPE (Knox Licence Manager) license.\nThis package is needed for Samsung Health (\"com.sec.android.app.shealth\") and probably all Knox-related apps (like Secure Folder, Samsung Pay...)\n\nNote: KLM licences are deprecated. Samsung now only supports KPE (Knox Platform for Enterprise) keys.\nKPE keys are provided by Samsung and enable app's developers to access knox features.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Samsung Health needs this, and apps built on Knox such as Secure Folder and Samsung Pay probably do too."
     },
     {
         "id": "com.samsung.knox.appsupdateagent",
@@ -16338,9 +16701,22 @@
         "id": "com.samsung.storyservice",
         "description": "Samsung StoryService\nCreate stories in the Gallery from your pictures and videos.\nUse of content recognition (so may be related)",
         "web": [
-            "https://www.samsung.com/uk/support/mobile-devices/what-is-video-collage-and-how-do-i-use-it/"
+            "https://www.samsung.com/uk/support/mobile-devices/what-is-video-collage-and-how-do-i-use-it/",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1374"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Edge panels stopped working on a Galaxy S9+ running One UI 8 after this was disabled.",
+        "device_results": [
+            {
+                "device": "Samsung Galaxy S9+",
+                "os": "One UI 8.0, Android 16",
+                "action": "disabled",
+                "outcome": "broken",
+                "note": "Edge panels stopped working.",
+                "date": "2026-04-03",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1374"
+            }
+        ]
     },
     {
         "id": "com.samsung.svoice.sync",
@@ -17978,7 +18354,13 @@
     {
         "id": "com.sonyericsson.conversations.res.overlay_305",
         "description": "Used to display a overlay notification (= on top of others app) when you receive a SMS with Sony SMS app ?",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.sonyericsson.idd.agent",
@@ -18623,7 +19005,11 @@
     {
         "id": "com.stevesoltys.seedvault",
         "description": "Seedvault\nRunning in the background.\nit's app for Backup, Restore your data.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "If this is your backup app, new backups stop and you cannot restore old ones until it is back."
     },
     {
         "id": "com.summit.motorola.rcs",
@@ -18637,8 +19023,13 @@
     },
     {
         "id": "com.svox.pico",
-        "description": "Pico TTS\nHidden sample voice data. Useless.",
-        "removal": "delete"
+        "description": "Pico TTS, an older text-to-speech engine.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "replace",
+        "warning": "Text to speech stops working if this is the only voice engine, which also silences screen readers and spoken directions.",
+        "suggestions": "tts"
     },
     {
         "id": "com.swfp.factory",
@@ -19059,8 +19450,12 @@
     },
     {
         "id": "com.tct.iris",
-        "description": "NXTVISION\nIt's for reading mode and Display Enhancement.",
-        "removal": "delete"
+        "description": "The service behind NXTVISION, which adjusts pictures, video and games and provides the reading mode.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Display enhancement and the reading modes stop working."
     },
     {
         "id": "com.tct.logger",
@@ -19269,7 +19664,13 @@
         "id": "com.tct.weather.a_overlay",
         "label": "com.tct.weather.a_overlay",
         "description": "Overlay for com.tct.weather. Usage is not known.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.tct.wfcwebiew",
@@ -19742,8 +20143,14 @@
     },
     {
         "id": "com.transsion.overlaysuw.resoverlay",
-        "description": "Overlay to 'com.transsion.overlaysuw' safe to remove because it's for first-boot setup.",
-        "removal": "delete"
+        "description": "Overlay to 'com.transsion.overlaysuw', used during first-boot setup.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.transsion.phoenix",
@@ -20847,9 +21254,12 @@
         "label": "Mi AI Engine",
         "description": "Another app to Mi AI from MIUI China.",
         "web": [
-            "https://hyperosupdates.com/apps/com.xiaomi.aicr/"
+            "https://hyperosupdates.com/apps/com.xiaomi.aicr/",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/960",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1110"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Setting a photo as wallpaper can hang while the phone analyzes its depth. Reinstalling the app fixed it."
     },
     {
         "id": "com.xiaomi.aireco",
@@ -20936,10 +21346,11 @@
         "label": "Mi Find Device",
         "description": "Find My Device feature (in the Settings)\nEnables you to locate your lost phone and erase your data remotely.\nYour phone needs to be connected to internet (Wifi/mobile data) for this feature to work.",
         "web": [
-            "https://github.com/0x192/universal-android-debloater/issues/641"
+            "https://github.com/0x192/universal-android-debloater/issues/641",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "unsafe",
-        "warning": "Depending on MIUI version, removing the app may cause bootloops."
+        "warning": "Depending on MIUI version, removing the app may cause bootloops.\nUAD-NG reports no boot loop on HyperOS 1.0 and 2.0, but a factory reset from Settings, the Security status page and signing in to a Mi Account all stop working. Sign out of your Mi Account first."
     },
     {
         "id": "com.xiaomi.gamecenter",
@@ -21667,17 +22078,35 @@
     {
         "id": "com.zui.safecenter.overlay.lime",
         "description": "Overlay to theme icon Security app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.zui.safecenter.overlay.mostbeautiful",
         "description": "Overlay to theme icon Security app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.zui.safecenter.overlay.phantom",
         "description": "Overlay to theme icon Security app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.zui.safecenter.overlay.redstorm",
@@ -21854,7 +22283,11 @@
         "id": "miui.systemui.plugin",
         "label": "System UI Plug-in",
         "description": "When using HyperOS, removing this package breaks the iOS-style quick settings and Android will use the AOSP-version of the volume bar & reboot screen (AKA the option to power off/reboot your device). If your device is using MIUI, only the volume bar will change.",
-        "removal": "caution"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "On a Redmi Note 11 with MIUI 14 (Android 13), removing this broke the status bar, so notifications and quick settings could not be opened."
     },
     {
         "id": "miuix.stub",
@@ -22055,8 +22488,12 @@
     },
     {
         "id": "tech.palm.id",
-        "description": "TECNO ID\nit's for account? A lot bloated.\nInstead Uninstall better Disable app because Uninstalling cause Settings app crash",
-        "removal": "delete"
+        "description": "TECNO and Infinix account app.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Uninstalling this makes Settings crash. Disabling it is reported to be safer."
     },
     {
         "id": "tv.alphonso.alphonso_eula",

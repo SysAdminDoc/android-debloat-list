@@ -51,6 +51,11 @@ try {
         'com.samsung.android.smartsuggestions' => ['caution', 'Galaxy A57', '/1394'],
         'com.motorola.setup' => ['caution', 'Google Play system updates', 'uad_lists.json'],
         'com.unisoc.phone' => ['caution', 'RMX3834', '/67'],
+        'com.google.android.overlay.gmsconfig.searchselector' => ['unsafe', 'most other apps crash', '/1091'],
+        'com.google.android.overlay.modules.healthfitness.forframework' => ['unsafe', 'Settings crash', '/1373'],
+        'com.google.android.networkstack.tethering' => ['unsafe', 'USB debugging', 'uad_lists.json'],
+        'miui.systemui.plugin' => ['caution', 'Redmi Note 11', 'uad_lists.json'],
+        'tech.palm.id' => ['caution', 'Settings crash', 'uad_lists.json'],
     ];
     foreach ($reported as $id => [$level, $detail, $link]) {
         $record = $data['all'][$id];

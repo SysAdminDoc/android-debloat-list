@@ -43,7 +43,11 @@
         "id": "com.android.systemui.plugin.globalactions.wallet",
         "label": "com.android.systemui.plugin.globalactions.wallet",
         "description": "Apk file name: QuickAccessWallet. This is the Google Pay widget in the power menu(hold power button for 1sec to show this menu), below the Emergency, Power off and Reboot buttons.",
-        "removal": "delete",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "caution",
+        "warning": "Quick access to Google Pay cards from the power menu stops working.",
         "suppress": "LabelSameAsId"
     },
     {
@@ -535,9 +539,11 @@
         "description": "A Pixel app that helps you prepare and react in an emergency by quickly calling emergency services (e.g if your phone detects that you've been in a car crash, it can call for help automatically).\nThis app has obviously a lot of dangerous permissions due to its operation.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.android.apps.safetyhub",
-            "https://beta.pithus.org/report/e207f7d0f59d9df268154b90fc10cd861d0483465e30bbac8f68a7b12340c67f"
+            "https://beta.pithus.org/report/e207f7d0f59d9df268154b90fc10cd861d0483465e30bbac8f68a7b12340c67f",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "You lose car crash detection, medical information and emergency contacts on Pixel phones. Calling for help by pressing the power button five times still works, according to UAD-NG."
     },
     {
         "id": "com.google.android.apps.santatracker",
@@ -1007,10 +1013,11 @@
         "label": "Gboard",
         "description": "Sometimes the only keyboard app on a phone.",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin"
+            "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "replace",
-        "warning": "Make sure you have another installed before you disable.",
+        "warning": "Make sure you have another installed before you disable.\nSome phones depend on this keyboard and can lock you out after a restart without it. Keep a way to unlock the phone that needs no typing, and test a restart.",
         "suggestions": "keyboards"
     },
     {
@@ -1061,7 +1068,11 @@
         "id": "com.google.android.markup",
         "label": "Markup",
         "description": "Google Markup app made for modifying pictures, shipped by default on every Pie+ device.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "The edit button on new screenshots stops working."
     },
     {
         "id": "com.google.android.marvin.talkback",
@@ -1094,7 +1105,13 @@
     {
         "id": "com.google.android.overlay.gmsconfig.asi",
         "description": "it's another component of\nAndroid System Intelligence (previously Device Personalization Services)",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.gmsconfig.common",
@@ -1106,8 +1123,12 @@
     {
         "id": "com.google.android.overlay.gmsconfig.comms",
         "label": "com.google.android.overlay.gmsconfig.comms",
-        "description": "Useless configurations for Google's Phone, Messages, Contacts apps, everything works without it.",
-        "removal": "delete",
+        "description": "Google settings overlay for its Phone, Messages and Contacts apps.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "UAD-NG says removing this may break the package installer, which would stop you from installing or updating apps.",
         "suppress": "LabelSameAsId"
     },
     {
@@ -1140,18 +1161,33 @@
     },
     {
         "id": "com.google.android.overlay.gmsconfig.searchlauncherqs",
-        "description": "Useless gmsconfig. it's config default launcher but not needed.",
-        "removal": "delete"
+        "description": "Google settings overlay for the default launcher.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Removing this has broken Settings on a Blackview Tab 60 WiFi with Android 15."
     },
     {
         "id": "com.google.android.overlay.gmsconfig.searchselector",
-        "description": "Not needed for (com.google.android.apps.setupwizard.searchselector).",
-        "removal": "delete"
+        "description": "Google settings overlay for the search app chooser in the setup wizard (com.google.android.apps.setupwizard.searchselector).",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1091",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1090"
+        ],
+        "removal": "unsafe",
+        "warning": "Removing this has made Settings, Clock, Firefox and most other apps crash on Samsung and Xiaomi phones."
     },
     {
         "id": "com.google.android.overlay.gmsconfig.ww",
         "description": "useless unused overlay gmsconfig to family link.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.modules.cellbroadcastreceiver",
@@ -1168,11 +1204,25 @@
     {
         "id": "com.google.android.overlay.modules.documentsui",
         "label": "com.google.android.overlay.modules.documentsui",
-        "description": "In code only found: `is_launcher_enabled` is set to false.\nIt's only made to hide app icon (com.google.android.documentsui)\nNo effects after removal (the launcher icon will be not back), it's useless.",
+        "description": "In the code, only `is_launcher_enabled` is set to false. It hides the app icon of com.google.android.documentsui, and the icon does not come back after removal.",
         "web": [
-            "https://docs.samsungknox.com/CCMode/G973F_LTE_R.pdf"
+            "https://docs.samsungknox.com/CCMode/G973F_LTE_R.pdf",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/992",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete",
+        "removal": "caution",
+        "warning": "Removing this has stopped Settings from opening on a Galaxy Tab A9+ 5G, and broke the scheduled power on and off page on a Blackview Tab 60 WiFi. To recover, reinstall the overlay and restart.",
+        "device_results": [
+            {
+                "device": "Samsung Galaxy Tab A9+ 5G (SM-X216B)",
+                "os": "One UI 7.0, Android 15",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "Settings stopped working. Reinstalling the overlay and restarting fixed it.",
+                "date": "2025-06-15",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/992"
+            }
+        ],
         "suppress": "LabelSameAsId"
     },
     {
@@ -1202,9 +1252,11 @@
         "label": "Android Auto",
         "description": "Smart driving companion.",
         "web": [
-            "https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead"
+            "https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Your phone can't connect to a car's Android Auto screen without it."
     },
     {
         "id": "com.google.android.setupwizard",
@@ -1220,7 +1272,13 @@
         "id": "com.google.android.setupwizard.a_overlay",
         "label": "com.google.android.setupwizard.a_overlay",
         "description": "Overlay for setupwizard?",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.soundpicker",
@@ -1396,9 +1454,11 @@
         "description": "Provides push notifications for critical sounds around you. This feature can be helpful for people with hearing loss. Works offline",
         "web": [
             "https://play.google.com/store/apps/details?id=com.google.audio.hearing.visualization.accessibility.scribe",
-            "https://blog.google/products/android/new-sound-notifications-on-android/"
+            "https://blog.google/products/android/new-sound-notifications-on-android/",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Anyone who relies on this app loses live captions of speech and alerts for sounds such as alarms."
     },
     {
         "id": "com.google.chromeremotedesktop",
@@ -1512,8 +1572,39 @@
         "id": "com.google.android.overlay.modules.healthfitness.forframework",
         "label": "Google Health Fitness Framework Overlay",
         "description": "Runtime Resource Overlay (RRO) that wires Health Connect mainline-module strings/configuration into the Android framework on supported devices.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373"
+        ],
         "removal": "unsafe",
-        "warning": "Removing breaks Health Connect integration with system Settings and other apps."
+        "warning": "Removing this has made Settings crash on a Motorola and a Samsung phone. Reinstall the overlay and restart to recover. It also breaks the link between Health Connect, Settings and other apps.",
+        "device_results": [
+            {
+                "device": "Motorola Edge 60 Neo",
+                "os": "Android 15 (V2UI35.43-12-6)",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "Settings crashed on opening. Putting the overlay back and restarting fixed it.",
+                "date": "2026-04-03",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373"
+            },
+            {
+                "device": "Motorola Edge 50 Neo",
+                "os": "Android 15",
+                "action": "uninstalled",
+                "outcome": "works",
+                "date": "2026-04-03",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373"
+            },
+            {
+                "device": "Samsung Galaxy A05s (SM-A057G)",
+                "os": "One UI 7, Android 15",
+                "action": "uninstalled",
+                "outcome": "broken",
+                "note": "Settings closed as soon as it opened. Reinstalling the overlay and restarting fixed it.",
+                "date": "2026-12-01",
+                "source": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373"
+            }
+        ]
     },
     {
         "id": "com.google.android.rkpdapp",

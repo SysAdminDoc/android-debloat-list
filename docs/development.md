@@ -42,7 +42,15 @@ Open `browser/book/index.html`. Use the theme button to switch between dark and 
 
 The release builder doesn't push, deploy or contact a device. `scripts/publish_browser.sh` only builds locally. The old script's forced upstream push has been removed.
 
-`scripts/update_uad.php` is a historical import helper pinned to old UAD-NG commits. It writes category files. It is not part of a normal build and must not be used as an automatic updater.
+## Review UAD-NG changes
+
+`baselines/uad-ng.json` records which UAD-NG commit was last reviewed. To see what changed after it, pass a newer commit:
+
+```sh
+python scripts/compare_uad.py COMMIT > uad-report.md
+```
+
+The report lists changed levels, new and dropped packages, and rewritten descriptions. Changes in spacing are ignored. The script never edits a package file. Read the linked reports, update the records by hand in your own words, and keep the stricter level unless you have a reason to write down. Then run the same command with `--accept` to record that commit as reviewed.
 
 ## Verification limits
 

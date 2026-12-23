@@ -68,8 +68,14 @@
     },
     {
         "id": "android.qvaoverlay.common",
-        "description": "This app has no code and is safe to remove.",
-        "removal": "delete"
+        "description": "This app has no code.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.adservices.api",
@@ -122,7 +128,12 @@
         "id": "com.android.bips",
         "label": "Default Print Service",
         "description": "Generic printing service that should work with most printers.\nWill break printing functionality if disabled, but other replacement print services can be downloaded from the Play Store.",
-        "removal": "replace"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1155",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "You lose printing until you install another print service. UAD-NG also reports Settings crashes and a slow device after disabling it on a Sony Xperia X, a Fairphone 4 and a Lenovo Yoga tablet."
     },
     {
         "id": "com.android.bluetooth",
@@ -140,8 +151,11 @@
         "id": "com.android.bluetoothmidiservice",
         "label": "Bluetooth MIDI Service",
         "description": "Provides classes for using the MIDI protocol over Bluetooth.",
-        "removal": "delete",
-        "warning": "Do not remove if you connect to a MIDI device via Bluetooth"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "Bluetooth musical instruments and controllers that use MIDI stop working."
     },
     {
         "id": "com.android.bookmarkprovider",
@@ -189,9 +203,11 @@
         "label": "Call Log Backup/Restore",
         "description": "Call Logs Backup/Restore feature, runs in the background.",
         "web": [
-            "https://android.googlesource.com/platform/packages/providers/CallLogProvider/+/refs/heads/master/src/com/android/calllogbackup"
+            "https://android.googlesource.com/platform/packages/providers/CallLogProvider/+/refs/heads/master/src/com/android/calllogbackup",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "Your call history is no longer included in backups or restored on a new phone."
     },
     {
         "id": "com.android.camera",
@@ -279,7 +295,13 @@
         "id": "com.android.cellbroadcastreceiver.overlay.common",
         "label": "com.android.cellbroadcastreceiver.overlay.common",
         "description": "Overlay for com.android.cellbroadcastreceiver. Inside the APK, I found unused things: show_brazil_settings, show_cmas_settings, show_etws_settings.\nThey are unavailable and useless.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.cellbroadcastservice",
@@ -360,7 +382,11 @@
         "id": "com.android.dialer",
         "label": "Phone",
         "description": "The AOSP Dialer/Phone app\nDefault phone app on some older phones (like Oneplus 3).",
-        "removal": "replace",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "caution",
+        "warning": "This can break calling, including emergency calls, along with SIM detection and the software update screen on Samsung phones. Install another phone app, make it the default and place a test call first.",
         "suggestions": "dialers"
     },
     {
@@ -495,7 +521,11 @@
         "id": "com.android.fmradio",
         "label": "FM Radio",
         "description": "Plug in head phones and listen to the FM radio!",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
         "removal": "replace",
+        "warning": "The phone's FM radio stops working, and UAD-NG says app stores offer no FM app that can replace it.",
         "suggestions": "radios"
     },
     {
@@ -532,12 +562,20 @@
     {
         "id": "com.android.health.connect.backuprestore",
         "description": "Backups data from Health Connect app.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "caution",
+        "warning": "Health Connect data is no longer backed up or restored."
     },
     {
         "id": "com.android.healthconnect.controller",
         "description": "Health Connect\nManage the health and fitness data on your phone, and control which apps can access it.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "caution",
+        "warning": "Fitness and health apps that share data through Health Connect stop working properly."
     },
     {
         "id": "com.android.hotspot2",
@@ -1001,10 +1039,11 @@
         "label": "Contacts Storage",
         "description": "Provider for contact data.\nContent providers encapsulate data, providing centralized management of data shared between apps.",
         "web": [
-            "https://developer.android.com/guide/topics/providers/content-providers.html"
+            "https://developer.android.com/guide/topics/providers/content-providers.html",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
         ],
         "removal": "caution",
-        "warning": "Breaks contact functionality if disabled. Not recommended to disable if you plan to use your device as a phone."
+        "warning": "Breaks contact functionality if disabled. Not recommended to disable if you plan to use your device as a phone.\nOn a POCO Pad M1, disabling it also made Bluetooth turn on and off nonstop."
     },
     {
         "id": "com.android.providers.downloads",
@@ -1096,8 +1135,13 @@
     },
     {
         "id": "com.android.rkpdapp",
-        "description": "RemoteProvisioner. Have random stuff: security, notifications, accessibility, test modes, data usage, metrics, logs.\nIntroduced in android 14(it's the same app like `com.android.remoteprovisioner` Introduced in android 13).\nAgain this app is not available for users.\nAnd looks very useless.",
-        "removal": "delete"
+        "description": "Remote Key Provisioning Daemon. Fetches the certificates behind hardware-backed keys, which apps use to check that a device is genuine. Introduced in Android 14 as the successor to `com.android.remoteprovisioner` from Android 13.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/706",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1203"
+        ],
+        "removal": "caution",
+        "warning": "Apps that need hardware-backed keys can fail. Reported so far: the Italian public services app IO stopped working until this was reinstalled, and a phone lost its Play Protect certification. Banking and payment apps rely on the same checks."
     },
     {
         "id": "com.android.runintest.ddrtest",
@@ -1107,11 +1151,13 @@
     },
     {
         "id": "com.android.safetycenter.resources",
-        "description": "Google Safety Center.\nProbably affects malware detection in new app installs, Gmail, and Chrome. This will also revert back the \"Security & privacy\" look to the old style.\nYou can use a libre spam-blocking and DNS-blocking solution instead of this.",
+        "description": "Resources for Safety Center, the combined Security & privacy page in Settings. It holds configuration and no code.",
         "web": [
-            "https://safety.google"
+            "https://safety.google",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
         ],
-        "removal": "delete"
+        "removal": "caution",
+        "warning": "The Security & privacy page in Settings goes back to its older layout."
     },
     {
         "id": "com.android.sdksandbox",
@@ -1323,7 +1369,13 @@
     {
         "id": "com.android.systemui.overlay.common",
         "description": "System UI Theme pack\nThe package name is pretty self-explanatory.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
+        ],
+        "removal": "caution",
+        "warning": "Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.android.systemui.theme.dark",
@@ -1405,8 +1457,12 @@
     },
     {
         "id": "com.android.virtualmachine.res",
-        "description": "unknown app with no code that only has permissions to Use, Manage, Debug: Virtual Machine.\nIntroduced in Android 14.",
-        "removal": "delete"
+        "description": "Has no code. It only declares the permissions to use, manage and debug virtual machines. Introduced in Android 14.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "caution",
+        "warning": "This package declares the permissions that guard virtual machines. With it gone, another app could declare the same permissions for itself."
     },
     {
         "id": "com.android.voicedialer",
@@ -1548,7 +1604,11 @@
     {
         "id": "com.google.android.apps.googlecamera.fishfood",
         "description": "ApertureLensLauncher\nNot sure how it works but redirects to google app lens `com.google.android.googlequicksearchbox`.",
-        "removal": "delete"
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/pull/1355"
+        ],
+        "removal": "caution",
+        "warning": "The Google Lens button in the Aperture camera app stops working."
     },
     {
         "id": "com.google.android.appsearch.apk",
@@ -1674,8 +1734,12 @@
     {
         "id": "com.google.android.networkstack.tethering",
         "label": "Tethering",
-        "description": "Used for USB and/or Wi-Fi tethering?",
-        "removal": "unsafe"
+        "description": "Shares the phone's connection with other devices over Wi-Fi, USB or Bluetooth.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/31e3dea4546c9b05eb975474d30ea7c88fd0b930/resources/assets/uad_lists.json"
+        ],
+        "removal": "unsafe",
+        "warning": "Hotspot, USB tethering and Bluetooth tethering stop working. On HyperOS 2.0, Developer options also crash on opening once this is gone. If USB debugging is off at that point, you can no longer turn it on to put packages back."
     },
     {
         "id": "com.google.android.networkstack.tethering.overlay",
@@ -1699,8 +1763,12 @@
     },
     {
         "id": "com.google.android.overlay.modules.captiveportallogin.forframework",
-        "description": "Configs default captiveportallogin. (not needed)\nNo effects after remove.",
-        "removal": "delete"
+        "description": "Overlay that points Android at the default captive portal login app, which opens the sign-in page on public Wi-Fi.",
+        "web": [
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1090"
+        ],
+        "removal": "caution",
+        "warning": "Removing this has caused repeated app crashes on a Xiaomi phone."
     },
     {
         "id": "com.google.android.overlay.modules.cellbroadcastservice",
@@ -1722,10 +1790,13 @@
         "label": "com.google.android.overlay.modules.permissioncontroller",
         "description": "I only detect on this app: help_app_permissions (link below). It looks very useless, not needed.\nIt doesnt affect com.google.android.permissioncontroller",
         "web": [
-            "https://support.google.com/googleplay/answer/6270602"
+            "https://support.google.com/googleplay/answer/6270602",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1373",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150",
+            "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168#issuecomment-3615980010"
         ],
-        "removal": "delete",
-        "warning": "when disabling this package on a Samsung N960F running Android Q, the pop-up UI reverts. Disabling this package (as it's an overlay) will also put the pop-up UI to (like full-screen notification) to the center instead of the bottom."
+        "removal": "caution",
+        "warning": "When disabling this package on a Samsung N960F running Android Q, the pop-up UI reverts. Disabling this package (as it's an overlay) will also put the pop-up UI to (like full-screen notification) to the center instead of the bottom. Overlays only hold settings, so removing one gains almost nothing. Removing similar overlays has made Settings and other apps crash until the phone was restarted or the overlay was put back. One locked its owner out of a tablet."
     },
     {
         "id": "com.google.android.overlay.modules.permissioncontroller.forframework",

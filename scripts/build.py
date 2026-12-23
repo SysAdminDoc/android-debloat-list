@@ -117,6 +117,7 @@ def main():
         run([args.php, "scripts/lint.php"])
         run([args.php, "scripts/test.php"])
         run([sys.executable, "scripts/test_build.py"])
+        run([sys.executable, "scripts/test_compare_uad.py"])
         for directory in ("browser/src", "browser/book", "dist"):
             safe_clean(ROOT / directory)
         run([args.php, "scripts/browser_generator.php"])
@@ -137,7 +138,7 @@ def main():
         files[f"source/{category}.json"] = files[f"data/{category}.json"]
     for folder in ("schema", "suggestions"):
         add_tree(ROOT / folder, f"data/{folder}/")
-    for folder in ("schema", "suggestions", "scripts", "docs", "assets"):
+    for folder in ("schema", "suggestions", "baselines", "scripts", "docs", "assets"):
         add_tree(ROOT / folder, f"source/{folder}/")
     for file in ("README.md", "CHANGELOG.md", "ROADMAP.md", "VERSION", "LICENSE", "COPYING", "CONTRIBUTING.md", ".gitignore", ".gitattributes", "THIRD-PARTY-NOTICES.txt"):
         files[f"source/{file}"] = (ROOT / file).read_bytes()
