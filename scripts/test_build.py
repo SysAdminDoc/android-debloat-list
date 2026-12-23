@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from build import CATEGORIES, DATA_FILE, DATA_INFO_FILE, ROOT, load_json, release_data, safe_clean, validate_links, write_archive, write_checksums
+from build import CATEGORIES, DATA_FILE, DATA_INFO_FILE, ROOT, check_search_data, load_json, release_data, safe_clean, validate_links, write_archive, write_checksums
 
 INFO = {"date": "2026-01-31", "packages": 5000, "suggestion_lists": 40}
 
@@ -81,6 +81,14 @@ class BuildChecks(unittest.TestCase):
                 validate_links(files(packages, pages))
         with self.assertRaisesRegex(ValueError, "can't be read"):
             validate_links({"reference/packages.js": b"window.adl_packages = "})
+
+    def test_search_data_holds_exactly_the_listed_packages(self):
+        def content(*ids):
+            return f"window.adl_packages = {json.dumps({'packages': [[name, '', 'caution', 'oem', ''] for name in ids], 'pages': []})};\n".encode()
+        check_search_data(content("a.b", "a.B"), ["a.B", "a.b"])
+        for found, wrong in ((("a.b", "a.c"), "a.B, a.c"), (("a.b", "a.b"), "a.B, a.b"), (("a.b",), "a.B")):
+            with self.assertRaisesRegex(ValueError, f"don't match: {wrong}$"):
+                check_search_data(content(*found), ["a.b", "a.B"])
 
     def test_checksums_cover_every_release_file(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -4133,13 +4133,14 @@
         "web": [
             "https://xdaforums.com/t/oukitel-wp23-pro-unlocking-bootloader-rooting-gsi.4642483/#post-89239693"
         ],
-        "removal": "caution",
+        "removal": "unsafe",
         "warning": "Removal will break incoming calls."
     },
     {
         "id": "com.android.updater",
-        "description": "Mi Updater\nProvides system updates\nREMOVING THIS WILL BOOTLOOP YOUR DEVICE! Doesn't bootloop on MIUI 13 and above.",
-        "removal": "caution"
+        "description": "Mi Updater\nProvides system updates",
+        "removal": "caution",
+        "warning": "Removing it causes a boot loop on versions below MIUI 13. MIUI 13 and later still start without it."
     },
     {
         "id": "com.android.vendors.bridge.softsim",
@@ -6669,8 +6670,9 @@
         "id": "com.facemoji.lite.transsion",
         "label": "Emoji Keyboard",
         "label_source": "https://play.google.com/store/apps/details?id=com.facemoji.lite.transsion",
-        "description": "Emoji Keyboard\nHave ads and it's not good for privacy.\nWARNING: On Infinix phones, this package is a hard dependency to show keyboard after initial reboot/startup. Without it, even if you have another keyboard installed, no keyboard will show.\nDon't remove if you're using an Infinix phone and need to enter password after boot.",
-        "removal": "replace"
+        "description": "Emoji Keyboard\nHave ads and it's not good for privacy.",
+        "removal": "caution",
+        "warning": "On Infinix phones, no keyboard shows after a restart without this app, even with another one installed. Keep it if you have to type a password to unlock the phone."
     },
     {
         "id": "com.facemoji.lite.xiaomi",
@@ -6945,7 +6947,8 @@
     {
         "id": "com.google.RilConfigService",
         "description": "May break calls after remove.",
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing it may break calls."
     },
     {
         "id": "com.google.SSRestartDetector",
@@ -8436,8 +8439,9 @@
     },
     {
         "id": "com.huawei.aod",
-        "description": "Always On Display\nWhen enabled in settings it shows clock and notifications when you raise the phone or touch the screen.\nThis is basically a lower-power lock-screen. It could in theory reduce power draw if you check notifications/clock often as OLED screens draw minimal power showing a mostly black screen(black = pixel off), but in practice the number of times you'll unintentionally trigger it will likely eat up any potential power savings and more. And if your device doesn't have an OLED screen this will draw way more power.\nMost of these power savings could be applied to your standard lock-screen simply by making your background image completely black.\nRedSkull23 says it's unsafe to remove. Does it bootloop?",
-        "removal": "delete"
+        "description": "Always On Display\nWhen enabled in settings it shows clock and notifications when you raise the phone or touch the screen.\nThis is basically a lower-power lock-screen. It could in theory reduce power draw if you check notifications/clock often as OLED screens draw minimal power showing a mostly black screen(black = pixel off), but in practice the number of times you'll unintentionally trigger it will likely eat up any potential power savings and more. And if your device doesn't have an OLED screen this will draw way more power.\nMost of these power savings could be applied to your standard lock-screen simply by making your background image completely black.",
+        "removal": "caution",
+        "warning": "One user says it's unsafe to remove but doesn't say what fails. You also lose the always-on display."
     },
     {
         "id": "com.huawei.appmarket",
@@ -8749,8 +8753,9 @@
     },
     {
         "id": "com.huawei.harmonyos.foundation",
-        "description": "foundation\nHas hwid, vehicle things, Aosp In Call Service permissions.\nDisable app instead of uninstalling, because breaks calling.\nSettings app and APK installation will become slow if you uninstall this.",
-        "removal": "caution"
+        "description": "foundation\nHas hwid, vehicle things, Aosp In Call Service permissions.",
+        "removal": "unsafe",
+        "warning": "Uninstalling it breaks calls. It also slows down the Settings app and installing apps. If you have to turn it off, disable it instead of uninstalling it."
     },
     {
         "id": "com.huawei.health",
@@ -9087,11 +9092,12 @@
     },
     {
         "id": "com.huawei.lbs",
-        "description": "Location Based Services\nLocation-based services (LBS) are applications or services that utilize location data from a user's device, such as a smartphone or GPS, to provide relevant information, directions, or recommendations tailored to their specific location. These services rely on a combination of technologies, including Global Positioning System (GPS), Wi-Fi, cellular networks, and sensors, to determine a user's position accurately.\nNOTE: Can cause bootloops on some devices.\nThe primary goal of LBS is to offer personalized and context-aware experiences based on a user's geographical location. This can include services like:\n1. Navigation and Mapping, 2. Location-Based Advertising, 3. Social Networking, 4. Emergency Services, 5. IoT Asset Tracking",
+        "description": "Location Based Services\nLocation-based services (LBS) are applications or services that utilize location data from a user's device, such as a smartphone or GPS, to provide relevant information, directions, or recommendations tailored to their specific location. These services rely on a combination of technologies, including Global Positioning System (GPS), Wi-Fi, cellular networks, and sensors, to determine a user's position accurately.\nThe primary goal of LBS is to offer personalized and context-aware experiences based on a user's geographical location. This can include services like:\n1. Navigation and Mapping, 2. Location-Based Advertising, 3. Social Networking, 4. Emergency Services, 5. IoT Asset Tracking",
         "web": [
             "https://forum.huawei.com/enterprise/en/location-based-services/thread/703168442200375296-667213855346012160"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing it can cause a boot loop on some devices."
     },
     {
         "id": "com.huawei.lives",
@@ -9467,8 +9473,9 @@
     },
     {
         "id": "com.huawei.securityserver",
-        "description": "HwSecurityServer\nNot needed app without code and useless assets to spying apps.\nNeeded for face unlock, black screen will be shown if you remove this package (?). Doesn't apply to all devices",
-        "removal": "caution"
+        "description": "HwSecurityServer\nNot needed app without code and useless assets to spying apps.",
+        "removal": "caution",
+        "warning": "Face unlock needs it. Some phones may show a black screen without it."
     },
     {
         "id": "com.huawei.skytone",
@@ -9881,8 +9888,10 @@
     },
     {
         "id": "com.ldmnq.launcher3",
-        "description": "Built in launcher\nFull of ads but not safe to disable unless you have another launcher",
-        "removal": "replace"
+        "description": "Built in launcher\nFull of ads.",
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.lenovo.agent0",
@@ -10427,8 +10436,10 @@
     },
     {
         "id": "com.lge.ime",
-        "description": "LG Stock Keyboard\nDo not remove if you don't have an alternate keyboard available. Personally, I keep the stock keyboard just in case the keyboard app crash/fails (this happened to me once) locking me out of entering password.\n",
-        "removal": "caution"
+        "description": "LG Stock Keyboard",
+        "removal": "caution",
+        "warning": "Don't remove it unless you have another keyboard. Keeping it as a spare is safer, because someone's other keyboard app crashed once and locked them out at the password screen.",
+        "suggestions": "keyboards"
     },
     {
         "id": "com.lge.ime.solution.handwriting",
@@ -10446,8 +10457,9 @@
     },
     {
         "id": "com.lge.ims",
-        "description": "LG IMS\nIt's not a good app because it has a lot of debugging stuff.\nBreaks calls.",
-        "removal": "caution"
+        "description": "LG IMS\nIt's not a good app because it has a lot of debugging stuff.",
+        "removal": "unsafe",
+        "warning": "Removing it breaks calls."
     },
     {
         "id": "com.lge.ims.chatbotinfoprovider",
@@ -10466,8 +10478,10 @@
     },
     {
         "id": "com.lge.launcher2",
-        "description": "LG Home (v2)\nStock launcher\nIt's basically the home screen, the way icons apps are organized and displayed.\nDON'T REMOVE THIS IF YOU DIDN'T INSTALL ANOTHER LAUNCHER!\nNOTE : Yeah there is another package described as \"launcher\". Normally, you only have one of them on your phone. \n",
-        "removal": "replace"
+        "description": "LG Home (v2)\nStock launcher\nIt's basically the home screen, the way icons apps are organized and displayed.\nNOTE : Yeah there is another package described as \"launcher\". Normally, you only have one of them on your phone.",
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.lge.launcher2.theme.optimus",
@@ -10476,8 +10490,10 @@
     },
     {
         "id": "com.lge.launcher3",
-        "description": "LG Home (v3)\nStock launcher\nIt's basically the home screen, the way icons apps are organized and displayed.\nDON'T REMOVE THIS IF YOU DIDN'T INSTALL ANOTHER LAUNCHER!\nNOTE : Yeah there is 3 packages described as \"launcher\". Normally, you only have one of them on your phone. \n",
-        "removal": "replace"
+        "description": "LG Home (v3)\nStock launcher\nIt's basically the home screen, the way icons apps are organized and displayed.\nNOTE : Yeah there is 3 packages described as \"launcher\". Normally, you only have one of them on your phone.",
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.lge.leccp",
@@ -12212,8 +12228,9 @@
     },
     {
         "id": "com.miui.packageinstaller",
-        "description": "Package installer\nHardcoded in Xiaomi China Rom.\nCauses BOOTLOOP on Chinese ROM When remove.\nIt's weird when after a month this app is gone from my phone for no reason and Android enabled stock package installer.",
-        "removal": "replace"
+        "description": "Package installer\nHardcoded in Xiaomi China Rom.\nIt's weird when after a month this app is gone from my phone for no reason and Android enabled stock package installer.",
+        "removal": "caution",
+        "warning": "Removing it causes a boot loop on Xiaomi's Chinese ROM."
     },
     {
         "id": "com.miui.personalassistant",
@@ -12263,11 +12280,12 @@
     },
     {
         "id": "com.miui.powerkeeper",
-        "description": "Battery and Performance\n(aggressive) MIUI power management (https://dontkillmyapp.com/xiaomi)\nThat's a weird app that also contains a DRM Manager and a service related to Cloud Backup\nHas obviously a lot of dangerous permissions.\nI guess removing this package will decrease the battery performance. Is it that noticeable? Can someone try?\nNOTE: REMOVING THIS PACKAGE CAUSES A BOOTLOOP ON THE REDMI PAD.\nTo not get bootloop, log out from Mi Account.",
+        "description": "Battery and Performance\n(aggressive) MIUI power management (https://dontkillmyapp.com/xiaomi)\nThat's a weird app that also contains a DRM Manager and a service related to Cloud Backup\nHas obviously a lot of dangerous permissions.\nI guess removing this package will decrease the battery performance. Is it that noticeable? Can someone try?",
         "web": [
             "https://dontkillmyapp.com/xiaomi"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing it causes a boot loop on the Redmi Pad. Signing out of your Mi Account first is said to prevent that."
     },
     {
         "id": "com.miui.privacycomputing",
@@ -16626,8 +16644,9 @@
         "id": "com.samsung.accessibility",
         "label": "Accessibility",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
-        "description": "Accessibility settings (useful for apps creating virtual buttons such as a pie-menu)\nWeirdly, removing this package can cause a bootloop if you set a lock code on your phone.\n Also used for clearing system cache from apps such as SD-Maid.",
-        "removal": "caution"
+        "description": "Accessibility settings (useful for apps creating virtual buttons such as a pie-menu)\nAlso used for clearing system cache from apps such as SD-Maid.",
+        "removal": "caution",
+        "warning": "Removing it can cause a boot loop if you set a lock code on your phone."
     },
     {
         "id": "com.samsung.accessory",
@@ -18248,8 +18267,9 @@
     },
     {
         "id": "com.samsung.android.packageinstaller",
-        "description": "Removing it is Unsafe if there is no alternative.",
-        "removal": "caution"
+        "description": "Samsung's package installer.",
+        "removal": "caution",
+        "warning": "It's unsafe to remove if nothing else on the phone can install apps."
     },
     {
         "id": "com.samsung.android.peripheral.framework",
@@ -18319,7 +18339,7 @@
         "id": "com.samsung.android.providers.contacts",
         "label": "Samsung Contacts Storage",
         "description": "Likely same as com.android.providers.contacts, but for Samsung phones.",
-        "removal": "caution",
+        "removal": "unsafe",
         "warning": "Breaks messaging and calling services, as well as contact functionality."
     },
     {
@@ -18951,8 +18971,9 @@
     },
     {
         "id": "com.samsung.android.timezone.data.updater",
-        "description": "Samsung Time Zone Updater\nUsed to automatically detect appropriate timezone.\nA similar Samsung package apparently bootloops the device if removed, so be careful.",
-        "removal": "unsafe"
+        "description": "Samsung Time Zone Updater\nUsed to automatically detect appropriate timezone.",
+        "removal": "unsafe",
+        "warning": "Be careful with this one. A similar Samsung package put phones in a boot loop when it was removed."
     },
     {
         "id": "com.samsung.android.timezone.data_Q",
@@ -21326,8 +21347,9 @@
         "id": "com.sec.imsservice",
         "label": "IMS Service",
         "label_source": "Galaxy S25 Ultra (SM-S938B), Android 17",
-        "description": "IMS(Ip Multimedia Subsystem) is an open industry standard for voice and multimedia communications over packet-based IP networks (VoLTE/VoIP/Wifi calling).\nVideo calling is also affected.\nNote: Samsung Dialer will crash if you disable this package and have wifi-calling activated in the Dialer's settings.\nMay be unsafe to disable. Needs more testing.",
-        "removal": "caution"
+        "description": "IMS(Ip Multimedia Subsystem) is an open industry standard for voice and multimedia communications over packet-based IP networks (VoLTE/VoIP/Wifi calling).",
+        "removal": "caution",
+        "warning": "Samsung's phone app crashes if you disable this while Wi-Fi calling is turned on in its settings. Video calling is affected too. It may be unsafe to disable and needs more testing."
     },
     {
         "id": "com.sec.internal.vsim.VSimServiceApp",
@@ -24032,14 +24054,14 @@
             "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
         ],
         "removal": "caution",
-        "warning": "The channels can stay in the list but no longer play. On a TCL 75T8C, TCL's own internet channels lost their channel list without it.",
+        "warning": "The channels can stay in the list but no longer play. On a TCL 75T8C, TCL's Live TV source lost its channel list without it.",
         "device_results": [
             {
                 "device": "TCL 75T8C",
                 "os": "Android TV 14",
                 "action": "disabled",
                 "outcome": "broken",
-                "note": "TCL's own internet channels lost their channel list.",
+                "note": "TCL's Live TV source lost its channel list.",
                 "date": "2026-10-22",
                 "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
             },
@@ -25240,14 +25262,14 @@
             "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
         ],
         "removal": "caution",
-        "warning": "On a TCL 75T8C, TCL's own internet channels lost their channel list without it.",
+        "warning": "On a TCL 75T8C, TCL's Live TV source lost its channel list without it.",
         "device_results": [
             {
                 "device": "TCL 75T8C",
                 "os": "Android TV 14",
                 "action": "disabled",
                 "outcome": "broken",
-                "note": "TCL's own internet channels lost their channel list.",
+                "note": "TCL's Live TV source lost its channel list.",
                 "date": "2026-10-22",
                 "source": "https://github.com/Gathin23/cleanyourtv/blob/2e51b2920d3c1162cdc1cbbcb760ff745a34e29a/examples/tcl-65c7k-google-tv/debloat-75t8c-eu.txt"
             },
@@ -25811,8 +25833,9 @@
     },
     {
         "id": "com.transsion",
-        "description": "Needed for screen unlock? Has Packages, Bluetooth permission. Probably unsafe.",
-        "removal": "caution"
+        "description": "Has Packages, Bluetooth permission.",
+        "removal": "caution",
+        "warning": "It's probably unsafe to remove, and unlocking the screen may depend on it."
     },
     {
         "id": "com.transsion.XOSLauncher",
@@ -27598,12 +27621,13 @@
     },
     {
         "id": "com.xiaomi.account",
-        "description": "Mi Account\nHas a LOT of permissions + Facebook trackers. Collects many information, including your phone number, your unique International mobile subscriber identity (IMSI) and your clipboard).\nYou should remove this if you don't have or don't want a Mi account.\nWARNING: Make sure to log out of your Mi Account and unbind your phone from it. If you don't you could be locked out from your phone after removing this package.\nRemove Mi Account: https://xiaomiui.net/how-to-remove-mi-account-7606/\n\nPithus analysis: https://beta.pithus.org/report/3f5abc9d7215dd0be5c3ac137b0cd528217640b5778e9f849a9beb0a34eda8dc",
+        "description": "Mi Account\nHas a LOT of permissions + Facebook trackers. Collects many information, including your phone number, your unique International mobile subscriber identity (IMSI) and your clipboard).\nYou should remove this if you don't have or don't want a Mi account.\nRemove Mi Account: https://xiaomiui.net/how-to-remove-mi-account-7606/\n\nPithus analysis: https://beta.pithus.org/report/3f5abc9d7215dd0be5c3ac137b0cd528217640b5778e9f849a9beb0a34eda8dc",
         "web": [
             "https://xiaomiui.net/how-to-remove-mi-account-7606/",
             "https://beta.pithus.org/report/3f5abc9d7215dd0be5c3ac137b0cd528217640b5778e9f849a9beb0a34eda8dc"
         ],
-        "removal": "replace"
+        "removal": "caution",
+        "warning": "Sign out of your Mi Account and unbind the phone from it first. If you don't, removing this package can lock you out of the phone."
     },
     {
         "id": "com.xiaomi.aiasst.service",
@@ -30622,8 +30646,10 @@
     },
     {
         "id": "com.sonyericsson.home",
-        "description": "Sony's default launcher, do not remove unless you have another launcher or you will brick your device",
-        "removal": "replace"
+        "description": "Sony's default launcher.",
+        "removal": "replace",
+        "warning": "Install another launcher and make it the default first. Without one, removing this bricks the phone.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.sonyericsson.home.product.res.overlay",
@@ -30904,8 +30930,9 @@
     },
     {
         "id": "com.oplus.sau",
-        "description": "System Upgrade Service\nAllows you to update your phone.\nRuns at boot and could cause bootloop when removed.\n",
-        "removal": "caution"
+        "description": "System Upgrade Service\nAllows you to update your phone.",
+        "removal": "caution",
+        "warning": "It runs at startup, and removing it could cause a boot loop. You also stop getting system updates."
     },
     {
         "id": "com.oppo.usercenter",
@@ -31485,8 +31512,9 @@
     },
     {
         "id": "com.spreadtrum.csvt",
-        "description": "potentially riskware, (sends information to another infamously hacked apk com.redstone.ota.ui).\n However it seems to work for handling 3G mobile data(and all broadcasts over 3G)\n It should not be removed if your provider/government works over 3G, any emergency message might fail.\n it is also a SOC, so removing ought to be careful.",
-        "removal": "caution"
+        "description": "potentially riskware, (sends information to another infamously hacked apk com.redstone.ota.ui).\nit is also a SOC, so removing ought to be careful.",
+        "removal": "caution",
+        "warning": "Mobile data and broadcasts over 3G seem to depend on it. Keep it if your carrier or government still uses 3G, because emergency messages might not arrive."
     },
     {
         "id": "com.unisoc.keyboxchecker",
@@ -31604,11 +31632,13 @@
     },
     {
         "id": "com.blackview.launcher",
-        "description": "BvLauncher\nBlackview's launcher app.\nDON'T REMOVE IF YOU HAVEN'T INSTALLED ANOTHER LAUNCHER!",
+        "description": "BvLauncher\nBlackview's launcher app.",
         "web": [
             "https://www.blackview.hk/privacy"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.samsung.android.app.scrollcapture",
@@ -31702,11 +31732,13 @@
         "id": "com.uncube.launcher3",
         "label": "Torque Launcher",
         "label_source": "https://play.google.com/store/apps/details?id=com.uncube.launcher3",
-        "description": "Torque Launcher\nDefault launcher for BlueStacks. Has ads.\nDON'T REMOVE IF YOU HAVEN'T INSTALLED ANOTHER LAUNCHER!",
+        "description": "Torque Launcher\nDefault launcher for BlueStacks. Has ads.",
         "web": [
             "https://play.google.com/store/apps/details?id=com.uncube.launcher3&hl=en-US"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.htc.blackviewhome",
@@ -31791,8 +31823,9 @@
     },
     {
         "id": "com.clock.pt1.keeptesting",
-        "description": "KeepTesting2.9.42\nWARNING: Each boot, the system randomly decides whether to perform checks or not. If a check is attempted while the app is missing, the device won't boot past the OEM's logo until restart. Teseted for Android 15, Blackview Tab 60 WiFi.",
-        "removal": "caution"
+        "description": "KeepTesting2.9.42",
+        "removal": "caution",
+        "warning": "On some starts, chosen at random, the system checks for this app. If it's missing then, the device stays on the maker's logo until you restart it. Tested on a Blackview Tab 60 WiFi with Android 15."
     },
     {
         "id": "com.blackview.useguide",
@@ -32351,8 +32384,10 @@
     },
     {
         "id": "com.hihonor.android.launcher",
-        "description": "Honor launcher app.\nIt's basically the home screen, the way icons apps are organized and displayed.\nDON'T REMOVE THIS IF YOU DIDN'T INSTALL ANOTHER LAUNCHER !\nYou will need this package for the recent apps feature to work, and will completely break the gestural navigation bar.\n",
-        "removal": "caution"
+        "description": "Honor launcher app.\nIt's basically the home screen, the way icons apps are organized and displayed.",
+        "removal": "caution",
+        "warning": "Install another launcher and make it the default first. Without one, you have no home screen. Even with one, the recent apps screen stops working and the gesture navigation bar breaks completely.",
+        "suggestions": "launchers"
     },
     {
         "id": "com.hihonor.calendar",
@@ -32552,8 +32587,9 @@
     },
     {
         "id": "com.hihonor.securityserver",
-        "description": "HnSecurityServer\nNot needed app without code and useless assets to spying apps.\nNeeded for face unlock, black screen will be shown if you remove this package (?). Doesn't apply to all devices",
-        "removal": "caution"
+        "description": "HnSecurityServer\nNot needed app without code and useless assets to spying apps.",
+        "removal": "caution",
+        "warning": "Face unlock needs it. Some phones may show a black screen without it."
     },
     {
         "id": "com.hihonor.iaware",
@@ -32826,11 +32862,12 @@
     },
     {
         "id": "com.hihonor.lbs",
-        "description": "Location Based Services\nLocation-based services (LBS) are applications or services that utilize location data from a user's device, such as a smartphone or GPS, to provide relevant information, directions, or recommendations tailored to their specific location. These services rely on a combination of technologies, including Global Positioning System (GPS), Wi-Fi, cellular networks, and sensors, to determine a user's position accurately.\nNOTE: Can cause bootloops on some devices.\nThe primary goal of LBS is to offer personalized and context-aware experiences based on a user's geographical location. This can include services like:\n1. Navigation and Mapping, 2. Location-Based Advertising, 3. Social Networking, 4. Emergency Services, 5. IoT Asset Tracking",
+        "description": "Location Based Services\nLocation-based services (LBS) are applications or services that utilize location data from a user's device, such as a smartphone or GPS, to provide relevant information, directions, or recommendations tailored to their specific location. These services rely on a combination of technologies, including Global Positioning System (GPS), Wi-Fi, cellular networks, and sensors, to determine a user's position accurately.\nThe primary goal of LBS is to offer personalized and context-aware experiences based on a user's geographical location. This can include services like:\n1. Navigation and Mapping, 2. Location-Based Advertising, 3. Social Networking, 4. Emergency Services, 5. IoT Asset Tracking",
         "web": [
             "https://forum.huawei.com/enterprise/en/location-based-services/thread/703168442200375296-667213855346012160"
         ],
-        "removal": "caution"
+        "removal": "caution",
+        "warning": "Removing it can cause a boot loop on some devices."
     },
     {
         "id": "com.hihonor.aipluginengine",

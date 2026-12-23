@@ -16,7 +16,7 @@
                 "description": "Suggested package label",
                 "type": "string",
                 "minLength": 1,
-                "pattern": "^[^\\r\\n]+$"
+                "pattern": "^[^\n-\r\u0085\u2028\u2029]+$"
             },
             "reason": {
                 "description": "Reason for choosing this package if it violates some criteria",
@@ -31,7 +31,7 @@
             "repo": {
                 "description": "Source code repository for this package",
                 "type": "string",
-                "pattern": "^https?://(?=[A-Za-z0-9])(?:(?![^/=&]https?://)[^\\s<>])+$"
+                "pattern": "^https?://[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?(?::(?:[1-5]?\\d{1,4}|6[0-4]\\d{3}|65[0-4]\\d\\d|655[0-2]\\d|6553[0-5]))?(?:[/?#](?:(?![^/=&?#:](?:[Hh][Tt][Tt][Pp][Ss]?|[Ff][Tt][Pp])://)[^\\s<>])*)?$"
             },
             "checked": {
                 "description": "Day someone last confirmed that the project is active and the store codes are right",

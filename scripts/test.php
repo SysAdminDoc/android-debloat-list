@@ -59,7 +59,10 @@ try {
             $commit('README.md', 'Later', '2021-03-04');
             check(dataset_date($temporary) === '2020-01-02', 'Data date is the day of the last data commit');
             file_put_contents("$temporary/oem.json", '[ ]');
+            putenv('GIT_COMMITTER_DATE');
             check(abs(strtotime(dataset_date($temporary)) - time()) < 2 * 86400, 'Data date is today while a data edit is uncommitted');
+            foreach (['GIT_COMMITTER_NAME=Test', 'GIT_COMMITTER_EMAIL=test@example.org', 'GIT_COMMITTER_DATE=2026-12-22T20:30:00-0500'] as $setting) putenv($setting);
+            check(dataset_date($temporary) === '2026-12-22', "An evening edit gets the committer's own date, not tomorrow's in UTC");
         }
         file_put_contents("$temporary/DATASET_DATE", "2019-05-06\n");
         check(dataset_date($temporary) === '2019-05-06', 'Source archive uses its recorded data date');
@@ -67,7 +70,7 @@ try {
         rejects(fn() => dataset_date($temporary), 'Unreadable data date rejected');
     } finally {
         putenv('GIT_AUTHOR_DATE');
-        putenv('GIT_COMMITTER_DATE');
+        foreach (['GIT_COMMITTER_DATE', 'GIT_COMMITTER_NAME', 'GIT_COMMITTER_EMAIL'] as $setting) putenv($setting);
         delete_tree($temporary);
     }
 
@@ -175,12 +178,26 @@ try {
         'com.google.android.leanbacklauncher.partnercustomizer' => ['caution', 'crashes over and over', 'chiq-ai-pont'],
         'com.tcl.xian.StartandroidService' => ['caution', 'update check fails', 'tcl-43s434'],
         'com.mediatek.tv.retaildemo' => ['caution', 'Input button', 'wanbo-vali-1-pro'],
-        'com.tcl.waterfall.overseas' => ['caution', 'TCL 75T8C', 'tcl-65c7k-google-tv'],
+        'com.tcl.waterfall.overseas' => ['caution', "TCL's Live TV source lost its channel list", 'tcl-65c7k-google-tv'],
+        'com.tcl.channelplus' => ['caution', "TCL's Live TV source lost its channel list", 'tcl-65c7k-google-tv'],
     ];
     // A reader who only sees the warning box, or a tool that only reads `warning`, must not miss a known failure.
     $states = '/\bcauses? (?:a )?boot ?loop(?!\?)|\bboot ?loop (?:your|the) |\bcrash|\bbricks?\b|unbootable|lock you out|\b(?:will not|won.t) (?:work|boot|start)|\bbreaks\b/i';
     $buried = array_keys(array_filter($data['all'], fn($item) => $item['removal'] === 'unsafe' && trim($item['warning'] ?? '') === '' && preg_match($states, $item['description'])));
     check($buried === [], 'An unsafe record states its known failure in the warning, not only in the notes: ' . implode(', ', $buried));
+
+    // The same goes for a boot loop, a lockout or lost calls at any level. Another app can't prevent those, so `delete` and
+    // `replace` are too soft, except for a launcher, where installing another one first is all it takes.
+    $severe = '/boot ?loop|' . "\\" . 'bbrick|lock(?:ed|s|ing)? (?:you |me |them )?out|no keyboard|stuck at boot|on the maker.s logo|breaks? (?:\w+ ){0,3}calls|calls? (?:\w+ ){0,2}stopped working/i';
+    $says = fn(string $text): bool => (bool) array_filter(preg_split('/(?<=[.!?])\s+|\n/', $text), fn($line) => preg_match($severe, $line) && !preg_match('/\b(?:not?|never)\b(?! keyboard)|n.t\b|\?$/i', trim($line)));
+    foreach (['Causes BOOTLOOP on Chinese ROM', 'You will brick it.', 'It can lock you out.', 'It broke. Breaks calls.', 'No keyboard shows up.'] as $line) check($says($line), "Recognized as a severe failure: $line");
+    foreach (["Doesn't bootloop on MIUI 13.", 'Removal does not brick performance mode.', 'I never saw a bootloop.', 'Cause bootloop?', 'Video calling works.'] as $line) check(!$says($line), "Not a severe failure: $line");
+    $quiet = array_keys(array_filter($data['all'], fn($item) => $says($item['description']) && !$says($item['warning'] ?? '')));
+    check($quiet === [], 'A boot loop, lockout or lost calls in the notes is in the warning too: ' . implode(', ', $quiet));
+    $soft = array_keys(array_filter($data['all'], fn($item) => in_array($item['removal'], ['delete', 'replace'], true) && ($item['suggestions'] ?? '') !== 'launchers' && $says($item['warning'] ?? '')));
+    check($soft === [], 'A package whose warning names a boot loop, a lockout or lost calls is at least `caution`: ' . implode(', ', $soft));
+    foreach (['com.android.phone', 'com.android.unisoc.telephony.server', 'com.vzw.apnlib', 'com.lge.ims', 'com.huawei.harmonyos.foundation', 'com.samsung.android.providers.contacts'] as $id)
+        check($data['all'][$id]['removal'] === 'unsafe' && preg_match('/\bcall/', $data['all'][$id]['warning'] ?? '') === 1, "Package that calls depend on is unsafe: $id");
 
     // Every published flaw stays on its package.
     $flaws = [
@@ -230,15 +247,18 @@ try {
         check(count(array_filter($errors, fn($e) => str_contains($e, 'com.example.package') && str_contains($e, $expected))) > 0, $name);
     };
     $fails(['lable' => 'Typo'], 'unknown field `lable`', 'Misspelled field rejected');
-    foreach (['nhttps://example.org', "https://example.org\nhttps://example.com", 'ftp://example.org', 'example.org', '', 'https://example.orghttps://example.com', 'https://example.org,https://example.com', 'https://example.org/<b>', 'https://-'] as $url) $fails(['web' => [$url]], '`web` 0', 'Malformed reference rejected: ' . json_encode($url));
-    foreach (['https://web.archive.org/web/2024/https://example.org/a?b=1', 'https://example.org/?to=https://example.com&from=http://example.net'] as $url) check(reference_errors(['aosp' => [$fixture + ['web' => [$url]]]], []) === [], "Link that contains another address accepted: $url");
-    preg_match_all('~"pattern": "\^\(?(https\?://.*?)(?:\$|\|)~', file_get_contents("$root/schema/bloatware_list.json") . file_get_contents("$root/schema/suggestion_list.json"), $patterns);
+    foreach (['nhttps://example.org', "https://example.org\nhttps://example.com", 'ftp://example.org', 'example.org', '', 'https://example.orghttps://example.com', 'https://example.org,https://example.com', 'https://example.org/<b>', 'https://-',
+        'https://example.orgHTTPS://example.com', 'https://example.org;HTTPS://example.com', 'https://example.orgftp://example.com', 'https://example.org/ahttps://example.com', 'https://example.org/aHTTP://example.com', 'https://example.org:99999/', 'https://example.org:port/', 'https://example.org.'] as $url) $fails(['web' => [$url]], '`web` 0', 'Malformed reference rejected: ' . json_encode($url));
+    foreach (['https://web.archive.org/web/2024/https://example.org/a?b=1', 'https://example.org/?to=https://example.com&from=http://example.net',
+        'https://example.org/?https://example.com/a', 'https://example.org/search?q=cache:https://example.com/a', 'https://example.org/#https://example.com', 'https://example.org?a=1', 'http://example.org:65535/a'] as $url) check(reference_errors(['aosp' => [$fixture + ['web' => [$url]]]], []) === [], "Link that contains another address accepted: $url");
+    preg_match_all('~"pattern": "\^\(?(https\?://.*?)(?:\$"|\|\(\?!\.\*)~', file_get_contents("$root/schema/bloatware_list.json") . file_get_contents("$root/schema/suggestion_list.json"), $patterns);
     check(count($patterns[1]) === 5 && count(array_unique($patterns[1])) === 1, 'Every link field follows the same rule');
     $fails(['web' => ['https://example.org', 'https://example.org']], 'repeated', 'Repeated reference rejected');
     $fails(['dependencies' => ['not.listed']], 'not.listed', 'Dependency on an unlisted package without a note rejected');
     check(reference_errors(['aosp' => [array_replace($fixture, ['dependencies' => ['not.listed'], 'warning' => 'Needs not.listed, which ships in the same APEX.'])]], []) === [], 'Explained unlisted dependency accepted');
-    foreach (['Needs not.listed.extra.', 'Needs also.not.listed.', 'Needs not.listed_2.'] as $note) $fails(['dependencies' => ['not.listed'], 'warning' => $note], 'not.listed in `dependencies`', "A longer ID doesn't explain a dependency: $note");
+    foreach (['Needs not.listed.extra.', 'Needs also.not.listed.', 'Needs not.listed_2.', 'Needs not.listed.*', 'Needs not.listed*.'] as $note) $fails(['dependencies' => ['not.listed'], 'warning' => $note], 'not.listed in `dependencies`', "A longer ID doesn't explain a dependency: $note");
     foreach ([['label' => "Two\nlines"], ['label' => 'Radio', 'label_source' => "Phone\r\nAndroid 16"], ['device_results' => [array_replace($result, ['device' => "Phone\n\n<b>"])]], ['device_results' => [array_replace($result, ['os' => "Android\n16"])]]] as $change) $fails($change, 'invalid value', 'Line break in a one-line field rejected: ' . json_encode($change));
+    foreach (["\v", "\f", "\u{85}", "\u{2028}", "\u{2029}"] as $break) foreach ([['label' => "Two{$break}lines"], ['label' => 'Radio', 'label_source' => "Phone{$break}Android 16"]] as $change) $fails($change, 'invalid value', 'Less common line break rejected: ' . json_encode($change));
     $fails(['description' => 'See https://example.org/page.'], 'https://example.org/page', 'Link that only a description has is rejected');
     check(reference_errors(['aosp' => [array_replace($fixture, ['description' => 'See https://example.org/a_(b).', 'web' => ['https://example.org/a_(b)']])]], []) === [], 'Link in both places accepted without its punctuation');
     foreach (array_keys($result) as $field) $fails(['device_results' => [array_diff_key($result, [$field => 1])]], $field === 'note' ? "doesn't say what happened" : "missing `$field`", "Device result without $field rejected");
@@ -268,6 +288,9 @@ try {
     $page = render_package('aosp', $unsafe + ['device_results' => [$result]], []);
     check(str_contains($page, 'One device result is recorded below.') && str_contains($page, '<strong>Example Phone (EX-1)</strong>, Android 16. Disabled: something stopped working. The camera stopped opening.') && str_contains($page, 'Report from 2026-01-31'), 'Device result is listed with its source');
     $page = render_package('aosp', $unsafe + ['vulnerabilities' => [$flaw, $flaw + ['fixed' => 'Version 14.']]], []);
+    check(str_contains($page, 'Only the published vulnerabilities have a source.') && !str_contains($page, 'no reference link is recorded'), "Page with an advisory doesn't say that it has no link");
+    $counts = dataset_info(['all' => ['a.b' => ['vulnerabilities' => [$flaw], 'label_source' => 'Phone'] + $unsafe], 'categories' => [], 'suggestions' => []], '2026-01-31');
+    check([$counts['with_link_only'], $counts['without_source'], $counts['only_name_sourced']] === [1, 0, 0], 'A record with an advisory counts as one with a link');
     check(str_contains($page, 'CVERecord?id=CVE-2024-10576">CVE-2024-10576</a>: Any app can reset the phone.<br>Affected: Version 13.<br>Fixed: no fixed version is named. <a href="https://example.org/advisory">'), 'Vulnerability is listed with its affected versions and advisory');
     check(str_contains($page, 'Fixed: Version 14.'), 'Published fix is listed');
     $html = render_package('aosp', array_replace($fixture, ['label' => '<script>alert(1)</script>', 'description' => '<img src="https://example.invalid/pixel">', 'warning' => '<iframe></iframe>']), []);
@@ -305,6 +328,8 @@ try {
         $all = ['com.example.package' => $case === 'field the record lacks' ? array_diff_key($english, ['label' => 1]) : $english];
         check(str_contains(implode("\n", translation_report($file, $all)['errors']), $message), "Translation rejected: $case");
     }
+    check($report($arabic(['label' => ['text' => 'y']]))['errors'] === ['translations/ar.json com.example.package `label` is missing `english`'], 'Translation error names the package');
+    foreach ([['label' => 'x'], 'com.example.package', ['id' => 5]] as $entryWithoutId) check(str_contains($report($arabic([], ['packages' => [$entryWithoutId]]))['errors'][0] ?? '', 'translations/ar.json `packages` 0'), 'Translation error without a readable ID gives the position');
     check(!str_contains($page($arabic(['warning' => $entry('It breaks calls.', '<script>alert(1)</script>')])), '<script>'), 'Translated text cannot inject active HTML');
     check(count($report($arabic(['label' => $entry('Radio', "Ra\ndio")], ['name' => "Two\nlines"]))['errors']) === 2, 'Line break in a translated name or language name rejected');
     $row = lookup_data(['all' => ['com.example.package' => $english], 'suggestions' => [], 'translations' => $translated], ['com.example.package' => 'com.example.package'])['packages'][0];

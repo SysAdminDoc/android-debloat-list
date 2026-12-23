@@ -68,9 +68,9 @@ function text_links(string $text): array {
     }, $found[0]);
 }
 
-/** Whether a text names this exact package, and not only a longer ID that contains it. */
+/** Whether a text names this exact package, and not only a longer ID that contains it or a group such as a.b.*. */
 function names_package(string $text, string $id): bool {
-    return preg_match('/(?<![\w.])' . preg_quote($id, '/') . '(?!\w|\.\w)/u', $text) === 1;
+    return preg_match('/(?<![\w.])' . preg_quote($id, '/') . '(?!\w|\*|\.[\w*])/u', $text) === 1;
 }
 
 function record_schema(string $name): array {
@@ -140,7 +140,14 @@ function translation_report(array $translations, array $all): array {
     foreach ($translations as $language => $file) {
         $name = "translations/$language.json";
         if (!preg_match('/^(?!en(-|$))[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2}|-\d{3})?$/D', $language)) { $errors[] = "$name has to be named after a language other than English, such as es.json or pt-BR.json"; continue; }
-        if ($found = schema_errors($file, record_schema('translation'), $name)) { array_push($errors, ...$found); continue; }
+        if ($found = schema_errors($file, record_schema('translation'), $name)) {
+            // A translator knows the package, not its position in the file.
+            foreach ($found as $error) $errors[] = preg_replace_callback('/^(\S+) `packages` (\d+)/', function (array $match) use ($file): string {
+                $id = $file['packages'][(int) $match[2]]['id'] ?? null;
+                return is_string($id) && $id !== '' ? "$match[1] $id" : $match[0];
+            }, $error);
+            continue;
+        }
         $seen = [];
         foreach ($file['packages'] as $entry) {
             $id = $entry['id'];
@@ -211,7 +218,10 @@ function dataset_date(string $root): string {
         $date = trim(file_get_contents("$root/DATASET_DATE"));
     } else {
         $changes = git_output($root, ['status', '--porcelain', '--', ...ADL_DATA_PATHS]);
-        $date = $changes ? gmdate('Y-m-d') : ($changes === null ? null : git_output($root, ['log', '-1', '--format=%cs', '--', ...ADL_DATA_PATHS]));
+        // An edit that isn't committed yet gets the date a commit would get now, in the same time zone.
+        $now = $changes ? (string) git_output($root, ['var', 'GIT_COMMITTER_IDENT']) : '';
+        $today = preg_match('/ (\d+) ([+-]\d{4})$/D', $now, $time) ? (new DateTimeImmutable("@$time[1]"))->setTimezone(new DateTimeZone($time[2]))->format('Y-m-d') : gmdate('Y-m-d');
+        $date = $changes ? $today : ($changes === null ? null : git_output($root, ['log', '-1', '--format=%cs', '--', ...ADL_DATA_PATHS]));
     }
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date ?? '')) throw new RuntimeException('Cannot tell when the data last changed. Build from a Git checkout or a source archive with DATASET_DATE.');
     return $date;
@@ -220,6 +230,7 @@ function dataset_date(string $root): string {
 /** Every number the reference states about the data comes from here. */
 function dataset_info(array $data, string $date): array {
     $count = fn(callable $test) => count(array_filter($data['all'], $test));
+    $unsourced = fn(array $i): bool => empty($i['device_results']) && empty($i['web']) && empty($i['vulnerabilities']);
     return [
         'date' => $date,
         'packages' => count($data['all']),
@@ -231,9 +242,9 @@ function dataset_info(array $data, string $date): array {
         'unsafe_without_warning' => $count(fn($i) => $i['removal'] === 'unsafe' && trim($i['warning'] ?? '') === ''),
         'empty_descriptions' => $count(fn($i) => trim($i['description']) === ''),
         'with_device_result' => $count(fn($i) => !empty($i['device_results'])),
-        'with_link_only' => $count(fn($i) => empty($i['device_results']) && !empty($i['web'])),
-        'without_source' => $count(fn($i) => empty($i['device_results']) && empty($i['web'])),
-        'only_name_sourced' => $count(fn($i) => empty($i['device_results']) && empty($i['web']) && isset($i['label_source'])),
+        'with_link_only' => $count(fn($i) => empty($i['device_results']) && (!empty($i['web']) || !empty($i['vulnerabilities']))),
+        'without_source' => $count($unsourced),
+        'only_name_sourced' => $count(fn($i) => $unsourced($i) && isset($i['label_source'])),
     ];
 }
 
@@ -287,6 +298,7 @@ function render_evidence(array $item): string {
     $results = count($item['device_results'] ?? []);
     if ($results) $text = $results === 1 ? 'One device result is recorded below.' : "$results device results are recorded below.";
     elseif (!empty($item['web'])) $text = 'Reference links only. No device result is recorded.';
+    elseif (!empty($item['vulnerabilities'])) $text = 'Only the published vulnerabilities have a source. No device result is recorded.';
     elseif (isset($item['label_source'])) $text = 'No device result or link backs these notes. Only the name has a source.';
     else $text = 'No device result and no reference link is recorded.';
     return '<p class="evidence"><strong>Evidence:</strong> ' . $text . ' <a href="../reading-guide.html#what-the-evidence-line-means">What this means</a></p>' . "\n";

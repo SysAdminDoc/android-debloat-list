@@ -1450,7 +1450,7 @@
         "web": [
             "https://developer.android.com/reference/android/telephony/data/ApnSetting"
         ],
-        "removal": "caution",
+        "removal": "unsafe",
         "warning": "Removing it prevents calling or texting (breaks WiFi calling). On Auto Optimization, it causes auto reboots."
     },
     {

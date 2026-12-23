@@ -221,17 +221,27 @@
     }
 
     /* Reads what `pm list packages` prints with any of its options, or plain package IDs. Line breaks can get lost on
-       the way here, so one line may hold several. With -U, the numbers after uid: are separated by commas too. */
+       the way here, so one line may hold several. With -U, the numbers after uid: are separated by commas too. A line
+       that starts with an ID is a list, and whatever else is on it goes to `skipped` so that nothing vanishes unseen.
+       A line that starts with anything else is skipped whole, because a sentence can mention a package too. */
     function readList(text, known) {
         const ids = new Set(), skipped = [];
-        const isId = word => /^[a-z]\w*(\.\w+)*$/i.test(word);
-        const lines = text.replace(/\buid:[\d,]+/gi, '').replace(/\s(?=package:)/gi, '\n').split(/[\r\n,;]+/);
+        const isId = word => known.has(word) || (/^[a-z]\w*(\.[a-z]\w*)*$/i.test(word) && !/\.apk$/i.test(word));
+        const lines = text.replace(/\buid:[\d,]+/gi, ' ').replace(/\s(?=package:)/gi, '\n').split(/[\r\n,;]+/);
         for (const line of lines.map(part => part.trim()).filter(Boolean)) {
             const listed = /^package:/i.test(line);
-            const [first, ...rest] = line.replace(/^package:\s*/i, '').split(/\s+/).map(word => word.replace(/^["']|["']$/g, ''));
-            const id = first.slice(first.lastIndexOf('=') + 1);
-            if (isId(id) && (listed || id.includes('.') || known.has(id))) [id, ...rest.filter(word => word.includes('.') && isId(word))].forEach(found => ids.add(found));
-            else skipped.push(line);
+            const words = line.replace(/^package:/i, '')
+                .replace(/\/.*?\.apk=/gi, ' ') // with -f, the path comes first and may contain spaces
+                .replace(/\b(installer=|versionCode:)\S*/gi, ' ')
+                .split(/\s+/).map(word => word.replace(/^["'([{<*-]+|["')\]}>:.]+$/g, '')).filter(Boolean);
+            const read = words.map((word, at) => isId(word) && (word.includes('.') || known.has(word) || (listed && at === 0)));
+            if (!read[0]) {
+                skipped.push(line);
+                continue;
+            }
+            words.filter((_, at) => read[at]).forEach(id => ids.add(id));
+            const left = words.filter((_, at) => !read[at]).join(' ');
+            if (left) skipped.push(left);
         }
         return {ids: [...ids], skipped};
     }
@@ -251,14 +261,11 @@
                 return;
             }
             const {ids, skipped} = readList(input.value, data.known);
-            if (!ids.length) {
-                status.textContent = 'No package IDs found. Paste one per line, such as package:com.android.systemui.';
-                return;
-            }
             const found = ids.map(id => data.known.get(id)).filter(Boolean);
             const unknown = ids.filter(id => !data.known.has(id)).sort();
-            status.textContent = `${plural(ids.length, 'package', 'packages')} read: ${found.length} in this list and ${unknown.length} not in this list.`
-                + (skipped.length ? ` ${plural(skipped.length, 'line wasn\'t a package ID', 'lines weren\'t package IDs')}.` : '');
+            status.textContent = !ids.length ? 'No package IDs found. Paste one per line, such as package:com.android.systemui.'
+                : `${plural(ids.length, 'package', 'packages')} read: ${found.length} in this list and ${unknown.length} not in this list.`
+                    + (skipped.length ? ` ${plural(skipped.length, 'piece of text wasn\'t a package ID', 'pieces of text weren\'t package IDs')}.` : '');
             const section = (title, count, note, rows) => count && results.append(
                 element('h2', {}, `${title} (${count})`), element('p', {}, note), element('ul', {}, ...rows));
             const notes = {
@@ -274,7 +281,7 @@
             }
             section('Not in this list', unknown.length, 'Nobody has reviewed these here. That doesn\'t make them safe to remove.',
                 unknown.map(id => element('li', {}, element('code', {}, id))));
-            section('Lines that were skipped', skipped.length, 'These didn\'t look like package IDs.',
+            section('Text that was skipped', skipped.length, 'These didn\'t look like package IDs.',
                 skipped.map(line => element('li', {}, element('code', {}, line))));
         });
         form.addEventListener('reset', () => {

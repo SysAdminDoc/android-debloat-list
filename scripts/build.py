@@ -2,6 +2,7 @@
 """Build a checked, deterministic offline reference. No network or device access."""
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import argparse
+from collections import Counter
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -90,6 +91,14 @@ def search_data(content):
     if not match:
         raise ValueError("The search data in packages.js can't be read")
     return json.loads(match[1])
+
+
+def check_search_data(content, ids):
+    """The search has to offer exactly the packages in the data files, each one once."""
+    found = Counter(row[0] for row in search_data(content)["packages"])
+    wrong = sorted((found - Counter(ids)) + (Counter(ids) - found))
+    if wrong:
+        raise ValueError(f"The search data and the package lists don't match: {', '.join(wrong[:10])}")
 
 
 def search_links(content):
@@ -234,9 +243,7 @@ def main():
     actual = sum(name.startswith("reference/bloatware/") and name.endswith(".html") for name in files)
     if actual != expected:
         raise ValueError(f"Expected {expected} package pages, found {actual}")
-    searchable = len(search_data(files.get("reference/packages.js", b""))["packages"])
-    if searchable != expected:
-        raise ValueError(f"Expected {expected} packages in the search data, found {searchable}")
+    check_search_data(files.get("reference/packages.js", b""), [item["id"] for category in CATEGORIES for item in load_json(ROOT / f"{category}.json")])
     (ROOT / "dist").mkdir()
     target = ROOT / f"dist/android-debloat-list-v{version}-offline.zip"
     manifest = write_archive(target, files, version, info)

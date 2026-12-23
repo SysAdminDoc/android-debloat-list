@@ -139,7 +139,7 @@ class BrowserChecks(unittest.TestCase):
         ]))
         page.click("#adl-check button[type=submit]")
         page.wait_for_selector("#adl-check-results h2")
-        self.assertEqual(page.inner_text("#adl-check-status"), "6 packages read: 5 in this list and 1 not in this list. 1 line wasn't a package ID.")
+        self.assertEqual(page.inner_text("#adl-check-status"), "6 packages read: 5 in this list and 1 not in this list. 1 piece of text wasn't a package ID.")
         groups = page.evaluate("""Object.fromEntries([...document.querySelectorAll('#adl-check-results h2')].map(h =>
             [h.textContent.replace(/ \\(\\d+\\)$/, ''), [...h.nextElementSibling.nextElementSibling.children].map(li => [li.querySelector('code')?.textContent, li.querySelector('a')?.getAttribute('href') ?? null])]))""")
         levels = page.evaluate("adl_packages.levels")
@@ -159,9 +159,34 @@ class BrowserChecks(unittest.TestCase):
         ]))
         page.click("#adl-check button[type=submit]")
         page.wait_for_selector("#adl-check-results h2")
-        self.assertEqual(page.inner_text("#adl-check-status"), "5 packages read: 4 in this list and 1 not in this list. 1 line wasn't a package ID.")
+        self.assertEqual(page.inner_text("#adl-check-status"), "5 packages read: 4 in this list and 1 not in this list. 1 piece of text wasn't a package ID.")
         shown = page.eval_on_selector_all("#adl-check-results li code", "codes => codes.map(code => code.textContent)")
         self.assertEqual(sorted(shown), ["com.android.phone", "com.android.systemui", "com.example.unknown", "com.facebook.appmanager", "com.miui.securitycenter", "error: com.example.other isn't connected"])
+        self.assertEqual((self.outside, self.problems), ([], []))
+
+    def test_every_word_of_a_pasted_list_is_read_or_reported(self):
+        page = self.open("check-list.html", offline=True)
+        app, phone, unknown = "com.facebook.appmanager", "com.android.phone", "com.example.unknown"
+        for text, read, skipped in (
+            (f"{app} android {phone}", [app, "android", phone], []),
+            (f"{app} com.b-c ({phone}) {unknown}", [app, phone, unknown], ["com.b-c"]),
+            (f"/a/b.apk={app} /c/d.apk={phone}", [app, phone], []),
+            (f"package:/system/priv-app/My App/My App.apk={unknown}", [unknown], []),
+            (f"{phone}\tv1.2.3\tbase.apk\n- '{app}'", [app, phone], ["v1.2.3 base.apk"]),
+            (f"package:{phone} versionCode:34 installer=null", [phone], []),
+            (f"Please keep {phone}", [], [f"Please keep {phone}"]),
+            ("installer=com.android.vending", [], ["installer=com.android.vending"]),
+            ("nothing here", [], ["nothing here"]),
+        ):
+            with self.subTest(text):
+                page.click("#adl-check button[type=reset]")
+                page.fill("#adl-check-input", text)
+                page.click("#adl-check button[type=submit]")
+                page.wait_for_function("document.querySelector('#adl-check-status').textContent")
+                status = page.inner_text("#adl-check-status")
+                self.assertTrue(status.startswith(f"{len(read)} package{'s' * (len(read) != 1)} read:" if read else "No package IDs found."), status)
+                shown = page.eval_on_selector_all("#adl-check-results li code", "codes => codes.map(code => code.textContent)")
+                self.assertEqual(sorted(shown), sorted(read + skipped))
         self.assertEqual((self.outside, self.problems), ([], []))
 
     def test_single_keys_do_nothing_outside_the_search_box(self):

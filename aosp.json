@@ -640,7 +640,7 @@
         "id": "com.android.inputmethod.latin",
         "label": "Android Keyboard (AOSP)",
         "description": "The AOSP keyboard app",
-        "removal": "replace",
+        "removal": "caution",
         "warning": "Do NOT disable if you don't have another keyboard with direct boot mode support, or you'll be stuck at boot (no keyboard to unlock the phone).",
         "suggestions": "keyboards"
     },
@@ -1047,7 +1047,7 @@
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1168"
         ],
         "removal": "unsafe",
-        "warning": "A Moto G Power (2020) stopped detecting its SIM card until this was restored and the phone restarted. UAD-NG's maintainer says emergency calls break too. Someone else's phone app stopped working completely with call routing turned on.",
+        "warning": "A Moto G Power (2020) stopped detecting its SIM card until this was restored and the phone restarted. Another user reported that emergency calls break too. Someone else's phone app stopped working completely with call routing turned on.",
         "device_results": [
             {
                 "device": "Moto G Power (2020)",
@@ -2172,7 +2172,7 @@
             "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/1150"
         ],
         "removal": "unsafe",
-        "warning": "On HyperOS 2.0, every system app crashed and nothing would open after this was removed. Putting it back fixed the phone. Nobody has tried a restart without it."
+        "warning": "On HyperOS 2.0, every system app crashed and nothing would open after this was removed. Putting it back fixed the phone. A boot loop is likely too, but nobody has tried a restart without it."
     },
     {
         "id": "com.google.android.settings.intelligence",
