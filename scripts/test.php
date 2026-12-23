@@ -194,6 +194,31 @@ try {
     check(!str_contains(external_link('javascript:alert(1)', 'Reference'), 'href='), 'Executable reference URL is not linked');
     check(str_contains(external_link('https://example.org/?a=1&b=2', 'Reference'), '&amp;'), 'Reference attributes are escaped');
     check(str_contains(render_package('aosp', $fixture, []), 'template=request_change.yml&amp;package=com.example.package"'), 'Package page opens the report form with its own ID');
+
+    $english = ['id' => 'com.example.package', 'label' => 'Radio', 'warning' => 'It breaks calls.', 'description' => 'Handles the modem.', 'removal' => 'unsafe', 'category' => 'aosp'];
+    $entry = fn(string $english, string $text): array => ['english' => $english, 'text' => $text];
+    $arabic = fn(array $fields, array $file = []): array => ['ar' => $file + ['name' => 'العربية', 'direction' => 'rtl', 'packages' => [['id' => 'com.example.package'] + $fields]]];
+    $report = fn(array $translations): array => translation_report($translations, ['com.example.package' => $english]);
+    $page = fn(array $translations): string => render_package('aosp', $english, [], null, null, null, package_translations($translations, ['com.example.package' => $english])['com.example.package'] ?? []);
+    $translated = $arabic(['label' => $entry('Radio', 'راديو'), 'warning' => $entry("It breaks calls.\n", 'يعطل المكالمات.')]);
+    check($report($translated) === ['errors' => [], 'outdated' => []], 'Translation of the current English text accepted');
+    $html = $page($translated);
+    check(str_contains($html, '<h2>Recorded warning</h2><div class="translated"><details lang="en" open><summary>English original</summary><div class="package-description">It breaks calls.</div></details><details lang="ar" dir="rtl"><summary>العربية</summary><div class="package-description">يعطل المكالمات.</div></details></div>'), 'Translated warning is shown beside its English original');
+    check(str_contains($html, '<h1>Radio</h1>') && str_contains($html, '<bdi lang="ar" dir="rtl">راديو</bdi>'), 'Translated name is shown under the English one');
+    check(str_contains($html, '<h2>Recorded notes</h2><div class="package-description">Handles the modem.</div>'), 'Text without a translation stays in English');
+    check($page([]) === render_package('aosp', $english, []) && !str_contains($page([]), 'translated'), 'Page without translations is unchanged');
+    $old = $arabic(['label' => $entry('Phone', 'هاتف'), 'warning' => $entry('It is harmless.', 'لا ضرر منه.')]);
+    check(count($report($old)['outdated']) === 2 && $report($old)['errors'] === [] && str_contains($report($old)['outdated'][1], 'translations/ar.json: the English warning of com.example.package changed'), 'Changed English text is reported');
+    check(str_contains($page($old), '<details lang="ar" dir="rtl" data-outdated>') && str_contains($page($old), '(older than the English text)') && str_contains($page($old), 'older than the English name'), 'Page marks an outdated translation');
+    foreach (['unlisted package' => [$arabic([], ['packages' => [['id' => 'not.listed']]]), "isn't listed"], 'field the record lacks' => [$arabic(['label' => $entry('x', 'y')]), 'has none'], 'missing English copy' => [$arabic(['label' => ['text' => 'y']]), 'missing `english`'],
+        'English file' => [['en-GB' => $arabic([])['ar']], 'other than English'], 'misspelled field' => [$arabic(['warnings' => $entry('x', 'y')]), 'unknown field'], 'repeated package' => [$arabic([], ['packages' => [['id' => 'com.example.package'], ['id' => 'com.example.package']]]), 'twice']] as $case => [$file, $message]) {
+        $all = ['com.example.package' => $case === 'field the record lacks' ? array_diff_key($english, ['label' => 1]) : $english];
+        check(str_contains(implode("\n", translation_report($file, $all)['errors']), $message), "Translation rejected: $case");
+    }
+    check(!str_contains($page($arabic(['warning' => $entry('It breaks calls.', '<script>alert(1)</script>')])), '<script>'), 'Translated text cannot inject active HTML');
+    $row = lookup_data(['all' => ['com.example.package' => $english], 'suggestions' => [], 'translations' => $translated], ['com.example.package' => 'com.example.package'])['packages'][0];
+    check(str_contains($row[4], 'راديو'), 'Search finds a package by its translated name');
+
     $dep = array_replace($fixture, ['dependencies' => ['com.android.systemui', 'not.in.snapshot']]);
     $html = render_package('aosp', $dep, $data['all']);
     check(str_contains($html, 'href="com.android.systemui.html"'), 'Known dependency gets a working local target');

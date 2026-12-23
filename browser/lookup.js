@@ -303,12 +303,33 @@
         active?.classList.add('active');
     }
 
+    /* A translated text opens in the reader's language, with the English one click below it. When the English has changed
+       since, both stay open and the English comes first. */
+    function openTranslations() {
+        const base = tag => tag.toLowerCase().split('-')[0];
+        for (const block of document.querySelectorAll('.translated')) {
+            const texts = [...block.children], english = texts[0];
+            for (const wanted of navigator.languages) {
+                const match = texts.find(text => text.lang.toLowerCase() === wanted.toLowerCase())
+                    ?? texts.find(text => base(text.lang) === base(wanted));
+                if (!match) continue;
+                match.open = true;
+                if (match !== english && !('outdated' in match.dataset)) {
+                    english.open = false;
+                    block.prepend(match);
+                }
+                break;
+            }
+        }
+    }
+
     // book.js opens a shortcut list on "?". There are no shortcuts to list, and single-key ones get in the way of speech input.
     window.addEventListener('keydown', event => {
         if (event.key === '?') event.stopPropagation();
     }, true);
 
     markSidebar();
+    openTranslations();
     setUpSidebarButton();
     setUpSearch();
     const checker = byId('adl-check');

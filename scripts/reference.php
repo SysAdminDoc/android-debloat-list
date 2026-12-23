@@ -5,7 +5,8 @@ const ADL_CATEGORIES = ['aosp' => 'AOSP', 'carrier' => 'Carrier', 'google' => 'G
 const ADL_REMOVALS = ['delete' => 'Listed for removal', 'replace' => 'Replacement needed', 'caution' => 'Caution', 'unsafe' => 'Unsafe to remove'];
 const ADL_ACTIONS = ['uninstalled' => 'Uninstalled', 'disabled' => 'Disabled'];
 const ADL_OUTCOMES = ['works' => 'No problem reported', 'broken' => 'Something stopped working', 'unusable' => 'Phone unusable'];
-const ADL_DATA_PATHS = ['aosp.json', 'carrier.json', 'google.json', 'misc.json', 'oem.json', 'suggestions'];
+const ADL_DATA_PATHS = ['aosp.json', 'carrier.json', 'google.json', 'misc.json', 'oem.json', 'suggestions', 'translations'];
+const ADL_TRANSLATED = ['label', 'warning', 'description'];
 const ADL_REPORT_FORM = 'https://github.com/SysAdminDoc/android-debloat-list/issues/new?template=request_change.yml';
 
 function html(string $value): string {
@@ -68,7 +69,11 @@ function text_links(string $text): array {
 
 function record_schema(string $name): array {
     static $schemas = [];
-    return $schemas[$name] ??= json_decode(file_get_contents(dirname(__DIR__) . "/schema/$name.json"), true, 512, JSON_THROW_ON_ERROR)['items'];
+    if (!isset($schemas[$name])) {
+        $schema = json_decode(file_get_contents(dirname(__DIR__) . "/schema/$name.json"), true, 512, JSON_THROW_ON_ERROR);
+        $schemas[$name] = $schema['items'] ?? $schema;
+    }
+    return $schemas[$name];
 }
 
 /** Every problem in the data, each naming its record. The linter, the tests and the page generator all use this. */
@@ -115,6 +120,54 @@ function reference_errors(array $categories, array $suggestions): array {
     return $errors;
 }
 
+function read_translations(string $root): array {
+    $translations = [];
+    foreach (glob("$root/translations/*.json") as $file) $translations[basename($file, '.json')] = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+    return $translations;
+}
+
+/** Mistakes in the translation files, and separately the entries whose English text changed after they were written. */
+function translation_report(array $translations, array $all): array {
+    $errors = $outdated = [];
+    foreach ($translations as $language => $file) {
+        $name = "translations/$language.json";
+        if (!preg_match('/^(?!en(-|$))[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2}|-\d{3})?$/D', $language)) { $errors[] = "$name has to be named after a language other than English, such as es.json or pt-BR.json"; continue; }
+        if ($found = schema_errors($file, record_schema('translation'), $name)) { array_push($errors, ...$found); continue; }
+        $seen = [];
+        foreach ($file['packages'] as $entry) {
+            $id = $entry['id'];
+            if (isset($seen[$id])) $errors[] = "$name has $id twice";
+            $seen[$id] = true;
+            if (!isset($all[$id])) { $errors[] = "$name translates $id, which isn't listed"; continue; }
+            foreach (ADL_TRANSLATED as $field) {
+                if (!isset($entry[$field])) continue;
+                if (trim($all[$id][$field] ?? '') === '') $errors[] = "$name translates the $field of $id, but the record has none";
+                elseif (translation_outdated($entry[$field], $all[$id][$field])) $outdated[] = "$name: the English $field of $id changed after it was translated";
+            }
+        }
+    }
+    return ['errors' => $errors, 'outdated' => $outdated];
+}
+
+function translation_outdated(array $translation, string $english): bool {
+    return trim($translation['english']) !== trim($english);
+}
+
+/** The translations of each package, by field and then by language. */
+function package_translations(array $translations, array $all): array {
+    $packages = [];
+    foreach ($translations as $language => $file) {
+        foreach ($file['packages'] as $entry) {
+            foreach (ADL_TRANSLATED as $field) {
+                if (!isset($entry[$field])) continue;
+                $packages[$entry['id']][$field][$language] = ['name' => $file['name'], 'direction' => $file['direction'] ?? 'ltr', 'text' => $entry[$field]['text'],
+                    'outdated' => translation_outdated($entry[$field], $all[$entry['id']][$field])];
+            }
+        }
+    }
+    return $packages;
+}
+
 function validate_reference(array $categories, array $suggestions): array {
     if ($errors = reference_errors($categories, $suggestions)) throw new RuntimeException(implode("\n", array_slice($errors, 0, 20)));
     $all = [];
@@ -128,7 +181,9 @@ function load_reference(string $root): array {
     $suggestions = [];
     foreach (glob("$root/suggestions/*.json") as $file) $suggestions[basename($file, '.json')] = read_records($file);
     $all = validate_reference($categories, $suggestions);
-    return ['categories' => $categories, 'suggestions' => $suggestions, 'all' => $all];
+    $translations = read_translations($root);
+    if ($errors = translation_report($translations, $all)['errors']) throw new RuntimeException(implode("\n", array_slice($errors, 0, 20)));
+    return ['categories' => $categories, 'suggestions' => $suggestions, 'all' => $all, 'translations' => $translations];
 }
 
 /** Run a read-only Git command, or return null when Git or the history isn't available. */
@@ -237,7 +292,28 @@ function render_vulnerabilities(array $vulnerabilities): string {
     return $content . "</ul>\n<p>Install system and app updates first. Removing the app isn't a fix unless the advisory says so.</p>\n";
 }
 
-function render_package(string $type, array $item, array $all, ?array $paths = null, ?array $relations = null, ?string $date = null): string {
+/** A recorded text with its translations. The English starts open, and lookup.js opens the reader's own language where there is one. */
+function render_text(string $english, array $translations = []): string {
+    $original = '<div class="package-description">' . html_lines($english) . '</div>';
+    if (!$translations) return "$original\n";
+    $content = '<div class="translated"><details lang="en" open><summary>English original</summary>' . $original . '</details>';
+    foreach ($translations as $language => $entry) {
+        $content .= '<details lang="' . html($language) . '" dir="' . $entry['direction'] . '"' . ($entry['outdated'] ? ' data-outdated' : '') . '><summary>' . html($entry['name'])
+            . ($entry['outdated'] ? ' <span lang="en" dir="ltr">(older than the English text)</span>' : '') . '</summary><div class="package-description">' . html_lines($entry['text']) . '</div></details>';
+    }
+    return "$content</div>\n";
+}
+
+function render_translated_labels(array $translations): string {
+    $names = [];
+    foreach ($translations as $language => $entry) {
+        $attributes = ' lang="' . html($language) . '" dir="' . $entry['direction'] . '"';
+        $names[] = "<strong><bdi$attributes>" . html($entry['text']) . "</bdi></strong> (<bdi$attributes>" . html($entry['name']) . '</bdi>' . ($entry['outdated'] ? ', older than the English name' : '') . ')';
+    }
+    return $names ? '<p class="translated-names">Name in other languages: ' . implode(', ', $names) . "</p>\n" : '';
+}
+
+function render_package(string $type, array $item, array $all, ?array $paths = null, ?array $relations = null, ?string $date = null, array $translations = []): string {
     $paths ??= package_paths($all);
     $relations ??= package_relations($all + [$item['id'] => $item]);
     $id = html($item['id']);
@@ -249,6 +325,7 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
     $description = $description === '' ? 'No description is recorded in this snapshot.' : $description;
     $content = '<p class="eyebrow">Package reference</p>' . "\n<h1>$name</h1>\n";
     $content .= '<p class="package-id"><code>' . $id . "</code></p>\n";
+    $content .= render_translated_labels($translations['label'] ?? []);
     $content .= '<div class="tags"><a href="../categories/' . $type . '.html">' . $category . '</a><span data-tag="' . $removal . '">' . $status . "</span></div>\n";
     $undo = ' <a href="../reading-guide.html#undo-a-change">How to undo a change</a>';
     if ($removal === 'unsafe') {
@@ -259,10 +336,10 @@ function render_package(string $type, array $item, array $all, ?array $paths = n
         $content .= '<aside class="risk-note"><strong>A recorded classification, not a device-safety guarantee.</strong><p>Check your exact package, ROM and recovery options before considering removal or replacement.' . $undo . '</p></aside>' . "\n";
     }
     $content .= render_evidence($item);
-    if (trim($item['warning'] ?? '') !== '') $content .= '<h2>Recorded warning</h2><div class="package-description">' . html_lines($item['warning']) . "</div>\n";
+    if (trim($item['warning'] ?? '') !== '') $content .= '<h2>Recorded warning</h2>' . render_text($item['warning'], $translations['warning'] ?? []);
     if (!empty($item['device_results'])) $content .= render_device_results($item['device_results']);
     if (!empty($item['vulnerabilities'])) $content .= render_vulnerabilities($item['vulnerabilities']);
-    $content .= '<h2>Recorded notes</h2><div class="package-description">' . html_lines($description) . "</div>\n";
+    $content .= '<h2>Recorded notes</h2>' . render_text($description, $translations['description'] ?? []);
     foreach (['dependencies' => 'Depends on', 'required_by' => 'Required by'] as $field => $heading) {
         if (empty($relations[$field][$item['id']])) continue;
         $content .= "<h2>$heading</h2>\n<ul>\n";
@@ -295,10 +372,12 @@ function suggestion_title(string $name): string {
 function lookup_data(array $data, array $paths, string $guide = ''): array {
     $plain = fn(array $parts): string => trim(preg_replace(['/(?<![.!?:;,\s])[ \t\r]*\n\s*/', '/\s+/'], ['. ', ' '], str_replace('`', '', implode("\n", array_filter(array_map('trim', $parts), 'strlen')))));
     $packages = [];
+    $translations = package_translations($data['translations'] ?? [], $data['all']);
     foreach ($data['all'] as $id => $item) {
         $text = [$item['warning'] ?? '', $item['description']];
         foreach ($item['device_results'] ?? [] as $result) array_push($text, "{$result['device']}, {$result['os']}.", $result['note'] ?? '');
         foreach ($item['vulnerabilities'] ?? [] as $entry) $text[] = "{$entry['id']}: {$entry['effect']}";
+        foreach ($translations[$id]['label'] ?? [] as $entry) $text[] = "{$entry['name']}: {$entry['text']}";
         $label = $item['label'] ?? '';
         $row = [$id, $label === $id ? '' : $label, $item['removal'], $item['category'], $plain($text)];
         if ($paths[$id] !== $id) $row[] = $paths[$id];

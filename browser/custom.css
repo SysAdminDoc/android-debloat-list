@@ -62,7 +62,7 @@ body { line-height: 1.65; }
 .content h1 { font-size: clamp(2.4rem, 3vw, 3.7rem); line-height: 1.18; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .content h2 { margin-top: 32px; font-size: 2.3rem; }
 .content main a:not(.header), #mdbook-searchresults a { text-decoration: underline; text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--adl-focus); outline-offset: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--adl-focus); outline-offset: 4px; }
 .eyebrow { color: var(--adl-eyebrow); font-size: 1.3rem; text-transform: uppercase; letter-spacing: .13em; margin-bottom: 10px; }
 .lead { font-size: 1.9rem; max-width: 740px; color: var(--adl-muted); }
 .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 26px 0; }
@@ -100,6 +100,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #mdbook-searchresults mark { color: inherit; background: none; font-weight: 700; }
 #mdbook-searchresults code { font-size: 1.35rem; }
 .package-description { white-space: pre-line; overflow-wrap: anywhere; }
+.translated details { margin: 10px 0; }
+.translated summary { cursor: pointer; font-size: 1.4rem; color: var(--adl-muted); padding: 4px 0; }
 .record-footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--adl-rule); font-size: 1.35rem; }
 .record-footer p { margin: 8px 0; }
 .sidebar .sidebar-scrollbox { overflow-x: hidden; }

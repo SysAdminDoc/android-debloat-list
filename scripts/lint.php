@@ -16,6 +16,13 @@ foreach (['categories' => "$root/*.json", 'suggestions' => "$root/suggestions/*.
     }
 }
 if (!$errors) $errors = reference_errors($lists['categories'], $lists['suggestions']);
+$outdated = [];
+try {
+    ['errors' => $found, 'outdated' => $outdated] = translation_report(read_translations($root), array_column(array_merge(...array_values($lists['categories'])), null, 'id'));
+    array_push($errors, ...$found);
+} catch (Throwable $error) {
+    $errors[] = "translations: {$error->getMessage()}";
+}
 
 $missing = 0;
 $repeated = [];
@@ -25,7 +32,7 @@ foreach ($lists['categories'] as $items) {
         elseif ($item['label'] === ($item['id'] ?? null) && ($item['suppress'] ?? '') !== 'LabelSameAsId') $repeated[] = $item['id'];
     }
 }
-$notices = ["$missing records have no label.", count($repeated) . ' labels only repeat the ID.'];
+$notices = ["$missing records have no label.", count($repeated) . ' labels only repeat the ID.', ...$outdated];
 $result = [...$errors, $errors ? count($errors) . ' ERRORS.' : 'No errors.'];
 fwrite(STDERR, implode("\n", [...$notices, ...$result]) . "\n");
 if (!is_dir("$root/build")) mkdir("$root/build");

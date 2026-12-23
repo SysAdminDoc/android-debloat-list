@@ -7,6 +7,7 @@ Build the reference first. With --axe, every theme is also scanned for WCAG 2.2 
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import argparse
 import json
+import subprocess
 from pathlib import Path
 import sys
 import unittest
@@ -212,12 +213,52 @@ class BrowserChecks(unittest.TestCase):
         page.click("#mdbook-sidebar a >> text=Google")
         self.assertIn("categories/google.html", page.url)
 
+    def translated_page(self, outdated):
+        """A built page whose notes come from the generator with a Spanish and an Arabic translation."""
+        entry = "['name' => '%s', 'direction' => '%s', 'text' => '%s', 'outdated' => " + ("true]" if outdated else "false]")
+        code = ("require 'scripts/reference.php'; echo render_text('English notes', ['es' => " + entry % ("Español", "ltr", "Notas")
+                + ", 'ar' => " + entry % ("العربية", "rtl", "ملاحظات") + "]);")
+        block = subprocess.run(["php", "-r", code], cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout.strip()
+        folder = ROOT / "browser/book/bloatware"
+        source = (folder / "com.android.systemui.html").read_text(encoding="utf-8")
+        head, found, rest = source.partition('<h2>Recorded notes</h2>')
+        self.assertTrue(found)
+        start, end = rest.index('<div class="package-description">'), rest.index("</div>") + len("</div>")
+        page = folder / "adl-translated.html"
+        page.write_text(head + found + rest[:start] + block + rest[end:], encoding="utf-8")
+        self.addCleanup(page.unlink, missing_ok=True)
+        return "bloatware/adl-translated.html"
+
+    def test_translation_opens_in_the_readers_language(self):
+        read = """() => [...document.querySelectorAll('.translated details')].map(text => [text.lang, text.open])"""
+        address = self.translated_page(outdated=False)
+        for locale, wanted in {"en-US": [["en", True], ["es", False], ["ar", False]], "ar-EG": [["ar", True], ["en", False], ["es", False]],
+                               "es": [["es", True], ["en", False], ["ar", False]], "fr-FR": [["en", True], ["es", False], ["ar", False]]}.items():
+            with self.subTest(locale=locale):
+                page = self.open(address, locale=locale)
+                self.assertEqual(page.evaluate(read), wanted)
+                self.assertEqual(self.problems, [])
+        page = self.open(address, locale="ar")
+        self.assertTrue(page.is_visible("text=ملاحظات"))
+        self.assertFalse(page.is_visible("text=English notes"))
+        page.click("text=English original")
+        self.assertTrue(page.is_visible("text=English notes"))
+        page = self.open(address, java_script_enabled=False)
+        self.assertTrue(page.is_visible("text=English notes"))
+
+    def test_outdated_translation_keeps_the_english_open(self):
+        page = self.open(self.translated_page(outdated=True), locale="ar")
+        self.assertEqual(page.evaluate("() => [...document.querySelectorAll('.translated details')].map(text => [text.lang, text.open])"),
+                         [["en", True], ["es", False], ["ar", True]])
+        self.assertTrue(page.is_visible("text=older than the English text"))
+
     def test_no_serious_accessibility_problem(self):
         if AXE is None:
             self.skipTest("Pass --axe to scan for accessibility problems")
+        translated = self.translated_page(outdated=True)
         for theme in THEMES:
             for address in ("index.html", "bloatware/com.android.systemui.html", "bloatware/com.samsung.android.honeyboard.html",
-                            "index.html?search=samsung", "check-list.html", "reading-guide.html", "suggestions/keyboards.html"):
+                            "index.html?search=samsung", "check-list.html", "reading-guide.html", "suggestions/keyboards.html", translated):
                 with self.subTest(theme=theme, address=address):
                     page = self.open()
                     page.evaluate("theme => localStorage.setItem('mdbook-theme', theme)", theme)

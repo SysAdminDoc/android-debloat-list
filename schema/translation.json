@@ -1,0 +1,91 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/SysAdminDoc/android-debloat-list/master/schema/translation.json",
+    "title": "Translation",
+    "description": "Package labels, warnings and descriptions in one language. The filename is the language tag, such as es.json or pt-BR.json.",
+    "type": "object",
+    "properties": {
+        "name": {
+            "description": "The language's own name for itself",
+            "type": "string",
+            "minLength": 1
+        },
+        "direction": {
+            "description": "Writing direction, ltr when left out",
+            "type": "string",
+            "enum": ["ltr", "rtl"]
+        },
+        "packages": {
+            "description": "Translated records. Missing ones fall back to English.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "description": "Package ID, exactly as in the package list",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "label": {
+                        "description": "Translated label",
+                        "type": "object",
+                        "properties": {
+                            "english": {
+                                "description": "The English text this was translated from, copied from the package record",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "text": {
+                                "description": "The translation",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": ["english", "text"],
+                        "additionalProperties": false
+                    },
+                    "warning": {
+                        "description": "Translated warning",
+                        "type": "object",
+                        "properties": {
+                            "english": {
+                                "description": "The English text this was translated from, copied from the package record",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "text": {
+                                "description": "The translation",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": ["english", "text"],
+                        "additionalProperties": false
+                    },
+                    "description": {
+                        "description": "Translated description",
+                        "type": "object",
+                        "properties": {
+                            "english": {
+                                "description": "The English text this was translated from, copied from the package record",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "text": {
+                                "description": "The translation",
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "required": ["english", "text"],
+                        "additionalProperties": false
+                    }
+                },
+                "required": ["id"],
+                "additionalProperties": false
+            }
+        }
+    },
+    "required": ["name", "packages"],
+    "additionalProperties": false
+}

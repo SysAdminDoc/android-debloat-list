@@ -100,6 +100,7 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual(actual, expected)
         lists = {file.stem: load_json(file) for file in (ROOT / "suggestions").glob("*.json")}
         self.assertEqual(merged["suggestions"], lists)
+        self.assertEqual(merged["translations"], {file.stem: load_json(file) for file in (ROOT / "translations").glob("*.json")})
 
     def test_descriptor_matches_the_merged_file(self):
         files = release_data(ROOT, "0.1.0", "2026-01-31")

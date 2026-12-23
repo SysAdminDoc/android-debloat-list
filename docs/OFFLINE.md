@@ -3,7 +3,7 @@
 Open `reference/index.html` to browse this snapshot. Use a browser with JavaScript enabled for search. You don't need PHP, Python or mdBook to read the reference.
 
 - `reference/` contains the complete static browser.
-- `data/` contains the original JSON lists, suggestion categories and schemas.
+- `data/` contains the original JSON lists, suggestion categories, schemas and any translations.
 - `source/` contains the source and build instructions for this edition.
 - `LICENSE` is the AGPL-3.0-or-later license retained from upstream.
 - `THIRD-PARTY-NOTICES.txt` covers the reference renderer and its bundled assets.

@@ -7,6 +7,7 @@ function generate_reference(string $root): void {
     $info = dataset_info($data, dataset_date($root));
     $paths = package_paths($data['all']);
     $relations = package_relations($data['all']);
+    $translations = package_translations($data['translations'], $data['all']);
     $src = "$root/browser/src";
     $write = function (string $file, string $content) use ($src): void {
         $parts = explode('/', $file);
@@ -47,7 +48,7 @@ function generate_reference(string $root): void {
             $name = markdown_label($item['label'] ?? $id);
             $summary .= "  - [$name](bloatware/$page.md)\n";
             $index .= "- [$name](../bloatware/$page.md) <code>" . html($id) . "</code>\n";
-            $write("bloatware/$page.md", render_package($type, $item, $data['all'], $paths, $relations, $info['date']));
+            $write("bloatware/$page.md", render_package($type, $item, $data['all'], $paths, $relations, $info['date'], $translations[$id] ?? []));
         }
         $write("categories/$type.md", $index);
     }

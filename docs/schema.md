@@ -27,11 +27,11 @@ Every release after v0.1.0 also has the whole dataset in one file, so a tool doe
 | Address | Contents |
 | --- | --- |
 | `releases/latest/download/android-debloat-list.info.json` | A few hundred bytes: version, data date, schema version, license, source projects, and the size and SHA-256 of the data file. |
-| `releases/latest/download/android-debloat-list.json` | The same version details, then `packages` and `suggestions`. |
+| `releases/latest/download/android-debloat-list.json` | The same version details, then `packages`, `suggestions` and `translations`. |
 
 Both addresses start with `https://github.com/SysAdminDoc/android-debloat-list/` and always lead to the newest release. For a fixed version, use `releases/download/vX.Y.Z/` and the same filename. Fetch the small file first, compare `version` with what you have, and check the hash after downloading the big one.
 
-`packages` holds the records from all five files with nothing left out. Each record has one extra field, `category`, with the name of the file it came from. `suggestions` maps each list's name to its apps.
+`packages` holds the records from all five files with nothing left out. Each record has one extra field, `category`, with the name of the file it came from. `suggestions` maps each list's name to its apps, and `translations` maps each language tag to its file.
 
 `schema_version` is 1. It goes up when a field is removed, renamed or changes meaning. A new optional field doesn't raise it, so ignore fields you don't know.
 
@@ -85,3 +85,28 @@ Each file in `suggestions/` is an array. The filename is its suggestion ID.
 Store codes are historical hints, not proof that an app is still available. A suggestion is not an endorsement. Review its current source and maintenance status before installing it.
 
 The inherited suggestion criteria are retained in [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Translations
+
+The records are in English. A translation goes in its own file under `translations/`, named after the language: `es.json`, `ar.json`, `pt-BR.json`. No translation has been contributed yet.
+
+```json
+{
+    "name": "Español",
+    "packages": [
+        {
+            "id": "com.android.systemui",
+            "label": {
+                "english": "System UI",
+                "text": "Interfaz del sistema"
+            }
+        }
+    ]
+}
+```
+
+`name` is what the language calls itself. Add `"direction": "rtl"` for a language written from right to left. An entry can translate `label`, `warning` and `description`, and anything left out stays in English.
+
+`english` is the text you translated, copied from the record. That copy shows when the original has changed since. The linter then names the entry, and the page marks the translation as older and keeps the English open above it. After updating the translation, copy the new English text too.
+
+On a package page, the translation opens by itself if the browser asks for that language, and the English original is one click below. Everyone else sees the English first. The formal schema is [translation.json](../schema/translation.json).

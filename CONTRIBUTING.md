@@ -16,6 +16,10 @@ Add a readable label when known. When a report names the phone, its Android or R
 
 Run the local linter and tests described in [Build and verify](docs/development.md). Structural checks don't replace a device-specific investigation.
 
+## Translate
+
+Labels, warnings and descriptions can be translated into any language. Start with the warnings on `unsafe` and `caution` records, because those matter most to someone who can't read the English. [Translations](docs/schema.md#translations) describes the file. Translate only what you understand well. A warning that says something slightly different is worse than one left in English.
+
 ## Replacement suggestions
 
 The filename in `suggestions/` is the suggestion ID. A category can be referenced by several packages, so keep it short and relevant. Use ASCII names without spaces. Make a separate proposal for each suggested app and explain why it improves the existing choice.

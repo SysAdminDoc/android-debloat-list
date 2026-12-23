@@ -111,6 +111,7 @@ def release_data(root, version, data_date):
                 raise ValueError(f"{record['id']} already has a category field")
             packages.append({"id": record["id"], "category": category, **record})
     suggestions = {file.stem: load_json(file) for file in sorted((root / "suggestions").glob("*.json"))}
+    translations = {file.stem: load_json(file) for file in sorted((root / "translations").glob("*.json"))}
     head = {
         "name": "android-debloat-list",
         "version": version,
@@ -128,9 +129,9 @@ def release_data(root, version, data_date):
              "license_text": PROJECT + "/blob/master/docs/licenses/cleanyourtv-MIT.txt"},
         ],
     }
-    data = {**head, "packages": packages, "suggestions": suggestions}
+    data = {**head, "packages": packages, "suggestions": suggestions, "translations": translations}
     content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
-    info = {**head, "packages": len(packages), "suggestion_lists": len(suggestions),
+    info = {**head, "packages": len(packages), "suggestion_lists": len(suggestions), "languages": ["en", *translations],
             "file": {"name": DATA_FILE, "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}}
     return {DATA_FILE: content, DATA_INFO_FILE: (json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode()}
 
@@ -180,9 +181,9 @@ def main():
     for category in CATEGORIES:
         files[f"data/{category}.json"] = (ROOT / f"{category}.json").read_bytes()
         files[f"source/{category}.json"] = files[f"data/{category}.json"]
-    for folder in ("schema", "suggestions"):
+    for folder in ("schema", "suggestions", "translations"):
         add_tree(ROOT / folder, f"data/{folder}/")
-    for folder in ("schema", "suggestions", "baselines", "scripts", "docs", "assets"):
+    for folder in ("schema", "suggestions", "translations", "baselines", "scripts", "docs", "assets"):
         add_tree(ROOT / folder, f"source/{folder}/")
     for file in ("README.md", "CHANGELOG.md", "ROADMAP.md", "VERSION", "LICENSE", "COPYING", "CONTRIBUTING.md", ".gitignore", ".gitattributes", "THIRD-PARTY-NOTICES.txt"):
         files[f"source/{file}"] = (ROOT / file).read_bytes()
